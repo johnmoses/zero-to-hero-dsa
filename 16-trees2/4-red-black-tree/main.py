@@ -1,7 +1,5 @@
 # Red-Black Tree Node Example (Partial Implementation)
 
-# Red-Black Tree Implementation
-
 class TreeNode:
     def __init__(self, key):
         self.key = key

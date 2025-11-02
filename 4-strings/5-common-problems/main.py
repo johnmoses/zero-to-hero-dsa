@@ -33,6 +33,10 @@ print(compare_strings1("Hello World", "Hella Warld"))
 print(compare_strings2("Hello World", "Hella Warld"))
 print(compare_strings3("Hello World", "Hella Warld"))
 
+"""
+Reverse a string
+"""
+
 def reverseString1(s: List[str]) -> None:
     return s[::-1]
 

@@ -22,7 +22,8 @@ A graph is also said to be `complete` if there is an edge from each vertex to ev
 A social network can be modeled as a graph connecting users.
 
 ## Key Concepts
-- Vertices, also called nodes represent entities; edges, also called arcs represent relationships.  
+- Vertices, also called nodes represent entities 
+- Edges, also called arcs represent relationships.  
 - Directed graphs have edge direction; undirected do not.  
 - Graph representations include adjacency lists and matrices.
 

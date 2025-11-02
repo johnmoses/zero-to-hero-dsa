@@ -32,14 +32,19 @@ The Radix Sort algorithm sorts an array by individual digits, starting with the 
 
 ## Heap Sort
 
+Heap Sort is a comparison-based sorting algorithm that uses a binary heap data structure to build a sorted array. It repeatedly extracts the maximum element from the heap and places it at the end of the sorted portion of the array.
 
 ## Merge Sort
 
+Merge Sort is a divide-and-conquer algorithm that recursively splits the input array into smaller sub-arrays, sorts them, and then merges them back together to produce a fully sorted list.
+
 ## Bucket Sort
+
+Bucket Sort is a distribution sorting algorithm that works by partitioning an array into a number of buckets. Each bucket is then sorted individually, and the sorted buckets are concatenated to form the final sorted array.
 
 ## Topological Sort
 
-Topological sorting for Directed Acyclic Graph (DAG) is a linear ordering of vertices such that for every directed edge u-v, vertex u comes before v in the ordering.
+Topological Sort is a linear ordering of nodes in a Directed Acyclic Graph (DAG) where for each directed edge from node A to B, node A comes before node B in the ordering. It is commonly used for scheduling tasks with dependencies.
 
 
 ## Examples

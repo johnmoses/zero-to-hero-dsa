@@ -27,3 +27,4 @@ def ternary_search(arr, target):
 arr = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19]
 target = 13
 result = ternary_search(arr, target)
+print(f"Element {target} found at index: {result}" if result != -1 else f"Element {target} not found in array.")

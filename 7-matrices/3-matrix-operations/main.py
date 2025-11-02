@@ -14,7 +14,11 @@ B = [[5, 6], [7, 8]]
 print("Added matrix:")
 for row in add_matrices(A, B):
     print(row)
+    # [6, 8]
+    # [10,12]
 
 print("Transposed matrix:")
 for row in transpose_matrix(A):
     print(row)
+    # [1, 3]
+    # [2, 4]

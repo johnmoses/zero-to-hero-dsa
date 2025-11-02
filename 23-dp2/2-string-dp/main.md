@@ -25,6 +25,24 @@ Typical problems solved using String DP include:
 - Longest Common Subsequence.
 - Regular Expression Matching.
 
+Edit Distance:
+Given two strings word1 and word2, return the minimum number of operations required to convert word1 to word2.
+
+You have the following three operations permitted on a word:
+
+Insert a character
+Delete a character
+Replace a character
+
+Example 1:
+
+Input: word1 = "horse", word2 = "ros"
+Output: 3
+Explanation: 
+horse -> rorse (replace 'h' with 'r')
+rorse -> rose (remove 'r')
+rose -> ros (remove 'e')
+
 These problems illustrate how dynamic programming transforms exponential solutions into efficient polynomial-time algorithms.
 
 ## Key Concepts

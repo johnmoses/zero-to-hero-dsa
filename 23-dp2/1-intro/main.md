@@ -21,6 +21,21 @@ Understanding these advanced techniques expands your ability to solve a wider ar
 - Edit Distance variations.
 - Space-optimized knapsack solutions.
 
+Longest Palindromic Subsequence:
+
+Given a string s, find the longest palindromic subsequence's length in s.
+You may assume that the maximum length of s is 1000.
+
+Example 1:
+Input: "bbbab"
+Output: 4
+One possible longest palindromic subsequence is "bbbb".
+Example 2:
+Input: "cbbd"
+Output: 2
+One possible longest palindromic subsequence is "bb".
+
+
 These examples demonstrate the application of DP in complex problem statements and how optimization can be critical for performance.
 
 ## Key Concepts
