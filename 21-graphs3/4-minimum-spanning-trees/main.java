@@ -1,66 +1,48 @@
-// Prim's Algorithm for MST - Java Example
+// Minimum Spanning Tree (Prim's) — see main.py for the full explanation and the
+// PATTERN this teaches (greedily pull the cheapest edge reaching a new vertex).
 
 import java.util.*;
 
-class PrimMST {
+class MinimumSpanningTrees {
 
-    static class Edge {
-        int to, weight;
-        Edge(int to, int weight) {
-            this.to = to;
-            this.weight = weight;
-        }
-    }
-
-    public static List<int[]> primMST(List<List<Edge>> graph) {
-        int V = graph.size();
-        boolean[] inMST = new boolean[V];
-        PriorityQueue<Edge> pq = new PriorityQueue<>(Comparator.comparingInt(e -> e.weight));
-        List<int[]> mstEdges = new ArrayList<>();
-        int totalWeight = 0;
-
-        pq.add(new Edge(0, 0));
-        int[] parent = new int[V];
-        Arrays.fill(parent, -1);
-
-        while (!pq.isEmpty()) {
-            Edge edge = pq.poll();
-            int vertex = edge.to;
-
-            if (inMST[vertex]) continue;
-
-            inMST[vertex] = true;
-            totalWeight += edge.weight;
-
-            if (parent[vertex] != -1) {
-                mstEdges.add(new int[]{parent[vertex], vertex});
-            }
-
-            for (Edge adjEdge : graph.get(vertex)) {
-                if (!inMST[adjEdge.to]) {
-                    pq.add(adjEdge);
-                    parent[adjEdge.to] = vertex;
-                }
+    static int primMstWeight(Map<Integer, List<int[]>> graph) {
+        int start = graph.keySet().iterator().next();
+        Set<Integer> inTree = new HashSet<>();
+        PriorityQueue<int[]> heap = new PriorityQueue<>(Comparator.comparingInt(a -> a[0]));
+        heap.add(new int[]{0, start}); // {weight, vertex}
+        int total = 0;
+        while (!heap.isEmpty() && inTree.size() < graph.size()) {
+            int[] top = heap.poll();
+            int weight = top[0], vertex = top[1];
+            if (inTree.contains(vertex)) continue;
+            inTree.add(vertex);
+            total += weight;
+            for (int[] edge : graph.get(vertex)) {
+                if (!inTree.contains(edge[0])) heap.add(new int[]{edge[1], edge[0]});
             }
         }
-
-        System.out.println("Total weight of MST: " + totalWeight);
-        return mstEdges;
+        return total;
     }
 
     public static void main(String[] args) {
-        List<List<Edge>> graph = Arrays.asList(
-            Arrays.asList(new Edge(1, 2), new Edge(3, 6)),
-            Arrays.asList(new Edge(0, 2), new Edge(2, 3), new Edge(3, 8), new Edge(4, 5)),
-            Arrays.asList(new Edge(1, 3), new Edge(4, 7)),
-            Arrays.asList(new Edge(0, 6), new Edge(1, 8)),
-            Arrays.asList(new Edge(1, 5), new Edge(2, 7))
-        );
+        Map<Integer, List<int[]>> graph = new HashMap<>();
+        graph.put(0, Arrays.asList(new int[]{1, 2}, new int[]{3, 6}));
+        graph.put(1, Arrays.asList(new int[]{0, 2}, new int[]{2, 3}, new int[]{3, 8}, new int[]{4, 5}));
+        graph.put(2, Arrays.asList(new int[]{1, 3}, new int[]{4, 7}));
+        graph.put(3, Arrays.asList(new int[]{0, 6}, new int[]{1, 8}));
+        graph.put(4, Arrays.asList(new int[]{1, 5}, new int[]{2, 7}));
+        assert primMstWeight(graph) == 16;
 
-        List<int[]> mstEdges = primMST(graph);
-        System.out.println("Edges in MST:");
-        for (int[] edge : mstEdges) {
-            System.out.println(edge[0] + " - " + edge);
-        }
+        Map<Integer, List<int[]>> single = new HashMap<>();
+        single.put(0, Collections.emptyList());
+        assert primMstWeight(single) == 0;
+
+        Map<Integer, List<int[]>> tri = new HashMap<>();
+        tri.put(0, Arrays.asList(new int[]{1, 1}, new int[]{2, 3}));
+        tri.put(1, Arrays.asList(new int[]{0, 1}, new int[]{2, 2}));
+        tri.put(2, Arrays.asList(new int[]{0, 3}, new int[]{1, 2}));
+        assert primMstWeight(tri) == 3;
+
+        System.out.println("Minimum Spanning Tree (Prim's): all asserts passed");
     }
 }

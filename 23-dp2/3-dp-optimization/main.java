@@ -1,11 +1,13 @@
-// DP Optimization - Java example (Space Optimized Fibonacci)
+// DP Optimization (rolling variables) — see main.py for the full explanation and the
+// PATTERN this teaches (keep only the fixed window of states the recurrence needs).
 
-class Main {
-    public static int fib(int n) {
+class DPOptimization {
+
+    static long fib(int n) {
         if (n <= 1) return n;
-        int prev = 0, curr = 1;
+        long prev = 0, curr = 1;
         for (int i = 2; i <= n; i++) {
-            int next = prev + curr;
+            long next = prev + curr; // slide the two-wide window forward
             prev = curr;
             curr = next;
         }
@@ -13,6 +15,12 @@ class Main {
     }
 
     public static void main(String[] args) {
-        System.out.println(fib(10));  // Output: 55
+        assert fib(0) == 0;
+        assert fib(1) == 1;
+        assert fib(2) == 1;
+        assert fib(10) == 55;
+        assert fib(20) == 6765;
+        assert fib(30) == 832040;
+        System.out.println("DP Optimization: all asserts passed");
     }
 }

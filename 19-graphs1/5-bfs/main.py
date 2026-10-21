@@ -1,50 +1,45 @@
-# Breadth-First Search (BFS) - Python Example
+"""
+Breadth-First Search (BFS) — rebuild-it-cold walkthrough.
 
-# Import deque for an efficient queue implementation (O(1) for append and popleft).
+PATTERN:     BFS — explore a graph in rings of increasing distance using a FIFO queue.
+             Because it reaches every node by the fewest edges first, it gives
+             shortest paths in an UNWEIGHTED graph.
+WHEN TO USE: "fewest steps/moves", shortest path with equal-weight edges, level-order
+             traversal, nearest-X problems. Signal words: "minimum number of steps",
+             "shortest", "level by level".
+
+PROBLEM: return the shortest-path distance (in edges) from `start` to every
+  reachable node.
+  A->[B,C], B->[D], C->[D], D->[]  from "A"  ->  {A:0, B:1, C:1, D:2}
+
+KEY IDEA: a queue processes nodes in the order discovered. The first time BFS reaches
+  a node is necessarily via a shortest path, so record dist[node] = dist[parent] + 1
+  and never update it again. O(V+E).
+"""
+
 from collections import deque
 
-def bfs(graph, start):
-    """
-    Performs an iterative Breadth-First Search (BFS) traversal on a graph.
-    BFS explores the graph level by level.
 
-    Args:
-        graph: The graph represented as an adjacency list (dictionary).
-        start: The starting node for the traversal.
-    """
-    # A set to keep track of all visited nodes to avoid cycles and redundant processing.
-    visited = set()
-    
-    # A queue to manage the nodes to visit. Initialize it with the starting node.
+def bfs_distances(graph, start):
+    dist = {start: 0}
     queue = deque([start])
-    
-    # Mark the starting node as visited immediately.
-    visited.add(start)
-    
-    # Loop as long as there are nodes in the queue to process.
     while queue:
-        # Dequeue a vertex from the front of the queue (First-In, First-Out).
-        node = queue.popleft()
-        print(node, end=" ")
-        
-        # Get all adjacent vertices of the dequeued vertex.
+        node = queue.popleft()          # FIFO: nearest nodes come out first
         for neighbor in graph.get(node, []):
-            # If a neighbor has not been visited, mark it as visited and enqueue it.
-            if neighbor not in visited:
-                visited.add(neighbor)
+            if neighbor not in dist:    # first sighting == shortest distance
+                dist[neighbor] = dist[node] + 1
                 queue.append(neighbor)
+    return dist
 
-# Example graph represented as an adjacency list.
-graph = {
-    "A": ["B", "C"],
-    "B": ["D"],
-    "C": ["D"],
-    "D": []
-}
 
-# Start the BFS traversal from node "A".
-print("BFS traversal starting from A:")
-bfs(graph, "A")
-# Expected output: A B C D
-# BFS visits the starting node (A), then all its neighbors (B, C),
-# then their unvisited neighbors (D), proceeding level by level.
+if __name__ == "__main__":
+    g = {"A": ["B", "C"], "B": ["D"], "C": ["D"], "D": []}
+    assert bfs_distances(g, "A") == {"A": 0, "B": 1, "C": 1, "D": 2}
+    assert bfs_distances({"A": []}, "A") == {"A": 0}               # lone node
+    # unreachable nodes simply don't appear
+    assert bfs_distances({"A": ["B"], "B": [], "C": ["A"]}, "A") == {"A": 0, "B": 1}
+    # chain: distance grows by one each hop
+    assert bfs_distances({1: [2], 2: [3], 3: [4], 4: []}, 1) == {1: 0, 2: 1, 3: 2, 4: 3}
+    # cycle terminates
+    assert bfs_distances({"A": ["B"], "B": ["A"]}, "A") == {"A": 0, "B": 1}
+    print("Breadth-First Search (BFS): all asserts passed")

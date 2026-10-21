@@ -1,61 +1,37 @@
-// Common Hashing Problems - Java Example
+// Hashing for O(1) Lookup — see main.py for the full explanation and the
+// PATTERN this teaches (remember what you've seen; ask about the complement).
 
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.ArrayList;
-import java.util.List;
 
 class CommonHashProblems {
 
-    // Anagram check
-    public static boolean areAnagrams(String s1, String s2) {
-        if (s1.length() != s2.length()) return false;
-        int[] freq = new int[256];  // Assuming ASCII
-        for (char c : s1.toCharArray()) freq[c]++;
-        for (char c : s2.toCharArray()) {
-            freq[c]--;
-            if (freq[c] < 0) return false;
-        }
-        return true;
-    }
-
-    // Intersection of arrays
-    public static List<Integer> arrayIntersection(int[] arr1, int[] arr2) {
-        HashSet<Integer> set1 = new HashSet<>();
-        for (int num : arr1) set1.add(num);
-        List<Integer> result = new ArrayList<>();
-        for (int num : arr2) {
-            if (set1.contains(num)) {
-                result.add(num);
-            }
-        }
-        return result;
-    }
-
-    // Two sum
-    public static int[] twoSum(int[] nums, int target) {
-        HashMap<Integer, Integer> hashMap = new HashMap<>();
+    // Returns the indices {i, j} summing to target, or null if no pair exists.
+    static int[] twoSum(int[] nums, int target) {
+        HashMap<Integer, Integer> seen = new HashMap<>(); // value -> index
         for (int i = 0; i < nums.length; i++) {
             int complement = target - nums[i];
-            if (hashMap.containsKey(complement)) {
-                return new int[]{hashMap.get(complement), i};
+            // Ask about the partner BEFORE recording ourselves.
+            if (seen.containsKey(complement)) {
+                return new int[]{seen.get(complement), i};
             }
-            hashMap.put(nums[i], i);
+            seen.put(nums[i], i);
         }
-        return new int[]{-1, -1};
+        return null;
+    }
+
+    private static boolean eq(int[] got, int i, int j) {
+        return got != null && got[0] == i && got[1] == j;
     }
 
     public static void main(String[] args) {
-        System.out.println("Are 'listen' and 'silent' anagrams? " + areAnagrams("listen", "silent"));
-
-        List<Integer> intersection = arrayIntersection(new int[]{1,2,2,1}, new int[]{2,2});
-        System.out.print("Intersection: ");
-        for (int x : intersection) {
-            System.out.print(x + " ");
-        }
-        System.out.println();
-
-        int[] indices = twoSum(new int[]{2,7,11,15}, 9);
-        System.out.println("Two sum indices: (" + indices[0] + ", " + indices + ")");
+        assert eq(twoSum(new int[]{2, 7, 11, 15}, 9), 0, 1);     // 2 + 7
+        assert eq(twoSum(new int[]{3, 2, 4}, 6), 1, 2);          // 2 + 4
+        assert eq(twoSum(new int[]{3, 3}, 6), 0, 1);             // two equal values
+        assert twoSum(new int[]{1, 2, 3}, 7) == null;            // no pair
+        assert twoSum(new int[]{}, 5) == null;                   // empty
+        assert twoSum(new int[]{5}, 5) == null;                  // single element
+        assert eq(twoSum(new int[]{-1, -2, -3, -4}, -6), 1, 3);  // negatives
+        assert eq(twoSum(new int[]{0, 4, 3, 0}, 0), 0, 3);       // two zeros
+        System.out.println("Hashing for O(1) Lookup: all asserts passed");
     }
 }

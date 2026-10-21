@@ -1,32 +1,42 @@
-// Depth-First Search (DFS) - C++ Example
+// Depth-First Search (DFS) — see main.py for the full explanation and the
+// PATTERN this teaches (dive deep before backtracking; a visited set stops cycles).
 
 #include <iostream>
-#include <unordered_map>
 #include <vector>
-#include <unordered_set>
+#include <string>
+#include <map>
+#include <set>
+#include <cassert>
 
-void dfs(const std::unordered_map<char, std::vector<char>>& graph, char node, std::unordered_set<char>& visited) {
+using Graph = std::map<std::string, std::vector<std::string>>;
+
+void walk(const Graph& graph, const std::string& node,
+          std::set<std::string>& visited, std::vector<std::string>& order) {
     visited.insert(node);
-    std::cout << node << " ";
-    for (char neighbor : graph.at(node)) {
-        if (visited.find(neighbor) == visited.end()) {
-            dfs(graph, neighbor, visited);
+    order.push_back(node);
+    auto it = graph.find(node);
+    if (it != graph.end()) {
+        for (const auto& neighbor : it->second) {
+            if (!visited.count(neighbor)) {
+                walk(graph, neighbor, visited, order);
+            }
         }
     }
 }
 
+std::vector<std::string> dfs(const Graph& graph, const std::string& start) {
+    std::set<std::string> visited;
+    std::vector<std::string> order;
+    walk(graph, start, visited, order);
+    return order;
+}
+
 int main() {
-    std::unordered_map<char, std::vector<char>> graph = {
-        {'A', {'B', 'C'}},
-        {'B', {'D'}},
-        {'C', {'D'}},
-        {'D', {}}
-    };
-
-    std::unordered_set<char> visited;
-    std::cout << "DFS traversal starting from A: ";
-    dfs(graph, 'A', visited);
-    std::cout << std::endl;
-
+    Graph g = {{"A", {"B", "C"}}, {"B", {"D"}}, {"C", {"D"}}, {"D", {}}};
+    assert((dfs(g, "A") == std::vector<std::string>{"A", "B", "D", "C"}));
+    assert((dfs({{"A", {}}}, "A") == std::vector<std::string>{"A"}));
+    assert((dfs({{"A", {"A"}}}, "A") == std::vector<std::string>{"A"}));
+    assert((dfs({{"A", {"B"}}, {"B", {"A"}}}, "A") == std::vector<std::string>{"A", "B"}));
+    std::cout << "Depth-First Search (DFS): all asserts passed" << std::endl;
     return 0;
 }

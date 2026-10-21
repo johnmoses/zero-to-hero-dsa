@@ -1,21 +1,42 @@
-# Application Examples - Python
+"""
+Prefix Sum Applications (Subarray Sum Equals K) — rebuild-it-cold walkthrough.
 
-# Example: Count frequencies of numbers in ranges efficiently
-def count_in_range(prefix, left, right):
-    if left == 0:
-        return prefix[right]
-    return prefix[right] - prefix[left - 1]
+PATTERN:     Prefix Sum + Hash Map — the sum of a subarray (i, j] is prefix[j] -
+             prefix[i]. To count subarrays with a target sum, remember how often each
+             prefix sum has occurred and look up the complement.
+WHEN TO USE: count/find subarrays with an exact sum (values may be negative, so the
+             sliding window does NOT apply). Signal words: "number of subarrays summing
+             to k", "contiguous sum equals", "count ranges with sum = target".
 
-arr = [1, 2, 2, 3, 3, 3, 4]
-max_val = max(arr)
-freq = [0] * (max_val + 1)
+PROBLEM: count contiguous subarrays of `nums` whose sum equals `k`.
+  nums=[1,1,1], k=2 -> 2        nums=[1,2,3], k=3 -> 2  ([1,2] and [3])
 
-for num in arr:
-    freq[num] += 1
+KEY IDEA: let running be the prefix sum up to the current index. A subarray ending
+  here sums to k exactly when some earlier prefix equalled running - k. So keep a
+  map {prefix_sum: how many times seen}; at each step add seen[running - k] to the
+  answer, then record running. Seed seen[0] = 1 so a prefix that itself equals k counts.
+"""
 
-prefix_freq = [0] * len(freq)
-prefix_freq = freq
-for i in range(1, len(freq)):
-    prefix_freq[i] = prefix_freq[i - 1] + freq[i]
+from collections import defaultdict
 
-print("Count of numbers between 2 and 3:", count_in_range(prefix_freq, 2, 3))
+
+def subarray_sum(nums, k):
+    seen = defaultdict(int)
+    seen[0] = 1          # empty prefix: lets a subarray from index 0 count
+    running = 0
+    count = 0
+    for num in nums:
+        running += num
+        count += seen[running - k]   # earlier prefixes that make a k-sum end here
+        seen[running] += 1
+    return count
+
+
+if __name__ == "__main__":
+    assert subarray_sum([1, 1, 1], 2) == 2          # [1,1] twice
+    assert subarray_sum([1, 2, 3], 3) == 2          # [1,2] and [3]
+    assert subarray_sum([1, 2, 3], 7) == 0          # none
+    assert subarray_sum([], 0) == 0                 # empty input
+    assert subarray_sum([3, 4, 7, 2, -3, 1, 4, 2], 7) == 4  # includes negatives
+    assert subarray_sum([0, 0, 0], 0) == 6          # every subarray sums to 0
+    print("Prefix Sum Applications: all asserts passed")

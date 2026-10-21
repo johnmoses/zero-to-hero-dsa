@@ -1,45 +1,50 @@
-// Union Find - C++ example
+// Union-Find (Disjoint Set Union) — see main.py for the full explanation and the
+// PATTERN this teaches (near-O(1) find/union with path compression + union by rank).
 
 #include <iostream>
 #include <vector>
+#include <numeric>
+#include <set>
+#include <cassert>
 
 class UnionFind {
+    std::vector<int> parent;
+    std::vector<int> rank_;
 public:
-    std::vector<int> parent, rank;
-    UnionFind(int size) {
-        parent.resize(size);
-        rank.resize(size, 0);
-        for(int i = 0; i < size; i++)
-            parent[i] = i;
+    explicit UnionFind(int size) : parent(size), rank_(size, 0) {
+        std::iota(parent.begin(), parent.end(), 0); // each its own root
     }
 
     int find(int x) {
-        if(parent[x] != x)
-            parent[x] = find(parent[x]);  // Path compression
+        if (parent[x] != x) parent[x] = find(parent[x]); // path compression
         return parent[x];
     }
 
-    void unionSet(int x, int y) {
-        int rootX = find(x);
-        int rootY = find(y);
-        if(rootX != rootY) {
-            if(rank[rootX] > rank[rootY])
-                parent[rootY] = rootX;
-            else if(rank[rootX] < rank[rootY])
-                parent[rootX] = rootY;
-            else {
-                parent[rootY] = rootX;
-                rank[rootX]++;
-            }
-        }
+    bool unite(int x, int y) {
+        int root_x = find(x), root_y = find(y);
+        if (root_x == root_y) return false;
+        if (rank_[root_x] < rank_[root_y]) std::swap(root_x, root_y);
+        parent[root_y] = root_x;
+        if (rank_[root_x] == rank_[root_y]) rank_[root_x]++;
+        return true;
     }
+
+    bool connected(int x, int y) { return find(x) == find(y); }
 };
 
 int main() {
     UnionFind uf(5);
-    uf.unionSet(0,1);
-    uf.unionSet(1,2);
-    std::cout << (uf.find(0) == uf.find(2)) << std::endl;  // Output: 1 (true)
-    std::cout << (uf.find(3) == uf.find(2)) << std::endl;  // Output: 0 (false)
+    uf.unite(0, 1);
+    uf.unite(1, 2);
+    assert(uf.connected(0, 2));
+    assert(!uf.connected(3, 2));
+    assert(!uf.unite(0, 2));
+    assert(uf.unite(3, 4));
+    assert(uf.connected(3, 4));
+
+    std::set<int> roots;
+    for (int i = 0; i < 5; i++) roots.insert(uf.find(i));
+    assert(roots.size() == 2);
+    std::cout << "Union-Find (DSU): all asserts passed" << std::endl;
     return 0;
 }

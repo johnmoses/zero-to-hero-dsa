@@ -1,52 +1,63 @@
-// Tree Serialization and Deserialization - Java Example
+// Tree Serialization — see main.py for the full explanation and the
+// PATTERN this teaches (preorder DFS with null markers makes the encoding unambiguous).
 
 import java.util.*;
 
 class TreeNode {
     int val;
     TreeNode left, right;
-    TreeNode(int val) {
-        this.val = val;
-    }
+    TreeNode(int val) { this.val = val; }
 }
 
 class TreeSerialization {
 
-    // Serializes a tree to a single string.
-    public String serialize(TreeNode root) {
-        if (root == null) return "#,";
-        return root.val + "," + serialize(root.left) + serialize(root.right);
+    static String serialize(TreeNode root) {
+        StringBuilder sb = new StringBuilder();
+        go(root, sb);
+        return sb.toString();
     }
 
-    // Deserializes encoded data to tree.
-    public TreeNode deserialize(Queue<String> nodes) {
-        String val = nodes.poll();
-        if (val.equals("#")) return null;
+    private static void go(TreeNode node, StringBuilder sb) {
+        if (node == null) { sb.append("#,"); return; }
+        sb.append(node.val).append(",");
+        go(node.left, sb);
+        go(node.right, sb);
+    }
+
+    static TreeNode deserialize(String data) {
+        Deque<String> tokens = new ArrayDeque<>(Arrays.asList(data.split(",")));
+        return build(tokens);
+    }
+
+    private static TreeNode build(Deque<String> tokens) {
+        String val = tokens.poll();
+        if (val == null || val.equals("#")) return null;
         TreeNode node = new TreeNode(Integer.parseInt(val));
-        node.left = deserialize(nodes);
-        node.right = deserialize(nodes);
+        node.left = build(tokens);
+        node.right = build(tokens);
         return node;
     }
 
-    public TreeNode deserialize(String data) {
-        String[] parts = data.split(",");
-        Queue<String> nodes = new LinkedList<>(Arrays.asList(parts));
-        return deserialize(nodes);
+    static List<Integer> inorder(TreeNode node) {
+        if (node == null) return new ArrayList<>();
+        List<Integer> out = new ArrayList<>(inorder(node.left));
+        out.add(node.val);
+        out.addAll(inorder(node.right));
+        return out;
     }
 
     public static void main(String[] args) {
-        TreeSerialization codec = new TreeSerialization();
-
         TreeNode root = new TreeNode(1);
         root.left = new TreeNode(2);
         root.right = new TreeNode(3);
         root.right.left = new TreeNode(4);
         root.right.right = new TreeNode(5);
 
-        String serialized = codec.serialize(root);
-        System.out.println("Serialized tree: " + serialized);
-
-        TreeNode newRoot = codec.deserialize(serialized);
-        System.out.println("Deserialized root value: " + newRoot.val);
+        assert serialize(root).equals("1,2,#,#,3,4,#,#,5,#,#,");
+        assert inorder(deserialize(serialize(root))).equals(inorder(root));
+        assert serialize(null).equals("#,");
+        assert deserialize(serialize(null)) == null;
+        assert inorder(deserialize(serialize(new TreeNode(7)))).equals(List.of(7));
+        System.out.println("Tree Serialization: all asserts passed");
     }
 }

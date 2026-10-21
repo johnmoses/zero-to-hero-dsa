@@ -1,48 +1,43 @@
-# Sweep Line Algorithms - Python example (Counting overlapping intervals)
+"""
+Sweep Line (Max Overlapping Intervals) — rebuild-it-cold walkthrough.
 
-def count_overlaps(intervals):
-    """
-    Counts the maximum number of overlapping intervals using a sweep-line algorithm.
-    """
-    # Create a list of events. Each interval contributes a start and an end event.
+PATTERN:     Sweep Line — turn each interval into a +1 "start" and -1 "end" event,
+             sort the events by position, then sweep left to right keeping a running
+             count. The peak of that count is the answer.
+WHEN TO USE: "max number of overlaps", min meeting rooms, skyline, point-in-ranges.
+             Signal: many intervals, you care about how many are active at once.
+
+PROBLEM: maximum number of intervals overlapping at any single point.
+  [(1,4),(2,5),(3,6)] -> 3   (all three overlap near position 3-4)
+
+KEY IDEA: a start adds 1 to the active count, an end subtracts 1. Process events in
+  sorted order; the running total is how many intervals are active at that position.
+  Track its maximum. TIE RULE: at the same position, process ENDS before STARTS so an
+  interval that ends exactly where another begins isn't counted as overlapping.
+  (Encoding events as (pos, +1) / (pos, -1) sorts -1 before +1 automatically.)
+"""
+
+
+def max_overlaps(intervals):
     events = []
     for start, end in intervals:
-        # A start event is marked with +1
-        events.append((start, 1))
-        # An end event is marked with -1
-        events.append((end, -1))
+        events.append((start, 1))   # +1 at a start
+        events.append((end, -1))    # -1 at an end
+    events.sort()                   # by position; at ties, -1 (end) sorts before +1
 
-    # Sort the events based on their position (the first element of the tuple).
-    # This is the "sweep line" moving from left to right.
-    events.sort()
+    active = 0
+    best = 0
+    for _, delta in events:
+        active += delta
+        best = max(best, active)
+    return best
 
-    active = 0  # Keeps track of the number of active intervals at the current position.
-    max_overlaps = 0  # Stores the maximum number of overlaps found so far.
-
-    # Sweep through the sorted events.
-    for _, event_type in events:
-        # When the sweep line hits a start point, active intervals increase.
-        # When it hits an end point, active intervals decrease.
-        active += event_type
-        # Update the maximum number of overlaps if the current number of active intervals is greater.
-        max_overlaps = max(max_overlaps, active)
-
-    return max_overlaps
 
 if __name__ == "__main__":
-    # Example where the maximum overlap is 3.
-    intervals = [(1, 4), (2, 5), (3, 6)]
-    # Let's trace the events:
-    # Events list will be: [(1, 1), (4, -1), (2, 1), (5, -1), (3, 1), (6, -1)]
-    # After sorting, it becomes: [(1, 1), (2, 1), (3, 1), (4, -1), (5, -1), (6, -1)]
-    #
-    # Now, we sweep through the sorted events:
-    # 1. At position 1, a new interval starts (+1). active = 1. max_overlaps = 1.
-    # 2. At position 2, another interval starts (+1). active = 2. max_overlaps = 2.
-    # 3. At position 3, a third interval starts (+1). active = 3. max_overlaps = 3.
-    # 4. At position 4, an interval ends (-1). active = 2. max_overlaps remains 3.
-    # 5. At position 5, an interval ends (-1). active = 1. max_overlaps remains 3.
-    # 6. At position 6, the last interval ends (-1). active = 0. max_overlaps remains 3.
-    
-    print(f"Intervals: {intervals}")
-    print(f"Maximum number of overlapping intervals: {count_overlaps(intervals)}")  # Output: 3
+    assert max_overlaps([(1, 4), (2, 5), (3, 6)]) == 3     # all three overlap
+    assert max_overlaps([]) == 0                            # no intervals
+    assert max_overlaps([(1, 2)]) == 1                      # single interval
+    assert max_overlaps([(1, 2), (3, 4)]) == 1             # disjoint
+    assert max_overlaps([(1, 2), (2, 3)]) == 1             # touching, not overlapping
+    assert max_overlaps([(1, 5), (2, 3), (4, 6), (4, 5)]) == 3  # peak in the middle
+    print("Sweep Line (Max Overlaps): all asserts passed")

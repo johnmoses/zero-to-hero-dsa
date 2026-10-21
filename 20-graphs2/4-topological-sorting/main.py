@@ -1,91 +1,65 @@
-# Topological Sorting - Python Example (DFS based)
+"""
+Topological Sort — rebuild-it-cold walkthrough.
 
-def topological_sort_util(v, adj, visited, stack):
-    """
-    A recursive helper function that performs Depth First Search (DFS)
-    to find the topological sort.
+PATTERN:     order the nodes of a DAG so every edge u->v puts u BEFORE v. DFS finish
+             order (reversed) gives exactly this; a node is emitted only after all
+             the nodes it depends on.
+WHEN TO USE: tasks with prerequisites, build/compile order, course scheduling, any
+             "do A before B" dependency chain. Signal words: "prerequisite", "build
+             order", "dependencies", "ordering on a DAG".
 
-    Args:
-        v: The current vertex being processed.
-        adj: The adjacency list of the graph.
-        visited: A list to keep track of visited vertices.
-        stack: A list used to store the topological sort order.
-    """
-    # Mark the current node as visited.
-    visited[v] = True
-    
-    # Recur for all the vertices adjacent to this vertex.
-    for neighbor in adj[v]:
-        if not visited[neighbor]:
-            topological_sort_util(neighbor, adj, visited, stack)
-            
-    # After visiting all neighbors (and their descendants), push the current vertex to the stack.
-    # This means a vertex is only added to the stack once all its dependencies are already in the stack.
-    stack.append(v)
+PROBLEM: given V nodes (0..V-1) and directed edges (u, v) meaning "u before v",
+  return one valid ordering.
+  V=6, edges 2->3,3->1,4->0,4->1,5->0,5->2  ->  e.g. [5,4,2,3,1,0]
 
-def construct_adj(V, edges):
-    """
-    A helper function to build an adjacency list from a list of edges.
+KEY IDEA: DFS from each node; push a node onto a stack only AFTER recursing into all
+  its successors. That guarantees every node appears before the ones it points to
+  once you reverse the stack. O(V+E). (This assumes a DAG — a cycle has no valid order.)
+"""
 
-    Args:
-        V: The total number of vertices in the graph.
-        edges: A list of tuples, where each tuple (u, v) represents a directed edge from u to v.
 
-    Returns:
-        An adjacency list representation of the graph.
-    """
+def topological_sort(V, edges):
     adj = [[] for _ in range(V)]
     for u, v in edges:
         adj[u].append(v)
-    return adj
 
-def topological_sort(V, edges):
-    """
-    Performs topological sorting on a directed acyclic graph (DAG).
-
-    Args:
-        V: The total number of vertices (labeled 0 to V-1).
-        edges: A list of tuples representing the directed edges.
-
-    Returns:
-        A list containing the topologically sorted vertices.
-    """
-    # Build the adjacency list for the graph.
-    adj = construct_adj(V, edges)
-    
-    # Initialize data structures.
     visited = [False] * V
     stack = []
-    
-    # Call the recursive helper function for all vertices one by one.
-    # The loop ensures that all disconnected components of the graph are visited.
+
+    def dfs(node):
+        visited[node] = True
+        for nxt in adj[node]:
+            if not visited[nxt]:
+                dfs(nxt)
+        stack.append(node)   # emitted only after all descendants are done
+
     for i in range(V):
         if not visited[i]:
-            topological_sort_util(i, adj, visited, stack)
-            
-    # The stack now contains vertices in reverse topological order.
-    # Reverse the stack to get the correct topological sort.
-    return stack[::-1]
+            dfs(i)
+    return stack[::-1]       # reverse finish order = topological order
 
-# --- Example Usage ---
 
-# Number of vertices in the graph.
-V = 6
+def _is_valid_topo_order(order, V, edges):
+    """Test helper: a permutation of 0..V-1 with every u before its v."""
+    if sorted(order) != list(range(V)):
+        return False
+    pos = {node: i for i, node in enumerate(order)}
+    return all(pos[u] < pos[v] for u, v in edges)
 
-# List of directed edges (u, v) means an edge from vertex u to vertex v.
-# This implies that task u must be completed before task v.
-edges = [
-    (2, 3), # Task 2 must be done before task 3
-    (3, 1), # Task 3 must be done before task 1
-    (4, 0), # etc.
-    (4, 1),
-    (5, 0),
-    (5, 2)
-]
 
-# Get the topological sort order.
-result = topological_sort(V, edges)
+if __name__ == "__main__":
+    edges = [(2, 3), (3, 1), (4, 0), (4, 1), (5, 0), (5, 2)]
+    assert _is_valid_topo_order(topological_sort(6, edges), 6, edges)
 
-# A valid topological sort for this graph is [5, 4, 2, 3, 1, 0].
-# This is one of several possible valid orderings.
-print("Topological sort order:", result)
+    # simple chain 0->1->2->3 has exactly one valid order
+    assert topological_sort(4, [(0, 1), (1, 2), (2, 3)]) == [0, 1, 2, 3]
+
+    # no edges: any permutation valid; result is a permutation of all nodes
+    assert sorted(topological_sort(3, [])) == [0, 1, 2]
+
+    # diamond 0->1, 0->2, 1->3, 2->3
+    d_edges = [(0, 1), (0, 2), (1, 3), (2, 3)]
+    assert _is_valid_topo_order(topological_sort(4, d_edges), 4, d_edges)
+
+    assert topological_sort(1, []) == [0]   # single node
+    print("Topological Sort: all asserts passed")

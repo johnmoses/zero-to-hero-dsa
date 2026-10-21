@@ -1,33 +1,29 @@
-# One-Dimensional Dynamic Programming Patterns
+# 1D DP Patterns
 
-## Introduction
+`TIER: 1` · **Pattern:** 1D Dynamic Programming · **Tags:** DP
+**See also:** [LeetCode 70 — Climbing Stairs](https://leetcode.com/problems/climbing-stairs/)
 
-One-dimensional (1D) dynamic programming involves problems where the state can be represented with a single parameter, often an index. These problems typically use a one-dimensional array (or list) to store intermediate results, making solutions efficient and easier to implement.
+## Problem
 
-## Details
+Climbing `n` stairs taking 1 or 2 steps at a time — how many distinct ways?
 
-1D DP problems often involve sequences or linear structures such as arrays or strings. The core idea is to define a state that represents a solution to a subproblem based on a position or size and then build upon smaller states to solve larger ones.
+```
+n = 2 -> 2    n = 5 -> 8
+```
 
-Common examples include problems related to counting, optimization, and subsequences. Key to solving these problems efficiently is identifying the recurrence relation and knowing how to iteratively compute the DP array.
+## When to use this pattern
 
-## Examples
+Count ways / min cost along a 1-D sequence where each state depends on a few
+previous states. Signal words: "how many ways", "each step you can do X or Y",
+"min/max cost to reach n".
 
-Typical 1D DP problems include:
+## Key idea
 
-- Climbing Stairs: Counting distinct ways to reach the top.
-- Maximum Subarray Sum: Finding a contiguous subarray with the maximum sum.
-- House Robber: Maximizing sum without robbing adjacent houses.
-- Fibonacci sequence using tabulation or memoization.
+You reach step `i` from `i-1` or `i-2`, so `dp[i] = dp[i-1] + dp[i-2]` (Fibonacci).
+Each state reuses two solved subproblems → O(n). See
+[`../../PATTERNS.md`](../../PATTERNS.md).
 
-These problems showcase how to transition from smaller subproblems (like previous indices) to larger ones.
+## Solution
 
-## Key Concepts
-
-- **State definition:** Usually index-based.
-- **Transition:** How each state relates to previous states.
-- **Base cases:** Initial subproblems with known solutions.
-- **Space optimization:** Many 1D DP problems can be optimized to use constant space.
-
-## Summary
-
-One-dimensional DP patterns are fundamental in many algorithmic problems involving sequences. Mastering these patterns builds a strong foundation for more complex DP problems encountered in higher dimensions or generalized
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

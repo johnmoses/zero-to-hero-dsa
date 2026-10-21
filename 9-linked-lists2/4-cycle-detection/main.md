@@ -1,20 +1,28 @@
-# Cycle Detection in Linked Lists
+# Cycle Detection (Floyd's)
 
-## Introduction
-Cycle detection identifies whether a linked list contains a loop, where a node’s next pointer points back to a previous node.
+`TIER: 1` · **Pattern:** Fast & Slow Pointers (application) ·
+**Tags:** Linked List, Two Pointers
+**See also:** [LeetCode 141 — Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/)
 
-## Details
-The fast and slow pointers technique (Floyd’s Tortoise and Hare) detects cycles by moving pointers at different speeds and checking for meeting points.
+> This is the cycle-detection application of **Fast & Slow Pointers**. The full
+> pattern walkthrough is the canonical home at
+> [`../../8-linked-lists1/3-fast-and-slow-pointers`](../../8-linked-lists1/3-fast-and-slow-pointers).
 
-Detecting cycles prevents infinite loops and is essential in various applications.
+## Problem
 
-## Examples
-If fast and slow pointers meet, a cycle exists.
+Return `True` iff the linked list contains a cycle.
 
-## Key Concepts
-- Use two pointers moving at different speeds.  
-- Meeting point indicates a cycle.  
-- Detection in O(n) time and O(1) space.
+```
+1 -> 2 -> 3 -> (back to 2)  -> True
+1 -> 2 -> 3 -> None         -> False
+```
 
-## Summary
-Cycle detection is fundamental for safe traversal of linked lists and related data structures.
+## Key idea
+
+Slow +1, fast +2. A loop makes fast lap slow so they meet; no loop and fast runs off
+the end. See [`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

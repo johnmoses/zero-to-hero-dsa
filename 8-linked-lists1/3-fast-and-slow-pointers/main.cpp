@@ -1,14 +1,38 @@
-// Fast and Slow Pointers - C++ Example
+// Fast & Slow Pointers — see main.py for the full explanation and the
+// PATTERN this teaches (two pointers at different speeds expose structure, O(1) space).
 
 #include <iostream>
+#include <vector>
+#include <cassert>
 
 struct Node {
     int data;
     Node* next;
-    Node(int val) : data(val), next(nullptr) {}
+    Node(int d) : data(d), next(nullptr) {}
 };
 
-bool hasCycle(Node* head) {
+Node* build(const std::vector<int>& values) {
+    Node* head = nullptr;
+    Node* tail = nullptr;
+    for (int v : values) {
+        Node* node = new Node(v);
+        if (!head) { head = tail = node; }
+        else { tail->next = node; tail = node; }
+    }
+    return head;
+}
+
+Node* find_middle(Node* head) {
+    Node* slow = head;
+    Node* fast = head;
+    while (fast && fast->next) {
+        slow = slow->next;        // +1
+        fast = fast->next->next;  // +2
+    }
+    return slow;
+}
+
+bool has_cycle(Node* head) {
     Node* slow = head;
     Node* fast = head;
     while (fast && fast->next) {
@@ -20,13 +44,18 @@ bool hasCycle(Node* head) {
 }
 
 int main() {
-    Node* head = new Node(1);
-    head->next = new Node(2);
-    head->next->next = new Node(3);
-    head->next->next->next = head->next; // create cycle
+    assert(find_middle(build({1, 2, 3, 4, 5}))->data == 3); // odd
+    assert(find_middle(build({1, 2, 3, 4}))->data == 3);    // even -> second
+    assert(find_middle(build({1}))->data == 1);             // single
+    assert(find_middle(build({1, 2}))->data == 2);          // two
 
-    std::cout << "Cycle detected: " << (hasCycle(head) ? "true" : "false") << std::endl;
+    assert(!has_cycle(build({1, 2, 3})));                   // straight
+    assert(!has_cycle(nullptr));                            // empty
 
-    // Note: memory leak due to cycle, omitted for brevity
+    Node* looped = build({1, 2, 3, 4});
+    looped->next->next->next->next = looped->next;          // 4 -> 2
+    assert(has_cycle(looped));
+
+    std::cout << "Fast & Slow Pointers: all asserts passed" << std::endl;
     return 0;
 }

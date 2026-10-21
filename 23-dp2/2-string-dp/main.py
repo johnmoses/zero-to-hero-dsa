@@ -1,32 +1,46 @@
-# String DP - Python example (Edit Distance)
+"""
+String DP (Edit Distance) — rebuild-it-cold walkthrough.
+
+PATTERN:     2D DP over two strings — a specialization of the grid pattern where each
+             cell combines insert/delete/replace costs from its three neighbors.
+WHEN TO USE: "minimum operations to turn A into B", fuzzy matching, spell-check,
+             diff. Signal words: "edit distance", "min insertions/deletions",
+             "transform one string into another".
+
+PROBLEM (edit distance / Levenshtein): fewest single-char insert, delete, or replace
+  operations to turn word1 into word2.
+  "horse" -> "ros"  = 3     "intention" -> "execution"  = 5
+
+KEY IDEA: dp[i][j] = cost to convert the first i chars of word1 into the first j of
+  word2. If the current chars match, cost carries over from the diagonal dp[i-1][j-1].
+  Else take 1 + the cheapest of: delete (dp[i-1][j]), insert (dp[i][j-1]), replace
+  (dp[i-1][j-1]). Row/col 0 = cost of building from/into an empty string.
+"""
+
 
 def edit_distance(word1, word2):
     m, n = len(word1), len(word2)
-    # Create a DP table to store the edit distances.
     dp = [[0] * (n + 1) for _ in range(m + 1)]
-
-    # Initialize the first row and column of the DP table.
-    # This represents the cost of converting a string to an empty string.
     for i in range(m + 1):
-        dp[i][0] = i
+        dp[i][0] = i   # delete i chars to reach ""
     for j in range(n + 1):
-        dp[0][j] = j
-
-    # Fill the rest of the table.
+        dp[0][j] = j   # insert j chars from ""
     for i in range(1, m + 1):
         for j in range(1, n + 1):
-            # If the characters are the same, no operation is needed, so the cost is the same as for the previous substrings.
             if word1[i - 1] == word2[j - 1]:
-                dp[i][j] = dp[i - 1][j - 1]
+                dp[i][j] = dp[i - 1][j - 1]            # chars equal -> no new cost
             else:
-                # If characters are different, we consider the three operations and take the minimum cost.
-                dp[i][j] = 1 + min(dp[i - 1][j],      # Deletion from word1
-                                   dp[i][j - 1],      # Insertion into word1
-                                   dp[i - 1][j - 1])  # Replacement
-    # The value at the bottom-right corner is the minimum edit distance between the two full strings.
+                dp[i][j] = 1 + min(dp[i - 1][j],       # delete
+                                   dp[i][j - 1],       # insert
+                                   dp[i - 1][j - 1])   # replace
     return dp[m][n]
 
+
 if __name__ == "__main__":
-    w1 = "horse"
-    w2 = "ros"
-    print(edit_distance(w1, w2))  # Output: 3
+    assert edit_distance("horse", "ros") == 3
+    assert edit_distance("intention", "execution") == 5
+    assert edit_distance("", "abc") == 3          # pure insertions
+    assert edit_distance("abc", "") == 3          # pure deletions
+    assert edit_distance("abc", "abc") == 0       # identical
+    assert edit_distance("a", "b") == 1           # single replace
+    print("String DP: all asserts passed")

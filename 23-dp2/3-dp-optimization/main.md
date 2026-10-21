@@ -1,36 +1,29 @@
-# Dynamic Programming Optimization Techniques
+# DP Optimization (rolling variables)
 
-## Introduction
+`TIER: 1` · **Pattern:** Space-optimized DP · **Tags:** DP
+**See also:** [LeetCode 509 — Fibonacci Number](https://leetcode.com/problems/fibonacci-number/)
 
-DP Optimization techniques aim to improve the performance of dynamic programming solutions by reducing their time or space complexity. These optimizations are crucial for making DP algorithms practical for large input sizes.
+## Problem
 
-## Details
+Compute the nth Fibonacci number in O(1) space.
 
-Common optimization strategies include:
+```
+fib(0)=0, fib(1)=1, fib(10)=55
+```
 
-- **Space Optimization:** Reducing memory usage by storing only relevant previous states instead of the entire DP table.
-- **Mathematical Optimizations:** Such as the Convex Hull Trick and Knuth Optimization to reduce time complexity in specific DP recurrence relations.
-- **Bitmask DP:** Using bitmasks to represent subsets efficiently.
-- **State Reduction:** Simplifying the state representation to minimize redundant computations.
+## When to use this pattern
 
-Applying these techniques requires understanding the problem's structure and dependencies among subproblems.
+Any 1D DP whose recurrence reaches back a constant number of steps (Fibonacci,
+climbing stairs, house robber, max subarray). Signal words: "O(n) DP but O(1)
+space", "optimize the DP's memory".
 
-## Examples
+## Key idea
 
-- Space-optimized Fibonacci and Knapsack solutions.
-- Using rolling arrays to reduce space complexity from O(n) or O(m*n) to O(1) or O(n).
-- Knuth optimization for optimal binary search tree.
-- Convex Hull Trick for DP with linear or convex cost functions.
+`dp[i] = dp[i-1] + dp[i-2]` only reads the last two entries, so the full array wastes
+memory. Keep two rolling variables and slide them forward → O(1) space, same O(n)
+time. See [`../../PATTERNS.md`](../../PATTERNS.md).
 
-These optimizations are problem-specific but generally improve scalability and reduce resource usage.
+## Solution
 
-## Key Concepts
-
-- Trade-off between time and space complexity.
-- Recognizing problem structures amenable to optimization.
-- Using mathematical insights to improve DP recurrences.
-- Importance of careful implementation to avoid bugs when optimizing.
-
-## Summary
-
-Dynamic programming optimization techniques enhance the efficiency of DP algorithms, making them feasible for larger or more complex problems. Mastery of these methods is essential for advanced algorithm design and competitive programming.
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

@@ -1,40 +1,30 @@
-# Union Find (Disjoint Set Union)
+# Union-Find (Disjoint Set Union)
 
-## Introduction
+`TIER: 1` · **Pattern:** Union-Find (DSU) · **Tags:** Union-Find, Graph
+**See also:** [LeetCode 547 — Number of Provinces](https://leetcode.com/problems/number-of-provinces/)
 
-Union Find, also known as Disjoint Set Union (DSU), is a data structure that keeps track of elements partitioned into disjoint sets. It supports efficient union and find operations used to manage connectivity and component grouping problems.
+## Problem
 
-## Details
+Maintain disjoint sets with two operations: `find(x)` (which set?) and `union(x, y)`
+(merge). `connected(x, y)` answers whether two elements share a set.
 
-Key operations:
+```
+union(0,1); union(1,2)  ->  connected(0,2) = True, connected(3,2) = False
+```
 
-- **Find:** Determine which set an element belongs to.
-- **Union:** Merge two sets into one.
+## When to use this pattern
 
-Union Find is widely used in problems that involve connectivity, such as network connectivity, cycle detection in graphs, and clustering.
+Connectivity, counting connected components, cycle detection in an **undirected**
+graph, Kruskal's MST. Signal words: "are these connected?", "number of groups",
+"merge accounts", "friend circles".
 
-Optimizations include:
+## Key idea
 
-- **Path Compression:** Shortens the paths in the find operation.
-- **Union by Rank/Size:** Attaches the smaller tree under the root of the larger tree to keep the tree shallow.
+Each set is a tree whose root is its id. `find` walks to the root (compressing the
+path on the way back); `union` links one root under the other by rank. Together these
+give effectively O(1) amortized operations. See [`../../PATTERNS.md`](../../PATTERNS.md).
 
-With these optimizations, Union Find operations work in almost constant amortized time.
+## Solution
 
-## Examples
-
-Applications:
-
-- Detecting cycles in an undirected graph.
-- Kruskal’s Minimum Spanning Tree algorithm.
-- Finding connected components.
-
-## Key Concepts
-
-- Disjoint sets representation with parent pointers.
-- Efficient union and find with path compression.
-- Amortized inverse Ackermann time complexity.
-- Use cases in graph algorithms.
-
-## Summary
-
-Union Find is a fundamental data structure for dynamically managing disjoint sets and connectivity queries, essential for many graph and clustering
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

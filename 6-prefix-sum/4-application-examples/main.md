@@ -1,26 +1,29 @@
-# Application Examples of Prefix Sum and Difference Arrays
+# Prefix Sum Applications (Subarray Sum Equals K)
 
-## Introduction
-Prefix sums and difference arrays have many practical applications in algorithmic problems and data processing.
+`TIER: 1` · **Pattern:** Prefix Sum + Hash Map · **Tags:** Array, Prefix Sum, Hash Table
+**See also:** [LeetCode 560 — Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/)
 
-## Details
-Applications include:
+## Problem
 
-- Range sum queries.  
-- Range update queries.  
-- Counting frequencies.  
-- Calculating overlapping intervals.  
-- Efficient histogram computations.
+Count contiguous subarrays of `nums` whose sum equals `k`.
 
-Understanding applications aids in recognizing when to apply these techniques.
+```
+nums=[1,1,1], k=2 -> 2        nums=[1,2,3], k=3 -> 2
+```
 
-## Examples
-Finding the number of elements within a given range in O(1) time after preprocessing.
+## When to use this pattern
 
-## Key Concepts
-- Widely applicable in range query problems.  
-- Enable quick updates and queries.  
-- Simplify complex interval-based problems.
+Count/find subarrays with an exact sum when values may be **negative** (so sliding
+window won't work). Signal words: "number of subarrays summing to k", "contiguous
+sum equals", "count ranges with sum = target".
 
-## Summary
-Mastering applications of prefix sums and difference arrays empowers developers to handle a broad class of computational problems efficiently.
+## Key idea
+
+A subarray ending here sums to `k` when some earlier prefix equalled `running - k`.
+Keep a map of prefix-sum counts, add `seen[running - k]` each step, seed `seen[0]=1`.
+See [`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

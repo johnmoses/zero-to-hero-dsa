@@ -1,14 +1,28 @@
-// Cycle Detection - C++ Example
+// Cycle Detection (Floyd's) — Fast & Slow Pointers application.
+// Full PATTERN walkthrough: ../../8-linked-lists1/3-fast-and-slow-pointers (and main.py here).
 
 #include <iostream>
+#include <vector>
+#include <cassert>
 
 struct Node {
     int data;
     Node* next;
-    Node(int val) : data(val), next(nullptr) {}
+    Node(int d) : data(d), next(nullptr) {}
 };
 
-bool detectCycle(Node* head) {
+Node* build(const std::vector<int>& values) {
+    Node* head = nullptr;
+    Node* tail = nullptr;
+    for (int v : values) {
+        Node* node = new Node(v);
+        if (!head) { head = tail = node; }
+        else { tail->next = node; tail = node; }
+    }
+    return head;
+}
+
+bool detect_cycle(Node* head) {
     Node* slow = head;
     Node* fast = head;
     while (fast && fast->next) {
@@ -20,12 +34,18 @@ bool detectCycle(Node* head) {
 }
 
 int main() {
-    Node* head = new Node(1);
-    head->next = new Node(2);
-    head->next->next = new Node(3);
-    head->next->next->next = head->next;  // cycle
+    assert(!detect_cycle(build({1, 2, 3}))); // straight
+    assert(!detect_cycle(nullptr));          // empty
+    assert(!detect_cycle(build({1})));       // single node
 
-    std::cout << "Cycle detected: " << (detectCycle(head) ? "true" : "false") << std::endl;
+    Node* looped = build({1, 2, 3});
+    looped->next->next->next = looped->next; // 3 -> 2
+    assert(detect_cycle(looped));
 
+    Node* self_loop = build({1});
+    self_loop->next = self_loop;             // 1 -> 1
+    assert(detect_cycle(self_loop));
+
+    std::cout << "Cycle Detection (Floyd's): all asserts passed" << std::endl;
     return 0;
 }

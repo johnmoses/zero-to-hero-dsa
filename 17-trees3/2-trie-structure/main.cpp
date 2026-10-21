@@ -1,45 +1,63 @@
-// Trie Structure - C++ Example
+// Trie (Prefix Tree) — see main.py for the full explanation and the
+// PATTERN this teaches (a character-keyed tree; ops cost O(word length)).
 
 #include <iostream>
+#include <string>
 #include <unordered_map>
-using namespace std;
+#include <memory>
+#include <cassert>
 
 struct TrieNode {
-    unordered_map<char, TrieNode*> children;
-    bool is_end_of_word;
-    TrieNode() : is_end_of_word(false) {}
+    std::unordered_map<char, std::unique_ptr<TrieNode>> children;
+    bool is_end = false;
 };
 
 class Trie {
-    TrieNode* root;
-public:
-    Trie() { root = new TrieNode(); }
+    TrieNode root;
 
-    void insert(const string& word) {
-        TrieNode* curr = root;
-        for (char c : word) {
-            if (curr->children.find(c) == curr->children.end())
-                curr->children[c] = new TrieNode();
-            curr = curr->children[c];
+    const TrieNode* find(const std::string& prefix) const {
+        const TrieNode* node = &root;
+        for (char ch : prefix) {
+            auto it = node->children.find(ch);
+            if (it == node->children.end()) return nullptr;
+            node = it->second.get();
         }
-        curr->is_end_of_word = true;
+        return node;
     }
 
-    bool search(const string& word) {
-        TrieNode* curr = root;
-        for (char c : word) {
-            if (curr->children.find(c) == curr->children.end())
-                return false;
-            curr = curr->children[c];
+public:
+    void insert(const std::string& word) {
+        TrieNode* node = &root;
+        for (char ch : word) {
+            if (!node->children.count(ch)) node->children[ch] = std::make_unique<TrieNode>();
+            node = node->children[ch].get();
         }
-        return curr->is_end_of_word;
+        node->is_end = true;
+    }
+
+    bool search(const std::string& word) const {
+        const TrieNode* node = find(word);
+        return node != nullptr && node->is_end;
+    }
+
+    bool starts_with(const std::string& prefix) const {
+        return find(prefix) != nullptr;
     }
 };
 
 int main() {
     Trie trie;
     trie.insert("apple");
-    cout << "Search 'apple': " << (trie.search("apple") ? "true" : "false") << endl;
-    cout << "Search 'app': " << (trie.search("app") ? "true" : "false") << endl;
+    assert(trie.search("apple"));
+    assert(!trie.search("app"));
+    assert(trie.starts_with("app"));
+    assert(!trie.starts_with("apx"));
+    assert(!trie.search("apple "));
+
+    trie.insert("app");
+    assert(trie.search("app"));
+    assert(!trie.search("ap"));
+    assert(trie.starts_with("a"));
+    std::cout << "Trie (Prefix Tree): all asserts passed" << std::endl;
     return 0;
 }

@@ -1,46 +1,41 @@
-# Interval Algorithms - Python example (Merge Intervals)
+"""
+Interval Algorithms (Merge Intervals) — rebuild-it-cold walkthrough.
+
+PATTERN:     Sort-then-sweep intervals — sort by start, then walk once, merging each
+             interval into the previous whenever they touch/overlap.
+WHEN TO USE: merge/insert/count overlapping ranges, free-time, meeting rooms. Signal:
+             "intervals", "merge overlapping", "[start, end] ranges". Sorting is what
+             makes a single linear pass sufficient.
+
+PROBLEM: merge all overlapping intervals.
+  [(1,3),(2,6),(8,10),(15,18)] -> [(1,6),(8,10),(15,18)]
+
+KEY IDEA: after sorting by start, overlaps can only happen with the MOST RECENT kept
+  interval. If the current start <= last end, they overlap -> extend last's end to the
+  max of the two. Otherwise the current interval begins a new group. O(n log n) from
+  the sort; the merge pass is O(n).
+"""
+
 
 def merge_intervals(intervals):
-    """
-    Merges overlapping intervals from a list of intervals.
-    """
     if not intervals:
         return []
-
-    # Sort the intervals based on their starting point.
-    # This is a crucial step to ensure that we can process intervals in order.
-    intervals.sort(key=lambda x: x[0])
-    
-    # Initialize the list of merged intervals with the first interval.
+    intervals = sorted(intervals, key=lambda x: x[0])
     merged = [intervals[0]]
-
-    # Iterate through the rest of the intervals.
-    for current in intervals[1:]:
-        last = merged[-1]  # Get the last interval in the merged list.
-        
-        # Check if the current interval overlaps with the last merged interval.
-        # Overlap occurs if the start of the current interval is less than or equal to the end of the last merged interval.
-        if current[0] <= last[1]:
-            # If they overlap, merge them by updating the end of the last interval.
-            # The new end is the maximum of the ends of the two overlapping intervals.
-            merged[-1] = (last[0], max(last[1], current[1]))
+    for start, end in intervals[1:]:
+        last_start, last_end = merged[-1]
+        if start <= last_end:                       # overlaps the last kept interval
+            merged[-1] = (last_start, max(last_end, end))
         else:
-            # If there is no overlap, the current interval is a new, separate interval.
-            merged.append(current)
-
+            merged.append((start, end))             # disjoint -> new group
     return merged
 
+
 if __name__ == "__main__":
-    intervals = [(1,3), (2,6), (8,10), (15,18)]
-    # Expected output after merging: [(1, 6), (8, 10), (15, 18)]
-    # Let's trace the execution:
-    # 1. The intervals are sorted (they are already sorted in this case).
-    # 2. 'merged' is initialized with the first interval: [(1, 3)]
-    # 3. The next interval (2, 6) is considered. Since 2 <= 3, it overlaps.
-    #    The merged interval is updated to (1, max(3, 6)), which is (1, 6). 'merged' is now [(1, 6)].
-    # 4. The next interval (8, 10) is considered. Since 8 > 6, there is no overlap.
-    #    (8, 10) is added to 'merged'. 'merged' is now [(1, 6), (8, 10)].
-    # 5. The final interval (15, 18) is considered. Since 15 > 10, there is no overlap.
-    #    (15, 18) is added to 'merged'. 'merged' is now [(1, 6), (8, 10), (15, 18)].
-    print(f"Original intervals: {intervals}")
-    print(f"Merged intervals: {merge_intervals(intervals)}")
+    assert merge_intervals([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]
+    assert merge_intervals([]) == []                              # empty
+    assert merge_intervals([(1, 4)]) == [(1, 4)]                  # single interval
+    assert merge_intervals([(1, 4), (4, 5)]) == [(1, 5)]          # touching endpoints merge
+    assert merge_intervals([(1, 10), (2, 3), (4, 5)]) == [(1, 10)]  # one swallows the rest
+    assert merge_intervals([(5, 6), (1, 2)]) == [(1, 2), (5, 6)]  # unsorted input
+    print("Interval Algorithms (Merge Intervals): all asserts passed")

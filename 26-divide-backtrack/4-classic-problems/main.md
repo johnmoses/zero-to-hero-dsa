@@ -1,35 +1,28 @@
-# Classic Divide and Conquer Problems
+# Classic D&C (Quickselect — kth smallest)
 
-## Introduction
+`TIER: 1` · **Pattern:** Divide & Conquer (prune one side) · **Tags:** Array, Recursion, Quickselect
+**See also:** [LeetCode 215 — Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/)
 
-This topic explores well-known classic problems effectively solved by divide and conquer strategies. These problems illustrate practical applications of the paradigm and demonstrate common patterns.
+## Problem
 
-## Details
+Return the kth **smallest** element (k is 1-based).
 
-Classic problems include:
+```
+[7,10,4,3,20,15], k=3 -> 7        k=1 -> 3
+```
 
-- **Binary Search:** Searching a sorted array in logarithmic time by dividing the search space.
-- **Merge Sort:** Efficient sorting via recursive splitting and merging.
-- **Quick Sort:** Sorting by partitioning around a pivot.
-- **Closest Pair of Points:** Finding the closest pair in a set of points using recursive spatial partitioning.
-- **Strassen’s Matrix Multiplication:** A faster matrix multiplication algorithm using divide and conquer.
+## When to use this pattern
 
-Studying these problems aids in understanding the design and analysis of divide and conquer algorithms.
+Find the kth smallest/largest or the median without fully sorting. Signal words:
+"kth largest/smallest", "median", "top k" when one value is wanted. Average O(n).
 
-## Examples
+## Key idea
 
-- Binary Search on sorted arrays.
-- Merge Sort and Quick Sort for sorting.
-- Divide and conquer approach to closest points.
-- Applications in computational geometry and numerical methods.
+Partition around a pivot (pivot lands at its final index `p`); recurse into only the
+half that contains index `k-1`. Discarding one half each step gives O(n) average.
+See [`../../PATTERNS.md`](../../PATTERNS.md).
 
-## Key Concepts
+## Solution
 
-- Recursion and problem reduction.
-- Balancing subproblems for optimal performance.
-- Efficient combining of subproblem solutions.
-- Trade-offs in pivot selection and partitioning.
-
-## Summary
-
-Classic divide and conquer problems form the foundation of many algorithms across domains. Mastery of these problems equips you to identify and implement efficient recursive solutions.
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

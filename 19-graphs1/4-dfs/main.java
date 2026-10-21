@@ -1,27 +1,40 @@
-// Depth-First Search (DFS) - Java Example
+// Depth-First Search (DFS) — see main.py for the full explanation and the
+// PATTERN this teaches (dive deep before backtracking; a visited set stops cycles).
 
 import java.util.*;
 
 class DFSGraph {
-    public static void dfs(Map<String, List<String>> graph, String node, Set<String> visited) {
+
+    static List<String> dfs(Map<String, List<String>> graph, String start) {
+        Set<String> visited = new HashSet<>();
+        List<String> order = new ArrayList<>();
+        walk(graph, start, visited, order);
+        return order;
+    }
+
+    private static void walk(Map<String, List<String>> graph, String node,
+                             Set<String> visited, List<String> order) {
         visited.add(node);
-        System.out.print(node + " ");
+        order.add(node);
         for (String neighbor : graph.getOrDefault(node, Collections.emptyList())) {
             if (!visited.contains(neighbor)) {
-                dfs(graph, neighbor, visited);
+                walk(graph, neighbor, visited, order);
             }
         }
     }
 
     public static void main(String[] args) {
-        Map<String, List<String>> graph = new HashMap<>();
-        graph.put("A", Arrays.asList("B", "C"));
-        graph.put("B", Arrays.asList("D"));
-        graph.put("C", Arrays.asList("D"));
-        graph.put("D", Collections.emptyList());
+        Map<String, List<String>> g = new HashMap<>();
+        g.put("A", Arrays.asList("B", "C"));
+        g.put("B", Arrays.asList("D"));
+        g.put("C", Arrays.asList("D"));
+        g.put("D", Collections.emptyList());
+        assert dfs(g, "A").equals(Arrays.asList("A", "B", "D", "C"));
 
-        Set<String> visited = new HashSet<>();
-        System.out.print("DFS traversal starting from A: ");
-        dfs(graph, "A", visited);
+        assert dfs(Map.of("A", List.of()), "A").equals(List.of("A"));
+        assert dfs(Map.of("A", List.of("A")), "A").equals(List.of("A"));
+        assert dfs(Map.of("A", List.of("B"), "B", List.of("A")), "A").equals(Arrays.asList("A", "B"));
+
+        System.out.println("Depth-First Search (DFS): all asserts passed");
     }
 }

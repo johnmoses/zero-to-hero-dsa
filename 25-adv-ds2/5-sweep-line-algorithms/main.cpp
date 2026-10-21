@@ -1,30 +1,35 @@
-// Sweep Line Algorithms - C++ example (Counting overlapping intervals)
+// Sweep Line (Max Overlapping Intervals) — see main.py for the full explanation and
+// the PATTERN this teaches (+1/-1 events, sort, sweep a running active count).
 
 #include <iostream>
 #include <vector>
 #include <algorithm>
+#include <cassert>
 
-using namespace std;
-
-int countOverlaps(vector<pair<int,int>>& intervals) {
-    vector<pair<int,int>> events;
-    for(auto &interval : intervals) {
-        events.push_back({interval.first, 1});  // Interval start
-        events.push_back({interval.second, -1}); // Interval end
+int max_overlaps(const std::vector<std::pair<int, int>>& intervals) {
+    std::vector<std::pair<int, int>> events; // (position, +1 start / -1 end)
+    for (auto& iv : intervals) {
+        events.push_back({iv.first, 1});
+        events.push_back({iv.second, -1});
     }
+    // sort by position; at ties, -1 (end) before +1 (start)
+    std::sort(events.begin(), events.end());
 
-    sort(events.begin(), events.end());
-
-    int active = 0, maxOverlaps = 0;
-    for(auto &event : events) {
-        active += event.second;
-        maxOverlaps = max(maxOverlaps, active);
+    int active = 0, best = 0;
+    for (auto& [pos, delta] : events) {
+        active += delta;
+        best = std::max(best, active);
     }
-    return maxOverlaps;
+    return best;
 }
 
 int main() {
-    vector<pair<int,int>> intervals = {{1,3}, {2,5}, {4,6}, {7,8}};
-    cout << countOverlaps(intervals) << endl;  // Output: 3
+    assert(max_overlaps({{1, 4}, {2, 5}, {3, 6}}) == 3);
+    assert(max_overlaps({}) == 0);
+    assert(max_overlaps({{1, 2}}) == 1);
+    assert(max_overlaps({{1, 2}, {3, 4}}) == 1);
+    assert(max_overlaps({{1, 2}, {2, 3}}) == 1);
+    assert(max_overlaps({{1, 5}, {2, 3}, {4, 6}, {4, 5}}) == 3);
+    std::cout << "Sweep Line (Max Overlaps): all asserts passed" << std::endl;
     return 0;
 }

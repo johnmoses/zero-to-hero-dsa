@@ -1,17 +1,34 @@
-// Fast and Slow Pointers - Java Example
+// Fast & Slow Pointers — see main.py for the full explanation and the
+// PATTERN this teaches (two pointers at different speeds expose structure, O(1) space).
 
 class Node {
     int data;
     Node next;
-    Node(int data) {
-        this.data = data;
-        this.next = null;
-    }
+    Node(int data) { this.data = data; this.next = null; }
 }
 
 class FastSlowPointers {
 
-    public static boolean hasCycle(Node head) {
+    static Node build(int[] values) {
+        Node head = null, tail = null;
+        for (int v : values) {
+            Node node = new Node(v);
+            if (head == null) { head = tail = node; }
+            else { tail.next = node; tail = node; }
+        }
+        return head;
+    }
+
+    static Node findMiddle(Node head) {
+        Node slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;       // +1
+            fast = fast.next.next;  // +2
+        }
+        return slow;
+    }
+
+    static boolean hasCycle(Node head) {
         Node slow = head, fast = head;
         while (fast != null && fast.next != null) {
             slow = slow.next;
@@ -22,11 +39,18 @@ class FastSlowPointers {
     }
 
     public static void main(String[] args) {
-        Node head = new Node(1);
-        head.next = new Node(2);
-        head.next.next = new Node(3);
-        head.next.next.next = head.next; // cycle
+        assert findMiddle(build(new int[]{1, 2, 3, 4, 5})).data == 3; // odd
+        assert findMiddle(build(new int[]{1, 2, 3, 4})).data == 3;    // even -> second
+        assert findMiddle(build(new int[]{1})).data == 1;             // single
+        assert findMiddle(build(new int[]{1, 2})).data == 2;          // two
 
-        System.out.println("Cycle detected: " + hasCycle(head));
+        assert !hasCycle(build(new int[]{1, 2, 3}));                  // straight
+        assert !hasCycle(null);                                       // empty
+
+        Node looped = build(new int[]{1, 2, 3, 4});
+        looped.next.next.next.next = looped.next;                     // 4 -> 2
+        assert hasCycle(looped);
+
+        System.out.println("Fast & Slow Pointers: all asserts passed");
     }
 }

@@ -1,44 +1,52 @@
-// Complex Linked List Manipulations - Java Example
+// Complex Linked List Manipulations (Reverse a Doubly Linked List) — see main.py for
+// the full explanation and the PATTERN this teaches (in-place pointer rewiring, O(1) space).
+
+import java.util.ArrayList;
+import java.util.List;
 
 class DNode {
     int data;
     DNode prev, next;
-    DNode(int data) {
-        this.data = data;
-        this.prev = this.next = null;
-    }
+    DNode(int data) { this.data = data; }
 }
 
 class ComplexManipulations {
 
-    public static DNode reverseDoublyLinkedList(DNode head) {
-        DNode current = head;
-        DNode prevNode = null;
-        while (current != null) {
-            prevNode = current.prev;
-            current.prev = current.next;
-            current.next = prevNode;
-            current = current.prev;
+    static DNode build(int[] values) {
+        DNode head = null, prev = null;
+        for (int v : values) {
+            DNode node = new DNode(v);
+            if (head == null) head = node;
+            else { prev.next = node; node.prev = prev; }
+            prev = node;
         }
-        if (prevNode != null)
-            head = prevNode.prev;
         return head;
     }
 
-    public static void main(String[] args) {
-        DNode head = new DNode(1);
-        DNode node2 = new DNode(2);
-        DNode node3 = new DNode(3);
-        head.next = node2;
-        node2.prev = head;
-        node2.next = node3;
-        node3.prev = node2;
+    static List<Integer> toList(DNode head) {
+        List<Integer> out = new ArrayList<>();
+        for (DNode n = head; n != null; n = n.next) out.add(n.data);
+        return out;
+    }
 
-        head = reverseDoublyLinkedList(head);
-        DNode curr = head;
-        while (curr != null) {
-            System.out.println(curr.data);
-            curr = curr.next;
+    static DNode reverse(DNode head) {
+        DNode current = head, newHead = head;
+        while (current != null) {
+            DNode tmp = current.prev;     // swap prev and next
+            current.prev = current.next;
+            current.next = tmp;
+            newHead = current;            // last visited becomes new head
+            current = current.prev;       // old next (now prev)
         }
+        return newHead;
+    }
+
+    public static void main(String[] args) {
+        assert toList(reverse(build(new int[]{1, 2, 3}))).equals(List.of(3, 2, 1));
+        assert toList(reverse(build(new int[]{1, 2, 3, 4}))).equals(List.of(4, 3, 2, 1));
+        assert toList(reverse(build(new int[]{42}))).equals(List.of(42));
+        assert toList(reverse(build(new int[]{}))).equals(List.of());
+        assert toList(reverse(reverse(build(new int[]{1, 2, 3})))).equals(List.of(1, 2, 3));
+        System.out.println("Complex Linked List Manipulations: all asserts passed");
     }
 }

@@ -4,6 +4,34 @@ Welcome to your ultimate resource to systematically master **Data Structures and
 
 ---
 
+## The Big Idea: Learn Patterns, Not 3,000 Problems
+
+You don't beat DSA interviews by grinding thousands of problems. You beat them by
+learning a small set of **patterns** and the **signals** that tell you which one to
+reach for. Learn a pattern once; recognize it in every disguise.
+
+- **[PATTERNS.md](./PATTERNS.md)** — the master catalog of ~18 patterns, each with
+  its trigger signals, plus a **Signal → Pattern** decision table. **Start here.**
+- Worked example: **[Kadane's Maximum Subarray](./3-arrays/5-kadane-maximum-subarray)**
+  shows the full teaching recipe end to end.
+
+### How topics are written
+
+Each topic is one of two tiers (see [TEACHING_TEMPLATE.md](./TEACHING_TEMPLATE.md)):
+
+- **Tier 1 — Explained:** single-insight pattern problems. `main.py` carries the full
+  walkthrough (pattern, when-to-use, key idea, why-commented code, runnable asserts).
+  Java/C++ are lean ports with the same tests. Run `python main.py` to self-check.
+- **Tier 2 — Reference:** intros and concept surveys. Clear, correct reference code.
+
+Verify all Tier 1 topics at once with [`run_tests.sh`](./run_tests.sh). The
+conversion backlog lives in [`ROLLOUT.md`](./ROLLOUT.md).
+
+The two axes work together: **chapters** give you a learning *progression* (topic by
+topic), while **PATTERNS.md** gives you the *pattern* lens for interviews.
+
+---
+
 ## Why This Roadmap?
 
 Whether you are a beginner, a working professional aiming to sharpen your coding interview skills, or an enthusiast wanting to deepen your understanding, this roadmap:

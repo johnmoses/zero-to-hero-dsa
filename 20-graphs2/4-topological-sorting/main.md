@@ -1,23 +1,30 @@
-# Topological Sorting
+# Topological Sort
 
-## Introduction
-Topological sorting orders the vertices of a directed acyclic graph (DAG) such that for every directed edge (u, v), vertex u comes before vertex v.
+`TIER: 1` · **Pattern:** Topological Sort · **Tags:** Graph, DFS, DAG
+**See also:** [LeetCode 210 — Course Schedule II](https://leetcode.com/problems/course-schedule-ii/)
 
-## Details
-Two main algorithms:
+## Problem
 
-- **DFS-based:** Perform DFS and add vertices to a stack when recursion completes. Reverse the stack for ordering.  
-- **Kahn’s Algorithm (BFS-based):** Compute in-degree of each vertex; repeatedly remove vertices with zero in-degree and reduce neighbors' in-degree.
+Given `V` nodes and directed edges `(u, v)` meaning "u before v", return one valid
+ordering.
 
-Topological sorting is widely used in scheduling, build systems, and dependency resolution.
+```
+V=6, edges 2->3,3->1,4->0,4->1,5->0,5->2  ->  e.g. [5,4,2,3,1,0]
+```
 
-## Examples
-Task scheduling where some tasks must precede others.
+## When to use this pattern
 
-## Key Concepts
-- Only applicable to DAGs.  
-- DFS and BFS implementations exist.  
-- Detects cycle if topological order cannot be completed.
+Tasks with prerequisites, build/compile order, course scheduling, any "do A before
+B" dependency. Signal words: "prerequisite", "build order", "dependencies",
+"ordering on a DAG".
 
-## Summary
-Topological sorting provides a linear order respecting dependency constraints in directed acyclic graphs.
+## Key idea
+
+DFS each node; push it only after recursing into all its successors. Reversing that
+finish order puts every node before the ones it points to. O(V+E); assumes a DAG.
+See [`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

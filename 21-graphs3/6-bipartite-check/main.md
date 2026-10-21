@@ -1,26 +1,29 @@
-# Bipartite Graph Check
+# Bipartite Check (2-coloring)
 
-## Introduction
-A bipartite graph is a graph whose vertices can be divided into two disjoint sets such that every edge connects a vertex from one set to a vertex from the other set. There are no edges connecting vertices within the same set.
+`TIER: 1` · **Pattern:** BFS/DFS 2-coloring · **Tags:** Graph, BFS
+**See also:** [LeetCode 785 — Is Graph Bipartite?](https://leetcode.com/problems/is-graph-bipartite/)
 
-## Details
-Checking if a graph is bipartite is equivalent to checking whether it is two-colorable — if the graph's vertices can be colored with two colors such that no adjacent vertices have the same color.
+## Problem
 
-### BFS Approach:
-- Start BFS from any uncolored vertex, assign it a color (e.g., 0).  
-- Assign the opposite color to its neighbors (e.g., 1), continuing in BFS order.  
-- If at any point a neighbor has the same color as the current vertex, the graph is not bipartite.  
-- Repeat for all connected components.
+Return `True` iff the undirected graph can be 2-colored (no edge joins same-colored
+nodes).
 
-If no conflicts arise, the graph is bipartite.
+```
+square 0-1-2-3-0  -> True        triangle 0-1-2-0  -> False
+```
 
-## Examples
-Graphs containing an odd length cycle are not bipartite.
+## When to use this pattern
 
-## Key Concepts
-- Bipartite means no edges link vertices of the same color.  
-- BFS or DFS can be used to check bipartiteness efficiently.  
-- Cycle length parity (even) affects bipartiteness.
+"Split into two groups with all conflicts across groups." Signal words: team/side
+assignment, conflict graphs, "possible bipartition", "no odd cycle".
 
-## Summary
-Bipartite checks enable applications like graph partitioning, matching, and scheduling.
+## Key idea
+
+BFS from each uncolored node, coloring neighbors the opposite color. A neighbor
+already colored the same as the current node means an edge joins equal colors — not
+bipartite. See [`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

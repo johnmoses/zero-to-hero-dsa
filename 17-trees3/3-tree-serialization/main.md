@@ -1,23 +1,29 @@
 # Tree Serialization
 
-## Introduction
-Tree serialization converts a tree structure into a string or byte stream for storage or transmission.
+`TIER: 1` · **Pattern:** Preorder DFS with null markers · **Tags:** Tree, DFS, String
+**See also:** [LeetCode 297 — Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)
 
-## Details
-Key methods include:
+## Problem
 
-- **Pre-order traversal with null markers:** Encode tree preserving structure.  
-- **Level-order traversal:** Serialize level by level including null placeholders.
+`serialize(root) -> string` and `deserialize(string) -> tree` such that
+`deserialize(serialize(t))` rebuilds `t`.
 
-Deserialization reconstructs the tree from the serialized data.
+```
+tree 1(2, 3(4,5))  ->  "1,2,#,#,3,4,#,#,5,#,#,"
+```
 
-## Examples
-Serializing a binary tree to a string for easy saving and loading.
+## When to use this pattern
 
-## Key Concepts
-- Preserving structural information is essential.  
-- Null markers handle missing children.  
-- Enables tree persistence and network transfer.
+Persist/transmit a tree, cache a structure. Signal words: "serialize and deserialize
+a binary tree".
 
-## Summary
-Tree serialization and deserialization allow tree data structures to be saved and restored efficiently.
+## Key idea
+
+Preorder writes node, left, right, with `#` for nulls. Decoding consumes tokens in
+the same preorder. Recording every null removes sibling ambiguity. See
+[`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

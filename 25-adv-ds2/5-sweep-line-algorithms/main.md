@@ -1,37 +1,28 @@
-# Sweep Line Algorithms
+# Sweep Line (Max Overlapping Intervals)
 
-## Introduction
+`TIER: 1` · **Pattern:** Sweep Line · **Tags:** Array, Sorting, Intervals
+**See also:** [LeetCode 253 — Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/)
 
-Sweep Line Algorithms solve problems involving events distributed along one dimension, typically by sweeping a line across the plane or timeline and processing events in sorted order. They are powerful for solving geometric and interval-related problems efficiently.
+## Problem
 
-## Details
+Maximum number of intervals overlapping at any single point.
 
-The sweep line technique involves:
+```
+[(1,4),(2,5),(3,6)] -> 3
+```
 
-- Sorting events according to their coordinate (e.g., x-axis or time).
-- Maintaining a data structure (often an ordered structure like a balanced tree) to track active events intersected by the sweep line.
-- Processing start and end events to update the data structure and answer queries dynamically.
+## When to use this pattern
 
-Applications are common in computational geometry, scheduling, and interval intersection problems.
+"Max number of overlaps", min meeting rooms, skyline, point-in-ranges. Signal: many
+intervals, you care how many are active at once.
 
-## Examples
+## Key idea
 
-Typical problems solved by sweep line include:
+Each interval becomes a `+1` start and `-1` end event; sort by position (ends before
+starts at ties) and sweep a running count, tracking its peak. See
+[`../../PATTERNS.md`](../../PATTERNS.md).
 
-- Finding intersections among intervals or line segments.
-- Counting overlapping intervals.
-- Computing skyline silhouette.
-- Closest pair of points.
+## Solution
 
-The algorithm reduces complex, n^2 comparisons to efficient n log n or better by clever event management.
-
-## Key Concepts
-
-- Event sorting and classification (start vs end).
-- Dynamic tracking of active intervals or points.
-- Data structures for efficient insertion, deletion, and query.
-- Application to multidimensional geometric problems.
-
-## Summary
-
-Sweep line is a versatile algorithmic paradigm that transforms problems involving intervals and geometrical objects into manageable event-based processes, significantly improving efficiency through structured event handling.
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

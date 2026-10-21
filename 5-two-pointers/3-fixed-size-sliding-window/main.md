@@ -1,28 +1,50 @@
-# Fixed Size Sliding Window
+# Fixed-Size Sliding Window
 
-## Introduction
-The fixed size sliding window technique involves moving a window of fixed length across a data structure to analyze or aggregate information within the window.
+`TIER: 1` · **Pattern:** Sliding Window — fixed size ·
+**Tags:** Array, Sliding Window
+**See also:** [LeetCode 643 — Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i/)
 
-## Details
-It efficiently computes values like sums, maximums, or averages over subarrays or substrings of a fixed size by updating calculations as the window slides.
+## Problem
 
-It avoids recomputing from scratch by subtracting the element leaving the window and adding the new element entering.
+Given a list `nums` and an integer `k` (with `1 <= k <= len(nums)`), return the
+largest sum of any contiguous subarray of length exactly `k`.
 
-## Examples
-Finding the maximum sum of any contiguous subarray of size k.
+**Example 1**
 
-Example:
-Input: arr = [2, 1, 5, 1, 3, 2], k = 3
+```
+Input:  nums = [2, 1, 5, 1, 3, 2], k = 3
 Output: 9
-Explanation:
-1. Calculate the sum of the first 'k' elements to initialize the window.
-2. Slide the window across the array by adding the next element and removing the first element of the previous window.
-3. Keep track of the maximum sum encountered during the sliding process.    
+Explanation: the window [5, 1, 3] sums to 9.
+```
 
-## Key Concepts
-- Sliding window size stays constant.  
-- Efficient updating of aggregates.  
-- Common in problems involving subarrays/substrings.
+**Example 2**
 
-## Summary
-Fixed size sliding window optimizes repetitive computations on continuous segments of data.
+```
+Input:  nums = [1, 2, 3, 4], k = 2
+Output: 7
+Explanation: the window [3, 4] sums to 7.
+```
+
+## When to use this pattern
+
+Reach for a fixed window when you need max/min/sum/average over every contiguous
+block of a **given length k**. Signal words: "subarray of size k", "window of
+length k", "every k consecutive", "max average of k elements".
+
+## Key idea
+
+Sum the first window once. To move one step right, add the entering element and
+subtract the leaving one — an O(1) update per slide, so the whole scan is O(n)
+instead of the naive O(n·k). The fixed width is what makes add-one/drop-one work.
+See [`../../PATTERNS.md`](../../PATTERNS.md) for how this connects to others.
+
+## Solution
+
+Full walkthrough, why-commented code, and annotated tests live in
+[`main.py`](./main.py):
+
+```sh
+python main.py
+```
+
+`main.java` and `main.cpp` are lean ports carrying the same test cases.

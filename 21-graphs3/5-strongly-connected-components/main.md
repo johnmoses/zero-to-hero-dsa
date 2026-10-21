@@ -1,24 +1,29 @@
-# Strongly Connected Components (SCC)
+# Strongly Connected Components (Kosaraju's)
 
-## Introduction
-A strongly connected component is a maximal subgraph of a directed graph where each vertex is reachable from every other vertex within that subgraph.
+`TIER: 1` · **Pattern:** Two-pass DFS (SCC) · **Tags:** Graph, DFS
+**See also:** [Tarjan/Kosaraju SCC — Wikipedia](https://en.wikipedia.org/wiki/Strongly_connected_component)
 
-## Details
-SCCs can be found using:
+## Problem
 
-- **Kosaraju’s Algorithm:** Performs DFS twice, once on the original graph and once on the reversed graph, processing nodes by finishing times.
+Return the strongly connected components (maximal mutually-reachable groups) of a
+directed graph.
 
-- **Tarjan’s Algorithm:** A single pass DFS that uses low-link values and a stack to identify SCCs efficiently.
+```
+0->1->2->0, 2->3->4  ->  {0,1,2}, {3}, {4}
+```
 
-These algorithms help identify clusters and cycles within directed graphs.
+## When to use this pattern
 
-## Examples
-Directed graph with nodes grouped into SCCs representing tightly-knit subgraphs.
+Find mutually-reachable groups, condense a digraph into a DAG of components, detect
+2-way reachability. Signal words: "strongly connected", "mutually reachable".
 
-## Key Concepts
-- Reachability within subgraph is mutual.  
-- DFS and graph reversal are key components of Kosaraju’s method.  
-- Low-link values are core to Tarjan’s method.
+## Key idea
 
-## Summary
-SCC identification partitions directed graphs into meaningful connectivity clusters for analysis and optimization.
+Pass 1: DFS pushing each node on finish. Pass 2: pop in reverse finish order and DFS
+the **reversed** graph — each DFS tree is one SCC. O(V+E). See
+[`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

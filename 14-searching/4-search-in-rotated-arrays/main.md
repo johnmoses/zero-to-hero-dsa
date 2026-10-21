@@ -1,20 +1,30 @@
-# Search in Rotated Arrays
+# Search in Rotated Sorted Array
 
-## Introduction
-Searching in rotated sorted arrays involves finding a target element in an array that has been sorted and then rotated.
+`TIER: 1` · **Pattern:** Binary Search (variant) · **Tags:** Array, Binary Search
+**See also:** [LeetCode 33 — Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/)
 
-## Details
-Standard binary search modifies by identifying which half is sorted and adjusting the search space accordingly.
+## Problem
 
-This approach maintains O(log n) time despite rotation.
+A sorted array of distinct values rotated at an unknown pivot. Return the index of
+`target`, or `-1`.
 
-## Examples
-Finding a number in a rotated sorted array by checking sorted half boundaries.
+```
+Input:  nums = [4,5,6,7,0,1,2], target = 0  -> 4
+Input:  nums = [4,5,6,7,0,1,2], target = 3  -> -1
+```
 
-## Key Concepts
-- Identify sorted half to decide search direction.  
-- Handle pivot rotations carefully.  
-- Efficient search in modified arrays.
+## When to use this pattern
 
-## Summary
-Searching in rotated arrays extends binary search principles to handle rotations with optimal efficiency.
+A sorted array rotated at an unknown pivot, still wanting O(log n). Signal words:
+"rotated sorted array", "find target in O(log n)".
+
+## Key idea
+
+At each step, `mid` splits the array so that at least one half is still sorted.
+Detect the sorted half (`nums[low] <= nums[mid]`), check whether target falls in its
+value range, and keep that half if so. See [`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

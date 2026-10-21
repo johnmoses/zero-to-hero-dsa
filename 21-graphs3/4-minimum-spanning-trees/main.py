@@ -1,63 +1,53 @@
-# Prim's Algorithm for MST - Python Example
+"""
+Minimum Spanning Tree (Prim's) — rebuild-it-cold walkthrough.
+
+PATTERN:     greedy + min-heap over a growing tree. Repeatedly pull the cheapest edge
+             that reaches a NEW vertex until every vertex is connected.
+WHEN TO USE: connect all nodes at minimum total cost (network/road/cable layout).
+             Signal: "minimum cost to connect everything", weighted undirected graph,
+             "spanning tree".
+
+PROBLEM: return the total weight of an MST of a connected, weighted, undirected graph
+  (adjacency list of (neighbor, weight)).
+  5-node sample graph -> 16
+
+KEY IDEA: grow a tree from any start vertex. A heap holds candidate crossing edges
+  (weight, vertex). Pop the lightest; if its vertex is new, add it and push its edges.
+  Skip edges to already-included vertices. The lightest crossing edge is always safe
+  to take (cut property). O(E log V).
+"""
 
 import heapq
 
-def prim_mst(graph):
-    """
-    Calculates the Minimum Spanning Tree (MST) for a given graph using Prim's algorithm.
 
-    Args:
-        graph: A dictionary representing the graph where keys are vertices and 
-               values are lists of tuples (neighbor, weight).
+def prim_mst_weight(graph):
+    start = next(iter(graph))
+    in_tree = set()
+    heap = [(0, start)]   # (edge weight to reach this vertex, vertex)
+    total = 0
+    while heap and len(in_tree) < len(graph):
+        weight, vertex = heapq.heappop(heap)
+        if vertex in in_tree:
+            continue       # already connected via a cheaper edge
+        in_tree.add(vertex)
+        total += weight
+        for neighbor, w in graph[vertex]:
+            if neighbor not in in_tree:
+                heapq.heappush(heap, (w, neighbor))
+    return total
 
-    Returns:
-        A tuple containing:
-        - mst_edges: A list of tuples representing the edges in the MST (parent, vertex, weight).
-        - total_weight: The sum of the weights of the edges in the MST.
-    """
-    start = 0  # Start the MST from vertex 0
-    mst_set = set()  # A set to keep track of vertices included in the MST
-    min_heap = [(0, start, -1)]  # A min-heap to store edges with their weights (weight, vertex, parent)
-    mst_edges = []  # A list to store the edges of the MST
-    total_weight = 0  # The total weight of the MST
 
-    # Loop until the min-heap is empty or all vertices are in the MST
-    while min_heap and len(mst_set) < len(graph):
-        # Get the edge with the smallest weight from the min-heap
-        weight, vertex, parent = heapq.heappop(min_heap)
+if __name__ == "__main__":
+    graph = {
+        0: [(1, 2), (3, 6)],
+        1: [(0, 2), (2, 3), (3, 8), (4, 5)],
+        2: [(1, 3), (4, 7)],
+        3: [(0, 6), (1, 8)],
+        4: [(1, 5), (2, 7)],
+    }
+    assert prim_mst_weight(graph) == 16          # 2 + 3 + 6 + 5
 
-        # If the vertex is already in the MST, skip it
-        if vertex in mst_set:
-            continue
-
-        # Add the vertex to the MST set
-        mst_set.add(vertex)
-
-        # If the vertex has a parent, add the edge to the MST
-        if parent != -1:
-            mst_edges.append((parent, vertex, weight))
-            total_weight += weight
-
-        # Explore the neighbors of the current vertex
-        for to, w in graph[vertex]:
-            # If a neighbor is not in the MST, add it to the min-heap
-            if to not in mst_set:
-                heapq.heappush(min_heap, (w, to, vertex))
-
-    return mst_edges, total_weight
-
-# Example graph represented as an adjacency list
-graph = {
-    0: [(1, 2), (3, 6)],
-    1: [(0, 2), (2, 3), (3, 8), (4, 5)],
-    2: [(1, 3), (4, 7)],
-    3: [(0, 6), (1, 8)],
-    4: [(1, 5), (2, 7)]
-}
-
-# Calculate the MST and its total weight
-edges, weight = prim_mst(graph)
-
-# Print the results
-print("Edges in MST:", edges)
-print("Total weight of MST:", weight)
+    assert prim_mst_weight({0: []}) == 0         # single vertex
+    # triangle: pick the two lightest edges (1 + 2)
+    assert prim_mst_weight({0: [(1, 1), (2, 3)], 1: [(0, 1), (2, 2)], 2: [(0, 3), (1, 2)]}) == 3
+    print("Minimum Spanning Tree (Prim's): all asserts passed")

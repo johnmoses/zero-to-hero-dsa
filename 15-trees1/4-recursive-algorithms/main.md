@@ -1,20 +1,28 @@
-# Recursive Algorithms on Trees
+# Recursive Tree Algorithms
 
-## Introduction
-Recursion naturally models tree problems, processing nodes and their subtrees systematically.
+`TIER: 1` · **Pattern:** Tree Recursion (combine subtree answers) · **Tags:** Tree, Recursion
+**See also:** [LeetCode 104 — Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
 
-## Details
-Common recursive tree algorithms include searching, insertion, deletion, traversals, and computing tree properties like height and size.
+## Problem
 
-Understanding recursion is key to efficient tree algorithm implementation.
+Compute tree quantities recursively: height, size (node count), and max value.
 
-## Examples
-Computing the height of a binary tree recursively.
+```
+tree 1(2(4),3)  ->  height 3, size 4, max 4
+```
 
-## Key Concepts
-- Divide problem into subproblems on subtrees.  
-- Recursive base cases when nodes are null.  
-- Often accompanies traversal algorithms.
+## When to use this pattern
 
-## Summary
-Recursive algorithms harness tree structure for elegant and efficient solutions.
+Height/depth, counts, sums, "is balanced", diameter, min/max — any value defined in
+terms of subtrees. Signal: the answer for a tree is a simple function of its two
+subtrees' answers.
+
+## Key idea
+
+One skeleton: base case on `None`, recurse left and right, then combine. Only the
+combine step changes between problems. See [`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

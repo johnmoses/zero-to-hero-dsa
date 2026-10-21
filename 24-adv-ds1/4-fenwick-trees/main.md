@@ -1,35 +1,29 @@
-# Fenwick Trees (Binary Indexed Trees)
+# Fenwick Tree (Binary Indexed Tree)
 
-## Introduction
+`TIER: 1` · **Pattern:** Fenwick Tree / BIT · **Tags:** Tree, Prefix Sum, Bit
+**See also:** [LeetCode 307 — Range Sum Query (Mutable)](https://leetcode.com/problems/range-sum-query-mutable/)
 
-Fenwick Trees, also known as Binary Indexed Trees (BIT), are data structures that efficiently support prefix sum queries and updates on an array. They provide a simple and space-efficient alternative to segment trees for cumulative frequency operations.
+## Problem
 
-## Details
+Support `update(i, delta)` and `prefix_sum(i)` (sum of 1..i), both 1-indexed.
 
-A Fenwick Tree stores partial sums allowing both updates to elements and prefix sum queries in O(log n) time. It uses bitwise operations to traverse and update nodes in a compact tree structure.
+```
+data [1,3,5,7,9,11]; prefix_sum(3)=9; update(3,+2); prefix_sum(3)=11
+```
 
-Key operations:
+## When to use this pattern
 
-- **Update:** Add a value to an element and propagate the change.
-- **Query:** Compute the prefix sum up to a given index.
+Prefix sums with point updates, when a segment tree is overkill. Signal words:
+"prefix sum + updates", "count of smaller elements", "cumulative frequency". Lighter
+than a segment tree, but sum-only.
 
-Fenwick Trees are optimal for scenarios requiring frequent point updates and prefix queries, offering quicker implementation and less memory than segment trees.
+## Key idea
 
-## Examples
+`i & (-i)` isolates i's lowest set bit — the size of the block `tree[i]` covers.
+Update adds that bit to climb; prefix-sum subtracts it to jump back. One jump per set
+bit → O(log n). See [`../../PATTERNS.md`](../../PATTERNS.md).
 
-Fenwick Trees are commonly used for:
+## Solution
 
-- Range sum queries (prefix sums).
-- Counting inversions in arrays.
-- Frequency counting in dynamic datasets.
-
-## Key Concepts
-
-- Efficient traversal using bit manipulation.
-- Supports point updates and prefix queries.
-- Space complexity O(n).
-- Simple and cleaner implementation compared to segment trees.
-
-## Summary
-
-Fenwick Trees provide an elegant solution for managing prefix sums and updates, making them a valuable data structure for many algorithmic problems involving cumulative data.
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

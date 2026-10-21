@@ -1,41 +1,27 @@
-# Monotonic Stack Applications
+# Monotonic Stack Applications (Daily Temperatures)
 
-## Introduction
+`TIER: 1` · **Pattern:** Monotonic Stack (application) · **Tags:** Stack, Array
+**See also:** [LeetCode 739 — Daily Temperatures](https://leetcode.com/problems/daily-temperatures/)
 
-Monotonic stacks are specialized stack data structures used to solve problems that require finding the next or previous smaller or larger element efficiently. They maintain their elements in sorted order, either increasing or decreasing.
+> This applies the **Monotonic Stack** pattern to a distance-flavored problem. The
+> full pattern walkthrough is the canonical home at
+> [`../../11-stacks-queues2/2-monotonic-stacks`](../../11-stacks-queues2/2-monotonic-stacks).
 
-## Details
+## Problem
 
-A monotonic stack can be either:
+For each day, how many days until a warmer temperature? `0` if none.
 
-- **Increasing Monotonic Stack:** Elements strictly increase from the bottom to the top.
-- **Decreasing Monotonic Stack:** Elements strictly decrease from the bottom to the top.
+```
+Input:  [73,74,75,71,69,72,76,73]  -> [1,1,4,2,1,1,0,0]
+```
 
-This data structure allows fast, linear-time solutions to problems involving nearest smaller/larger elements, histogram maximum area, and others.
+## Key idea
 
-Common use cases include:
+Same mechanics as next-greater-element, but store the index gap (a distance) instead
+of the value. The stack holds days awaiting a warmer one; a warmer day resolves them
+with the difference in indices. See [`../../PATTERNS.md`](../../PATTERNS.md).
 
-- Finding the Next Greater Element.
-- Largest Rectangle in Histogram.
-- Stock Span problems.
+## Solution
 
-## Examples
-
-Classic problems solved with monotonic stacks:
-
-- Nearest smaller element to the left/right.
-- Largest rectangle in a histogram.
-- Rainwater trapping problems.
-
-Monotonic stacks reduce brute-force quadratic approaches to efficient linear-time solutions.
-
-## Key Concepts
-
-- Stack operations preserving monotonicity.
-- Pushing and popping based on comparisons.
-- Using stacks to maintain candidate elements for queries.
-- Application to both array indexes and values.
-
-## Summary
-
-Monotonic stacks provide an elegant and efficient approach to a class of problems involving order relations in sequences. They are essential tools in competitive programming and algorithm design for linear time complexity optimizations.
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

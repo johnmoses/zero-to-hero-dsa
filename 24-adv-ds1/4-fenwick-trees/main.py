@@ -1,55 +1,59 @@
-# Fenwick Trees - Python example
+"""
+Fenwick Tree / Binary Indexed Tree — rebuild-it-cold walkthrough.
 
-# The FenwickTree class, also known as a Binary Indexed Tree (BIT),
-# is a data structure that can efficiently update elements and calculate prefix sums in an array.
+PATTERN:     a 1-indexed array where index i secretly covers a block of elements whose
+             length is the lowest set bit of i. Point update and prefix sum both walk
+             O(log n) indices by adding/removing that lowest set bit.
+WHEN TO USE: prefix SUMS with point updates, when a segment tree would be overkill.
+             Signal: "prefix sum + updates", "count of smaller elements", "cumulative
+             frequency". Lighter and faster-constant than a segment tree, but sum-only.
+
+PROBLEM: support update(i, delta) (add delta at index i) and prefix_sum(i) (sum of
+  1..i), both 1-indexed.
+  data [1,3,5,7,9,11]; prefix_sum(3)=9; update(3,+2); prefix_sum(3)=11
+
+KEY IDEA: `i & (-i)` isolates i's lowest set bit — the size of the block tree[i]
+  summarizes. To UPDATE, add that bit to climb to the next block that includes i. To
+  QUERY a prefix, subtract that bit to jump to the previous disjoint block. A handful
+  of jumps (one per set bit) covers everything -> O(log n).
+"""
+
+
 class FenwickTree:
-    # The __init__ method initializes the Fenwick tree.
-    # It takes the size of the array as input.
-    # The tree is 1-indexed, so its size is 'size + 1'.
     def __init__(self, size):
         self.size = size
-        # The tree is initialized with all zeros.
-        self.tree = [0] * (size + 1)
+        self.tree = [0] * (size + 1)   # 1-indexed
 
-    # The update method adds 'delta' to the element at index 'idx'.
-    # This change is propagated to all affected nodes in the tree.
     def update(self, idx, delta):
-        # The loop continues as long as the index is within the bounds of the tree.
         while idx <= self.size:
-            # Add the delta to the current node.
             self.tree[idx] += delta
-            # Move to the next affected node.
-            # 'idx & (-idx)' gives the value of the least significant bit of 'idx'.
-            # Adding this to 'idx' moves to the parent node in the Fenwick tree's implicit structure.
-            idx += idx & (-idx)
+            idx += idx & (-idx)        # move to the next block covering idx
 
-    # The query method returns the prefix sum up to index 'idx' (i.e., the sum of elements from 1 to idx).
-    def query(self, idx):
+    def prefix_sum(self, idx):
         result = 0
-        # The loop continues as long as the index is greater than 0.
         while idx > 0:
-            # Add the value of the current node to the result.
             result += self.tree[idx]
-            # Move to the next node that contributes to the prefix sum.
-            # 'idx & (-idx)' gives the value of the least significant bit of 'idx'.
-            # Subtracting this from 'idx' moves to the next node in the prefix sum calculation.
-            idx -= idx & (-idx)
+            idx -= idx & (-idx)        # jump to the previous disjoint block
         return result
 
-# This block of code demonstrates the usage of the FenwickTree class.
-if __name__ == "__main__":
-    # Create a FenwickTree instance for an array of size 6.
-    ft = FenwickTree(6)
-    # The initial data array.
-    data = [1, 3, 5, 7, 9, 11]
-    # Build the Fenwick tree by updating it with the values from the data array.
-    # Note that the Fenwick tree is 1-indexed, so we use enumerate starting from 1.
+    def range_sum(self, left, right):  # inclusive, 1-indexed
+        return self.prefix_sum(right) - self.prefix_sum(left - 1)
+
+
+def build(data):
+    ft = FenwickTree(len(data))
     for i, val in enumerate(data, 1):
         ft.update(i, val)
+    return ft
 
-    # Query the prefix sum up to index 3. This is the sum of the first 3 elements (1 + 3 + 5 = 9).
-    print(ft.query(3))  # Output: 9 (sum of first 3 elements)
-    # Increment the 3rd element by 2. The new value of the 3rd element is 5 + 2 = 7.
-    ft.update(3, 2)
-    # Query the prefix sum up to index 3 again. The sum is now 1 + 3 + 7 = 11.
-    print(ft.query(3))  # Output: 11
+
+if __name__ == "__main__":
+    ft = build([1, 3, 5, 7, 9, 11])
+    assert ft.prefix_sum(3) == 9        # 1+3+5
+    assert ft.prefix_sum(6) == 36       # whole array
+    assert ft.range_sum(2, 4) == 15     # 3+5+7
+    ft.update(3, 2)                     # 5 -> 7
+    assert ft.prefix_sum(3) == 11       # 1+3+7
+    assert ft.range_sum(3, 3) == 7      # single element after update
+    assert ft.prefix_sum(0) == 0        # empty prefix
+    print("Fenwick Tree (BIT): all asserts passed")

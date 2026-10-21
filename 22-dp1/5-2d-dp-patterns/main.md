@@ -1,33 +1,30 @@
-# Two-Dimensional Dynamic Programming Patterns
+# 2D DP Patterns
 
-## Introduction
+`TIER: 1` · **Pattern:** 2D Dynamic Programming · **Tags:** DP, String
+**See also:** [LeetCode 1143 — Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/)
 
-Two-dimensional (2D) dynamic programming involves problems where the state depends on two parameters, typically represented in a 2D array or matrix. These problems often deal with subsequences, grids, or matrices, requiring solutions that consider combinations of two sequences or dimensions.
+## Problem
 
-## Details
+Length of the longest subsequence common to `text1` and `text2` (keep relative
+order, may skip characters).
 
-2D DP problems usually arise in scenarios such as string comparison, pathfinding in grids, and other problems where both row and column indices define a subproblem. The main challenge is to carefully define state transitions that depend on previous rows and columns.
+```
+Input:  "abcde", "ace"  -> 3   ("ace")
+```
 
-Popular 2D DP problems focus on identifying the optimal solution involving pairs of indices, such as longest common subsequence or edit distance between two strings.
+## When to use this pattern
 
-## Examples
+Comparing/aligning two sequences, or a grid with choices in two directions. Signal
+words: "two strings", "subsequence/alignment", "paths in a grid", "match / don't
+match".
 
-Classic examples of 2D DP include:
+## Key idea
 
-- Longest Common Subsequence (LCS)
-- Edit Distance (Levenshtein distance)
-- Unique Paths in a grid
-- Knapsack problems (2D variant)
+`dp[i][j]` = LCS of the first `i` chars of one string and first `j` of the other.
+Match → extend the diagonal `dp[i-1][j-1]+1`; mismatch → `max(dp[i-1][j], dp[i][j-1])`.
+See [`../../PATTERNS.md`](../../PATTERNS.md).
 
-These problems demonstrate how to build solutions by iterating over a 2D table, updating entries based on subproblem dependencies.
+## Solution
 
-## Key Concepts
-
-- **State:** Usually defined by two indices (i,j) representing positions in two sequences or dimensions.
-- **Transition:** How the current state derives from adjacent or diagonal states.
-- **Initialization:** Setting base cases for edges of the DP table.
-- **Space optimization:** Possible techniques to reduce memory usage.
-
-## Summary
-
-Two-dimensional dynamic programming is essential for solving problems involving pairs of sequences or grid-based states. Mastering 2D DP patterns equips one to handle complex real-world problems involving strings, matrices, and combinatorics.
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

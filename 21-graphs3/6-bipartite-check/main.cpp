@@ -1,32 +1,30 @@
-// Bipartite Graph Check using BFS - C++ Example
+// Bipartite Check (2-coloring) — see main.py for the full explanation and the
+// PATTERN this teaches (BFS 2-coloring; a same-colored edge means not bipartite).
 
 #include <iostream>
 #include <vector>
+#include <map>
 #include <queue>
+#include <cassert>
 
-using namespace std;
+using Graph = std::map<int, std::vector<int>>;
 
-bool isBipartite(const vector<vector<int>>& graph) {
-    int n = graph.size();
-    vector<int> color(n, -1);
-
-    for (int i = 0; i < n; i++) {
-        if (color[i] == -1) {
-            queue<int> q;
-            q.push(i);
-            color[i] = 0;
-
-            while (!q.empty()) {
-                int u = q.front();
-                q.pop();
-
-                for (int v : graph[u]) {
-                    if (color[v] == -1) {
-                        color[v] = 1 - color[u];
-                        q.push(v);
-                    } else if (color[v] == color[u]) {
-                        return false;
-                    }
+bool is_bipartite(const Graph& graph) {
+    std::map<int, int> color;
+    for (auto& kv : graph) {
+        int start = kv.first;
+        if (color.count(start)) continue;
+        color[start] = 0;
+        std::queue<int> q;
+        q.push(start);
+        while (!q.empty()) {
+            int u = q.front(); q.pop();
+            for (int v : graph.at(u)) {
+                if (!color.count(v)) {
+                    color[v] = 1 - color[u];
+                    q.push(v);
+                } else if (color[v] == color[u]) {
+                    return false;
                 }
             }
         }
@@ -35,21 +33,10 @@ bool isBipartite(const vector<vector<int>>& graph) {
 }
 
 int main() {
-    vector<vector<int>> graph1 = {
-        {1, 3},
-        {0, 2},
-        {1, 3},
-        {0, 2}
-    };
-
-    vector<vector<int>> graph2 = {
-        {1, 2},
-        {0, 2},
-        {0, 1}
-    };
-
-    cout << "Graph1 is bipartite: " << boolalpha << isBipartite(graph1) << endl;
-    cout << "Graph2 is bipartite: " << boolalpha << isBipartite(graph2) << endl;
-
+    assert(is_bipartite({{0, {1, 3}}, {1, {0, 2}}, {2, {1, 3}}, {3, {0, 2}}}));   // square
+    assert(!is_bipartite({{0, {1, 2}}, {1, {0, 2}}, {2, {0, 1}}}));               // triangle
+    assert(is_bipartite({{0, {}}, {1, {}}, {2, {}}}));                            // edgeless
+    assert(is_bipartite({{0, {1}}, {1, {0}}}));                                   // single edge
+    std::cout << "Bipartite Check (2-coloring): all asserts passed" << std::endl;
     return 0;
 }

@@ -1,17 +1,25 @@
-// Cycle Detection - Java Example
+// Cycle Detection (Floyd's) — Fast & Slow Pointers application.
+// Full PATTERN walkthrough: ../../8-linked-lists1/3-fast-and-slow-pointers (and main.py here).
 
 class Node {
     int data;
     Node next;
-    Node(int data) {
-        this.data = data;
-        this.next = null;
-    }
+    Node(int data) { this.data = data; this.next = null; }
 }
 
 class CycleDetection {
 
-    public static boolean detectCycle(Node head) {
+    static Node build(int[] values) {
+        Node head = null, tail = null;
+        for (int v : values) {
+            Node node = new Node(v);
+            if (head == null) { head = tail = node; }
+            else { tail.next = node; tail = node; }
+        }
+        return head;
+    }
+
+    static boolean detectCycle(Node head) {
         Node slow = head, fast = head;
         while (fast != null && fast.next != null) {
             slow = slow.next;
@@ -22,11 +30,18 @@ class CycleDetection {
     }
 
     public static void main(String[] args) {
-        Node head = new Node(1);
-        head.next = new Node(2);
-        head.next.next = new Node(3);
-        head.next.next.next = head.next; // cycle
+        assert !detectCycle(build(new int[]{1, 2, 3})); // straight
+        assert !detectCycle(null);                      // empty
+        assert !detectCycle(build(new int[]{1}));       // single node
 
-        System.out.println("Cycle detected: " + detectCycle(head));
+        Node looped = build(new int[]{1, 2, 3});
+        looped.next.next.next = looped.next;            // 3 -> 2
+        assert detectCycle(looped);
+
+        Node selfLoop = build(new int[]{1});
+        selfLoop.next = selfLoop;                       // 1 -> 1
+        assert detectCycle(selfLoop);
+
+        System.out.println("Cycle Detection (Floyd's): all asserts passed");
     }
 }

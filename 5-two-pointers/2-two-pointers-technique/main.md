@@ -1,39 +1,52 @@
-# The Two Pointers Technique
+# Two Pointers (opposite ends)
 
-## Introduction
-The two pointers technique involves using two indices to scan a data structure in a coordinated way, commonly for sorting or searching problems.
+`TIER: 1` · **Pattern:** Two Pointers — opposite ends ·
+**Tags:** Array, Two Pointers, Sorted
+**See also:** [LeetCode 167 — Two Sum II (sorted input)](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)
 
-## Details
-Pointers can start at the beginning and end and move towards each other, or both can move forward at different speeds.
+## Problem
 
-Common use cases are finding pairs, removing duplicates, merging sorted arrays, and sliding window problems.
+Given a list `nums` sorted ascending and an integer `target`, return the 0-based
+indices `(i, j)` with `i < j` of the two values that add up to `target`, or `None`
+if no such pair exists.
 
-The technique can drastically reduce time complexity compared to brute force.
+**Example 1**
 
-## Examples
-Remove duplicates from sorted array
-Given an integer array nums sorted in non-decreasing order, remove the duplicates in-place such that each unique element appears only once. The relative order of the elements should be kept the same.
+```
+Input:  nums = [1, 2, 4, 7, 11], target = 9
+Output: (1, 3)
+Explanation: nums[1] + nums[3] = 2 + 7 = 9.
+```
 
-Since it is impossible to change the length of the array in some languages, you must also return the new length of the array.
+**Example 2**
 
-Example 2:
+```
+Input:  nums = [1, 2, 3], target = 7
+Output: None
+Explanation: no pair sums to 7.
+```
 
-Input: nums = [0,0,1,1,1,2,2,3,3,4]
-Output: 5, nums = [0,1,2,3,4]
-Explanation: Your function should return length = 5 with the first five elements of nums being 0, 1, 2, 3, and 4 respectively. It doesn't matter what you leave beyond the returned length.
+## When to use this pattern
 
-Constraints:
+Reach for opposite-ends Two Pointers when the array is **sorted** (or you can sort
+it) and you need a pair/triplet meeting a target, or a symmetric check. Signal
+words: "sorted", "two numbers that sum to", "pair with difference", "palindrome".
+The sort is what lets one comparison discard a whole half of the choices.
 
-0 <= nums.length <= 3 * 104
--104 <= nums[i] <= 104
-nums is sorted in non-decreasing order.
+## Key idea
 
-Finding pairs in a sorted array that sum to a specific value.
+Put `lo` at the start and `hi` at the end. If `nums[lo] + nums[hi]` is too small,
+move `lo` up; if too big, move `hi` down; if equal, you're done. Each step discards
+a value that cannot belong to any answer, turning brute-force O(n²) into one O(n)
+pass. See [`../../PATTERNS.md`](../../PATTERNS.md) for how this connects to others.
 
-## Key Concepts
-- Two pointers move through data, often in opposite directions.  
-- Efficient for sorted data.  
-- Can be adapted for sliding windows and partitions.
+## Solution
 
-## Summary
-Mastering the two pointers technique optimizes solutions for many array and string problems, making code cleaner and faster.
+Full walkthrough, why-commented code, and annotated tests live in
+[`main.py`](./main.py):
+
+```sh
+python main.py
+```
+
+`main.java` and `main.cpp` are lean ports carrying the same test cases.

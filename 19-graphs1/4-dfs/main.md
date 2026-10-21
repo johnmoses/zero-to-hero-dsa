@@ -1,25 +1,29 @@
 # Depth-First Search (DFS)
 
-## Introduction
-Depth-First Search (DFS) is a graph traversal algorithm that explores as far as possible along each branch before backtracking. It is used to visit all nodes of a graph in a depthward motion.
+`TIER: 1` · **Pattern:** DFS / Backtracking · **Tags:** Graph, Recursion
+**See also:** [LeetCode 200 — Number of Islands](https://leetcode.com/problems/number-of-islands/)
 
-## Details
-DFS can be implemented recursively or iteratively using a stack. It marks visited nodes to avoid revisiting and cycles.
+## Problem
 
-Key operations:
-- Start at a source node.
-- Visit the node and recursively explore each unvisited neighbor.
-- Backtrack when no unvisited neighbors remain.
+Return the order DFS visits nodes from `start` (neighbors taken in list order).
 
-DFS helps in path finding, cycle detection, topological sorting, and exploring connected components.
+```
+A->[B,C], B->[D], C->[D], D->[]  from "A"  ->  [A, B, D, C]
+```
 
-## Example
-Given a graph, DFS visiting order starting from node "A" might be: A, B, D, C.
+## When to use this pattern
 
-## Key Concepts
-- Uses recursion or stack for traversal.
-- Requires tracking of visited nodes.
-- Explores deep before broad in the graph.
+Explore/flood a graph or grid, enumerate paths, detect cycles, count connected
+components, topological order. Signal words: "visit everything reachable", "all
+paths", "islands/regions".
 
-## Summary
-DFS is fundamental for deep exploration in graphs, enabling many graph algorithms.
+## Key idea
+
+Visit a node, recurse into each unvisited neighbor to full depth, backtrack. A
+`visited` set makes cycles safe and bounds work to O(V+E). See
+[`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

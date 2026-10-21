@@ -1,58 +1,58 @@
-# Union Find - Python example
+"""
+Union-Find (Disjoint Set Union) — rebuild-it-cold walkthrough.
 
-# The UnionFind class is a data structure that keeps track of a set of elements partitioned into a number of disjoint (non-overlapping) subsets.
+PATTERN:     maintain a partition of elements into disjoint sets with two near-O(1)
+             operations: find (which set is x in?) and union (merge two sets).
+WHEN TO USE: connectivity questions, counting connected components, cycle detection
+             in an UNDIRECTED graph, Kruskal's MST. Signal words: "are these
+             connected?", "number of groups", "merge accounts", "friend circles".
+
+IDEA: each set is a tree; its root is the set's id. find(x) walks to the root; two
+  elements are in the same set iff they share a root. union links one root under the
+  other. Two optimizations keep the trees nearly flat:
+    - path compression: find re-points nodes straight at the root as it returns.
+    - union by rank: attach the shorter tree under the taller one.
+  Together they give effectively O(1) amortized per operation.
+"""
+
+
 class UnionFind:
-    # The __init__ method initializes the Union-Find data structure.
-    # It takes an integer 'size' as input, which is the total number of elements.
-    # Each element is initially in its own set, so the parent of each element is itself.
-    # The rank is used to optimize the union operation.
     def __init__(self, size):
-        # The parent array stores the parent of each element. Initially, each element is its own parent.
-        self.parent = list(range(size))
-        # The rank array is used to keep the tree flat during the union operation.
-        self.rank = [0] * size
+        self.parent = list(range(size))  # each element starts as its own root
+        self.rank = [0] * size           # upper bound on tree height per root
 
-    # The find method returns the representative (or root) of the set containing element x.
-    # It uses path compression to flatten the tree structure, which speeds up future find operations.
     def find(self, x):
-        # If x is not the root of its set (i.e., its parent is not itself),
-        # we recursively call find on its parent and update the parent of x to be the root.
-        # This is the path compression part.
         if self.parent[x] != x:
-            self.parent[x] = self.find(self.parent[x])  # Path compression
-        # Return the root of the set.
+            self.parent[x] = self.find(self.parent[x])  # path compression
         return self.parent[x]
 
-    # The union method merges the two sets containing elements x and y.
     def union(self, x, y):
-        # Find the roots of the sets containing x and y.
-        rootX = self.find(x)
-        rootY = self.find(y)
-        # If the roots are different, the elements are in different sets, so we merge them.
-        if rootX != rootY:
-            # We merge the smaller tree into the larger tree to keep the tree flat.
-            # This is determined by the rank of the roots.
-            if self.rank[rootX] > self.rank[rootY]:
-                # If the rank of rootX is greater, make rootX the parent of rootY.
-                self.parent[rootY] = rootX
-            elif self.rank[rootX] < self.rank[rootY]:
-                # If the rank of rootY is greater, make rootY the parent of rootX.
-                self.parent[rootX] = rootY
-            else:
-                # If the ranks are equal, we can choose either as the parent.
-                # We make rootX the parent of rootY and increment the rank of rootX.
-                self.parent[rootY] = rootX
-                self.rank[rootX] += 1
+        root_x, root_y = self.find(x), self.find(y)
+        if root_x == root_y:
+            return False                 # already together; no merge happened
+        # union by rank: hang the shorter tree under the taller
+        if self.rank[root_x] < self.rank[root_y]:
+            root_x, root_y = root_y, root_x
+        self.parent[root_y] = root_x
+        if self.rank[root_x] == self.rank[root_y]:
+            self.rank[root_x] += 1
+        return True
 
-# This block of code demonstrates the usage of the UnionFind class.
+    def connected(self, x, y):
+        return self.find(x) == self.find(y)
+
+
 if __name__ == "__main__":
-    # Create a UnionFind instance with 5 elements (0, 1, 2, 3, 4).
     uf = UnionFind(5)
-    # Merge the sets containing elements 0 and 1.
     uf.union(0, 1)
-    # Merge the sets containing elements 1 and 2. Now 0, 1, and 2 are in the same set.
-    uf.union(1, 2)
-    # Check if 0 and 2 are in the same set. They should be, so this will print True.
-    print(uf.find(0) == uf.find(2))  # Output: True
-    # Check if 3 and 2 are in the same set. They are not, so this will print False.
-    print(uf.find(3) == uf.find(2))  # Output: False
+    uf.union(1, 2)                       # now {0,1,2} together
+    assert uf.connected(0, 2) is True
+    assert uf.connected(3, 2) is False   # 3 is still on its own
+    assert uf.union(0, 2) is False       # already in the same set
+    assert uf.union(3, 4) is True        # a fresh merge returns True
+    assert uf.connected(3, 4) is True
+
+    # count components by counting distinct roots
+    roots = {uf.find(i) for i in range(5)}
+    assert len(roots) == 2               # {0,1,2} and {3,4}
+    print("Union-Find (DSU): all asserts passed")

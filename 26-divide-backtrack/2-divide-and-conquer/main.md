@@ -1,37 +1,27 @@
-# Divide and Conquer
+# Divide & Conquer (Merge Sort)
 
-## Introduction
+`TIER: 1` · **Pattern:** Divide & Conquer (canonical home) · **Tags:** Sorting, Recursion
+**See also:** [LeetCode 912 — Sort an Array](https://leetcode.com/problems/sort-an-array/)
 
-Divide and Conquer is an algorithmic paradigm that solves a problem by dividing it into smaller subproblems, solving each subproblem independently, and then combining their solutions to solve the original problem.
+## Problem
 
-## Details
+Sort a list ascending.
 
-The approach involves three main steps:
+```
+[38,27,43,3,9,82,10] -> [3,9,10,27,38,43,82]
+```
 
-1. **Divide:** Split the problem into several subproblems of the same type but smaller size.
-2. **Conquer:** Recursively solve these subproblems.
-3. **Combine:** Merge the solutions of the subproblems to obtain the solution for the original problem.
+## When to use this pattern
 
-Divide and Conquer is effective for problems that can be broken down recursively and combined efficiently, often leading to algorithms with logarithmic or near-linear complexities.
+A problem that splits into independent halves whose solutions merge cheaply. Signal
+words: "sort", "count inversions", "closest pair", "merge two solved halves".
 
-## Examples
+## Key idea
 
-Common algorithms using divide and conquer:
+Sort each half recursively, then merge two sorted halves in linear time. log n levels
+× O(n) merge = O(n log n), stable. See [`../../PATTERNS.md`](../../PATTERNS.md).
 
-- Merge Sort
-- Quick Sort
-- Binary Search
-- Closest Pair of Points
+## Solution
 
-These examples demonstrate efficient sorting, searching, and geometric computations.
-
-## Key Concepts
-
-- Problem decomposition into recursive subproblems.
-- Base case for stopping recursion.
-- Combining results efficiently.
-- Master theorem for analyzing time complexity.
-
-## Summary
-
-Divide and Conquer reduces complex problems into manageable parts that are solved recursively and combined. It forms the foundation of many efficient algorithms critical in computer science.
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

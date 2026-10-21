@@ -1,37 +1,30 @@
-# Backtracking
+# Backtracking (N-Queens)
 
-## Introduction
+`TIER: 1` · **Pattern:** DFS / Backtracking (canonical home) · **Tags:** Backtracking, Recursion
+**See also:** [LeetCode 51 — N-Queens](https://leetcode.com/problems/n-queens/)
 
-Backtracking is a general algorithmic technique that incrementally builds candidates to the solutions of a problem and abandons a candidate as soon as it determines that this candidate cannot lead to a valid solution (pruning). It is typically used for solving constraint satisfaction problems.
+## Problem
 
-## Details
+Count the ways to place `N` queens on an `N×N` board so none attack another (no
+shared row, column, or diagonal).
 
-Backtracking systematically explores all possible solutions by:
+```
+n = 1 -> 1    n = 4 -> 2    n = 8 -> 92
+```
 
-- Building the solution step-by-step.
-- Checking at each step if the partial solution is valid.
-- Pruning the search space by abandoning invalid partial solutions early.
+## When to use this pattern
 
-This approach is often implemented using recursion and is essential in solving combinatorial problems when brute-force checking all possibilities is infeasible.
+Enumerate/count all valid configurations, or find one. Signal words: "all
+permutations/combinations/subsets", "place N things so that...", "generate every
+valid...".
 
-## Examples
+## Key idea
 
-Common problems solved by backtracking:
+Place one queen per row; try each safe column; mark, recurse, then **un-mark** before
+the next try. The choose → recurse → un-choose skeleton explores every arrangement
+while pruning attacked branches. See [`../../PATTERNS.md`](../../PATTERNS.md).
 
-- N-Queens problem.
-- Sudoku Solver.
-- Subset Sum and Combination Sum.
-- Permutations and combinations generation.
+## Solution
 
-Backtracking can be optimized with heuristics and pruning techniques to improve efficiency.
-
-## Key Concepts
-
-- Recursion with state space exploration.
-- Pruning invalid branches early.
-- Constraint checking at each step.
-- Efficient traversal of large search spaces.
-
-## Summary
-
-Backtracking is a powerful technique for solving problems with large, complex solution spaces by exploring feasible solutions systematically and pruning infeasible ones, enabling solutions to many complex combinatorial problems.
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

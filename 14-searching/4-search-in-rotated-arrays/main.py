@@ -1,38 +1,47 @@
-# Search in Rotated Sorted Array - Python Example
+"""
+Search in Rotated Sorted Array — rebuild-it-cold walkthrough.
 
-def search_rotated(arr, target):
-    """
-    Searches for a target value in a rotated sorted array.
+PATTERN:     Binary Search (variant) — even when the array is rotated, ONE half of
+             [low..mid..high] is always sorted; search that half's range to decide
+             which side to keep.
+WHEN TO USE: a sorted array that's been rotated at an unknown pivot; still want
+             O(log n). Signal words: "rotated sorted array", "find target in O(log n)".
 
-    Args:
-        arr: The rotated sorted list to be searched.
-        target: The value to search for.
+PROBLEM: distinct values, sorted then rotated. Return index of `target` or -1.
+  [4,5,6,7,0,1,2], 0 -> 4     [4,5,6,7,0,1,2], 3 -> -1
 
-    Returns:
-        The index of the target if found, otherwise -1.
-    """
-    low, high = 0, len(arr)-1
+KEY IDEA: at each step, mid splits the array into two halves and at least one of
+  them is still in sorted order. Figure out which (compare nums[low] to nums[mid]).
+  If target lies within that sorted half's value range, keep it; else keep the other.
+"""
+
+
+def search_rotated(nums, target):
+    low, high = 0, len(nums) - 1
     while low <= high:
-        mid = (low+high)//2
-        if arr[mid] == target:
+        mid = (low + high) // 2
+        if nums[mid] == target:
             return mid
-        # Check if the left half is sorted
-        if arr[low] <= arr[mid]:
-            # If target is in the sorted left half
-            if arr[low] <= target < arr[mid]:
-                high = mid-1
+        if nums[low] <= nums[mid]:          # left half [low..mid] is sorted
+            if nums[low] <= target < nums[mid]:
+                high = mid - 1              # target is inside the sorted left
             else:
-                # Target is in the unsorted right half
-                low = mid+1
-        else:  # The right half is sorted
-            # If target is in the sorted right half
-            if arr[mid] < target <= arr[high]:
-                low = mid+1
+                low = mid + 1
+        else:                               # right half [mid..high] is sorted
+            if nums[mid] < target <= nums[high]:
+                low = mid + 1               # target is inside the sorted right
             else:
-                # Target is in the unsorted left half
-                high = mid-1
+                high = mid - 1
     return -1
 
-arr = [4,5,6,7,0,1,2]
-print("Index of 0:", search_rotated(arr, 0))
-Warning
+
+if __name__ == "__main__":
+    assert search_rotated([4, 5, 6, 7, 0, 1, 2], 0) == 4   # in the rotated tail
+    assert search_rotated([4, 5, 6, 7, 0, 1, 2], 4) == 0   # at the pivot start
+    assert search_rotated([4, 5, 6, 7, 0, 1, 2], 2) == 6   # last element
+    assert search_rotated([4, 5, 6, 7, 0, 1, 2], 3) == -1  # absent
+    assert search_rotated([1, 2, 3, 4, 5], 4) == 3         # not actually rotated
+    assert search_rotated([], 1) == -1                     # empty
+    assert search_rotated([5], 5) == 0                     # single hit
+    assert search_rotated([5], 1) == -1                    # single miss
+    print("Search in Rotated Sorted Array: all asserts passed")

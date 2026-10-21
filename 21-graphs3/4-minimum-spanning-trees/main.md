@@ -1,23 +1,28 @@
-# Minimum Spanning Trees (MST)
+# Minimum Spanning Tree (Prim's)
 
-## Introduction
-A Minimum Spanning Tree connects all vertices in a weighted undirected graph with the minimum total edge weight, and without cycles.
+`TIER: 1` · **Pattern:** Greedy + Min-Heap (MST) · **Tags:** Graph, Heap
+**See also:** [LeetCode 1584 — Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points/)
 
-## Details
-Prim's algorithm is a greedy approach:
-- Start from an arbitrary vertex.  
-- Use a priority queue to select the minimum weight edge connecting the MST to a new vertex.  
-- Add the vertex and edge to the MST and repeat until all vertices included.
+## Problem
 
-MSTs are essential in network design, clustering, and minimizing infrastructure cost.
+Total weight of an MST of a connected, weighted, undirected graph.
 
-## Examples
-Constructing an MST of a graph representing a network's cable layout with minimal total length.
+```
+5-node sample graph  ->  16
+```
 
-## Key Concepts
-- Greedy selection of minimum edges.  
-- Priority queue improves edge selection efficiency.  
-- Avoid cycles by only connecting new vertices.
+## When to use this pattern
 
-## Summary
-Prim's algorithm efficiently constructs MSTs, optimizing weighted connectivity.
+Connect all nodes at minimum total cost: network/road/cable layout. Signal words:
+"minimum cost to connect everything", weighted undirected graph, "spanning tree".
+
+## Key idea
+
+Grow a tree from any start; a min-heap holds crossing edges. Pop the lightest edge to
+a new vertex, add it, push its edges. The lightest crossing edge is always safe (cut
+property). O(E log V). See [`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

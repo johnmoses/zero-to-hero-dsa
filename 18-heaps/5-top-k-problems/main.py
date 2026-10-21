@@ -1,48 +1,42 @@
-# Top K Elements - Python Example
+"""
+Top-K Elements — rebuild-it-cold walkthrough.
+
+PATTERN:     Heap for Top-K — keep a size-k MIN-heap of the best candidates seen so
+             far. The root is the weakest of your current top-k, so it's the one to
+             evict when something better arrives.
+WHEN TO USE: k largest/smallest, k most frequent, k closest points, running median,
+             merge k sorted lists. Signal words: "top k", "k largest/smallest",
+             "k closest". Full sort is O(n log n); this is O(n log k) — better when k << n.
+
+PROBLEM: return the k largest values of `nums`, sorted ascending.
+  nums=[3,1,4,1,5,9,2,6,5], k=3 -> [5, 6, 9]
+
+KEY IDEA (why a MIN-heap for the LARGEST k): the smallest of your kept elements sits
+  at the root. A new value only matters if it beats that weakest kept value; if so,
+  pop the root and push the newcomer. The heap never exceeds size k, so each push/pop
+  is O(log k).
+"""
 
 import heapq
 
-def find_top_k_elements(arr, k):
-    """
-    Finds the top K largest elements in a list using a min-heap.
 
-    Args:
-        arr: A list of numbers.
-        k: The number of top elements to find.
-
-    Returns:
-        A list containing the top K largest elements.
-    """
-    # If k is not a positive number, return an empty list as there are no elements to find.
+def find_top_k_elements(nums, k):
     if k <= 0:
         return []
-    
-    # Initialize an empty min-heap. This heap will store the k largest elements found so far.
-    min_heap = []
-    
-    # Iterate through each number in the input array.
-    for num in arr:
-        # If the heap currently has fewer than k elements, we can directly add the current number.
-        # The heapq library will ensure the heap property is maintained.
+    min_heap = []  # holds the k largest seen so far; root = smallest of them
+    for num in nums:
         if len(min_heap) < k:
             heapq.heappush(min_heap, num)
-        # If the current number is larger than the smallest element in the heap (which is at the root, min_heap[0]),
-        # it means the current number is a candidate for being in the top k.
-        elif num > min_heap[0]:
-            # To make space for the new larger number, we first remove the smallest element from the heap.
-            heapq.heappop(min_heap)
-            # Then, we add the new larger number to the heap.
-            heapq.heappush(min_heap, num)
-            
-    # After iterating through all the numbers, the min_heap contains the top k largest elements.
-    return min_heap
+        elif num > min_heap[0]:        # beats the weakest kept value
+            heapq.heapreplace(min_heap, num)  # pop root, push num in one step
+    return sorted(min_heap)            # sort for a deterministic result
 
-# Example usage
-# Define a sample list of numbers.
-arr = [3, 1, 4, 1, 5, 9, 2, 6, 5]
-# Set the value of k to find the top 3 elements.
-k = 3
-# Call the function with the sample array and k.
-result = find_top_k_elements(arr, k)
-# Print the final list of top k elements.
-print(f"Top {k} elements are: {result}")
+
+if __name__ == "__main__":
+    assert find_top_k_elements([3, 1, 4, 1, 5, 9, 2, 6, 5], 3) == [5, 6, 9]
+    assert find_top_k_elements([1, 2, 3], 1) == [3]            # single largest
+    assert find_top_k_elements([5, 4, 3, 2, 1], 5) == [1, 2, 3, 4, 5]  # k == len
+    assert find_top_k_elements([4, 4, 4], 2) == [4, 4]         # duplicates kept
+    assert find_top_k_elements([1, 2], 0) == []               # k == 0
+    assert find_top_k_elements([-5, -1, -3], 2) == [-3, -1]    # negatives
+    print("Top-K Elements: all asserts passed")

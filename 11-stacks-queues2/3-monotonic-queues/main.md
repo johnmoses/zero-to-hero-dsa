@@ -1,20 +1,28 @@
-# Monotonic Queues
+# Monotonic Deque
 
-## Introduction
-Monotonic queues maintain elements in a sorted order (increasing or decreasing) and support efficient sliding window maximum or minimum.
+`TIER: 1` · **Pattern:** Monotonic Deque · **Tags:** Deque, Sliding Window
+**See also:** [LeetCode 239 — Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/)
 
-## Details
-They offer O(n) solutions for sliding window problems by pushing and popping elements to maintain the queue’s order.
+## Problem
 
-Monotonic queues enable quick retrieval of extremal values in windows without sorting.
+Return the maximum of each contiguous window of size `k`.
 
-## Examples
-Finding maximum in every sliding window of a fixed size.
+```
+Input:  nums = [1,3,-1,-3,5,3,6,7], k = 3  -> [3,3,5,5,6,7]
+```
 
-## Key Concepts
-- Queue maintains order for sliding windows.  
-- Push new elements and pop obsolete or smaller/larger elements.  
-- Efficient for range maximum/minimum problems.
+## When to use this pattern
 
-## Summary
-Monotonic queues solve sliding window problems efficiently using ordered queue operations.
+Sliding-window maximum/minimum in O(n), where a per-window scan would be O(n·k).
+
+## Key idea
+
+A deque of indices with decreasing values keeps the window max at the front. A new
+element evicts smaller values from the back; the front is dropped when it slides out
+of range. Each index enters and leaves once → O(n). See
+[`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

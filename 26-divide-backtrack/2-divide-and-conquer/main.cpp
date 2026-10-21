@@ -1,39 +1,38 @@
-// Divide and Conquer - C++ example (Merge Sort)
+// Divide & Conquer (Merge Sort) — see main.py for the full explanation and the
+// PATTERN this teaches (split in half, solve each, merge the sorted halves).
 
 #include <iostream>
 #include <vector>
+#include <cassert>
 
-using namespace std;
-
-void merge(vector<int>& arr, int left, int mid, int right) {
-    vector<int> temp(right - left + 1);
-    int i = left, j = mid + 1, k = 0;
-
-    while(i <= mid && j <= right) {
-        if(arr[i] < arr[j]) temp[k++] = arr[i++];
-        else temp[k++] = arr[j++];
+std::vector<int> merge(const std::vector<int>& left, const std::vector<int>& right) {
+    std::vector<int> merged;
+    std::size_t i = 0, j = 0;
+    while (i < left.size() && j < right.size()) {
+        if (left[i] <= right[j]) merged.push_back(left[i++]); // <= keeps stable
+        else merged.push_back(right[j++]);
     }
-    while(i <= mid) temp[k++] = arr[i++];
-    while(j <= right) temp[k++] = arr[j++];
-
-    for(int idx = left, t = 0; idx <= right; ++idx, ++t) {
-        arr[idx] = temp[t];
-    }
+    while (i < left.size()) merged.push_back(left[i++]);
+    while (j < right.size()) merged.push_back(right[j++]);
+    return merged;
 }
 
-void mergeSort(vector<int>& arr, int left, int right) {
-    if(left >= right) return;
-    int mid = left + (right - left) / 2;
-    mergeSort(arr, left, mid);
-    mergeSort(arr, mid + 1, right);
-    merge(arr, left, mid, right);
+std::vector<int> merge_sort(const std::vector<int>& arr) {
+    if (arr.size() <= 1) return arr;
+    std::size_t mid = arr.size() / 2;
+    std::vector<int> left(arr.begin(), arr.begin() + mid);
+    std::vector<int> right(arr.begin() + mid, arr.end());
+    return merge(merge_sort(left), merge_sort(right));
 }
 
 int main() {
-    vector<int> arr = {38, 27, 43, 3, 9, 82, 10};
-    mergeSort(arr, 0, (int)arr.size() - 1);
-    cout << "Sorted array: ";
-    for(auto val : arr) cout << val << " ";
-    cout << endl;
+    assert((merge_sort({38, 27, 43, 3, 9, 82, 10}) == std::vector<int>{3, 9, 10, 27, 38, 43, 82}));
+    assert((merge_sort({}) == std::vector<int>{}));
+    assert((merge_sort({1}) == std::vector<int>{1}));
+    assert((merge_sort({2, 1}) == std::vector<int>{1, 2}));
+    assert((merge_sort({5, 5, 5}) == std::vector<int>{5, 5, 5}));
+    assert((merge_sort({3, 2, 1}) == std::vector<int>{1, 2, 3}));
+    assert((merge_sort({-1, 4, -3, 0}) == std::vector<int>{-3, -1, 0, 4}));
+    std::cout << "Divide & Conquer (Merge Sort): all asserts passed" << std::endl;
     return 0;
 }

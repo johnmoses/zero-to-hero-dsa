@@ -1,54 +1,52 @@
-// Topological Sorting - Java Example (DFS based)
+// Topological Sort — see main.py for the full explanation and the
+// PATTERN this teaches (DFS finish order reversed orders a DAG by dependency).
 
 import java.util.*;
 
-class TopologicalSort {
+class TopologicalSorting {
 
-    private static void topologicalSortUtil(int v, List<List<Integer>> adj, boolean[] visited, Stack<Integer> stack) {
-        visited[v] = true;
-        for (int neighbor : adj.get(v)) {
-            if (!visited[neighbor])
-                topologicalSortUtil(neighbor, adj, visited, stack);
-        }
-        stack.push(v);
-    }
-
-    private static List<Integer> topologicalSort(int V, List<int[]> edges) {
+    static List<Integer> topologicalSort(int V, int[][] edges) {
         List<List<Integer>> adj = new ArrayList<>();
-        for (int i = 0; i < V; i++) {
-            adj.add(new ArrayList<>());
-        }
-        for (int[] edge : edges) {
-            adj.get(edge[0]).add(edge[10]);
-        }
+        for (int i = 0; i < V; i++) adj.add(new ArrayList<>());
+        for (int[] e : edges) adj.get(e[0]).add(e[1]);
 
         boolean[] visited = new boolean[V];
-        Stack<Integer> stack = new Stack<>();
+        Deque<Integer> stack = new ArrayDeque<>();
         for (int i = 0; i < V; i++) {
-            if (!visited[i]) {
-                topologicalSortUtil(i, adj, visited, stack);
-            }
+            if (!visited[i]) dfs(i, adj, visited, stack);
         }
+        List<Integer> order = new ArrayList<>();
+        while (!stack.isEmpty()) order.add(stack.pop()); // reverse finish order
+        return order;
+    }
 
-        List<Integer> result = new ArrayList<>();
-        while (!stack.isEmpty()) {
-            result.add(stack.pop());
+    private static void dfs(int node, List<List<Integer>> adj, boolean[] visited, Deque<Integer> stack) {
+        visited[node] = true;
+        for (int nxt : adj.get(node)) {
+            if (!visited[nxt]) dfs(nxt, adj, visited, stack);
         }
-        return result;
+        stack.push(node); // emitted after all descendants
+    }
+
+    static boolean isValidTopoOrder(List<Integer> order, int V, int[][] edges) {
+        Set<Integer> distinct = new HashSet<>(order);
+        if (order.size() != V || distinct.size() != V) return false;
+        int[] pos = new int[V];
+        for (int i = 0; i < V; i++) pos[order.get(i)] = i;
+        for (int[] e : edges) if (pos[e[0]] >= pos[e[1]]) return false;
+        return true;
     }
 
     public static void main(String[] args) {
-        int V = 6;
-        List<int[]> edges = Arrays.asList(
-            new int[]{2, 3},
-            new int[]{3, 1},
-            new int[]{4, 0},
-            new int[]{4, 1},
-            new int[]{5, 0},
-            new int[]{5, 2}
-        );
+        int[][] edges = {{2, 3}, {3, 1}, {4, 0}, {4, 1}, {5, 0}, {5, 2}};
+        assert isValidTopoOrder(topologicalSort(6, edges), 6, edges);
 
-        List<Integer> result = topologicalSort(V, edges);
-        System.out.println("Topological sort order: " + result);
+        assert topologicalSort(4, new int[][]{{0, 1}, {1, 2}, {2, 3}}).equals(Arrays.asList(0, 1, 2, 3));
+
+        int[][] diamond = {{0, 1}, {0, 2}, {1, 3}, {2, 3}};
+        assert isValidTopoOrder(topologicalSort(4, diamond), 4, diamond);
+
+        assert topologicalSort(1, new int[][]{}).equals(Arrays.asList(0));
+        System.out.println("Topological Sort: all asserts passed");
     }
 }

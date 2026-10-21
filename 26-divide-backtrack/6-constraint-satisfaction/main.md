@@ -1,38 +1,29 @@
-# Constraint Satisfaction
+# Constraint Satisfaction (Sudoku Solver)
 
-## Introduction
+`TIER: 1` · **Pattern:** DFS / Backtracking (CSP application) · **Tags:** Backtracking, Recursion
+**See also:** [LeetCode 37 — Sudoku Solver](https://leetcode.com/problems/sudoku-solver/)
 
-Constraint Satisfaction Problems (CSPs) are mathematical problems defined by a set of variables, domains for each variable, and constraints specifying allowable combinations of values. Solving CSPs involves finding values for all variables that satisfy all constraints.
+> Backtracking specialized to a constraint-satisfaction problem. The full pattern
+> walkthrough is the canonical home at [`../5-backtracking`](../5-backtracking).
 
-## Details
+## Problem
 
-CSPs are prevalent in scheduling, resource allocation, and puzzle solving. Backtracking combined with constraint propagation techniques is commonly used to solve CSPs efficiently.
+Fill a 9×9 grid (`0` = empty) so every row, column, and 3×3 box holds 1..9 exactly
+once. Solve in place; return `True` if solvable.
 
-Key techniques include:
+## When to use this pattern
 
-- **Backtracking Search:** Systematically exploring assignments and pruning inconsistent ones.
-- **Forward Checking:** Preventing future conflicts by checking domains ahead.
-- **Constraint Propagation:** Enforcing local consistency to reduce domains.
-- **Heuristics:** Variable and value ordering to guide search.
+Assign values to variables under rules: Sudoku, graph coloring, crossword,
+scheduling. Signal words: "fill the grid so each row/col/box...", "assign subject to
+constraints", "satisfy all rules".
 
-## Examples
+## Key idea
 
-Typical CSPs:
+Take the next empty cell, try digits 1..9, keep a digit only if it's absent from its
+row, column, and box; recurse; reset on dead ends. Same choose → recurse →
+un-choose skeleton as N-Queens. See [`../../PATTERNS.md`](../../PATTERNS.md).
 
-- Sudoku puzzles.
-- Map coloring.
-- N-Queens as CSP.
-- Job scheduling.
+## Solution
 
-Effective CSP solutions leverage pruning and heuristics to navigate large search spaces.
-
-## Key Concepts
-
-- Variables, Domains, Constraints.
-- Search with pruning and consistency checks.
-- Importance of heuristics for tractability.
-- CSP as a framework for various combinatorial problems.
-
-## Summary
-
-Constraint Satisfaction formalizes a broad class of problems solved with backtracking and constraint propagation. Understanding CSP techniques is critical to designing efficient algorithms for complex, real-world problems involving constraints.
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

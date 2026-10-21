@@ -1,39 +1,34 @@
-// Difference Arrays - C++ Example
+// Difference Arrays — see main.py for the full explanation and the
+// PATTERN this teaches (mark range edits at boundaries; one prefix sum replays them).
 
 #include <iostream>
 #include <vector>
+#include <array>
+#include <cassert>
 
-void updateRange(std::vector<int>& diff, int l, int r, int val) {
-    diff[l] += val;
-    if (r + 1 < diff.size()) {
-        diff[r + 1] -= val;
+// ops: each is {l, r, val} meaning "add val to every index in [l, r]".
+std::vector<int> range_updates(int n, const std::vector<std::array<int, 3>>& ops) {
+    std::vector<int> diff(n + 1, 0);
+    for (const auto& op : ops) {
+        diff[op[0]] += op[2];       // increase begins at l
+        diff[op[1] + 1] -= op[2];   // ...undone just past r
     }
-}
-
-std::vector<int> reconstructArray(const std::vector<int>& diff) {
-    std::vector<int> res(diff.size() - 1);
-    int curr = 0;
-    for (size_t i = 0; i < res.size(); i++) {
-        curr += diff[i];
-        res[i] = curr;
+    std::vector<int> result(n, 0);
+    int running = 0;
+    for (int i = 0; i < n; i++) {
+        running += diff[i];
+        result[i] = running;
     }
-    return res;
+    return result;
 }
 
 int main() {
-    std::vector<int> arr = {1, 2, 3, 4, 5};
-    std::vector<int> diff(arr.size() + 1, 0);
-    for (size_t i = 0; i < arr.size(); i++) {
-        diff[i] += arr[i];
-        diff[i + 1] -= arr[i];
-    }
-
-    updateRange(diff, 1, 3, 5);
-    std::vector<int> result = reconstructArray(diff);
-
-    std::cout << "Array after range update: ";
-    for (int val : result) std::cout << val << " ";
-    std::cout << std::endl;
-
+    assert((range_updates(5, {{1, 3, 5}}) == std::vector<int>{0, 5, 5, 5, 0}));
+    assert((range_updates(5, {}) == std::vector<int>{0, 0, 0, 0, 0}));
+    assert((range_updates(4, {{0, 3, 2}}) == std::vector<int>{2, 2, 2, 2}));
+    assert((range_updates(5, {{0, 1, 1}, {3, 4, 2}}) == std::vector<int>{1, 1, 0, 2, 2}));
+    assert((range_updates(5, {{0, 2, 1}, {1, 3, 1}}) == std::vector<int>{1, 2, 2, 1, 0}));
+    assert((range_updates(3, {{1, 1, 7}}) == std::vector<int>{0, 7, 0}));
+    std::cout << "Difference Arrays: all asserts passed" << std::endl;
     return 0;
 }

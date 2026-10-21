@@ -1,74 +1,74 @@
-# Segment Trees - Python example (Range Sum Query)
+"""
+Segment Tree (Range Sum) — rebuild-it-cold walkthrough.
 
-# The SegmentTree class provides a data structure that allows for efficient range queries and updates on an array.
-# This specific implementation is for range sum queries.
+PATTERN:     a binary tree over array ranges — each node stores an aggregate (here a
+             sum) of a segment; children split the segment in half. Point update and
+             range query both touch O(log n) nodes.
+WHEN TO USE: MANY interleaved updates AND range queries (sum/min/max/gcd) on a
+             mutable array. Signal: "range query with updates", "mutable prefix/range
+             aggregate". (Static array -> plain prefix sum; sum-only -> Fenwick is lighter.)
+
+PROBLEM: support range_sum(l, r) and point update(i, val) on an array.
+  [1,3,5,7,9,11]; sum(1,3)=15; update(1,10); sum(1,3)=22
+
+KEY IDEA: a node covering [start, end] holds the sum of that segment; its two children
+  cover the halves. A query splits into "fully inside" nodes (return stored sum) and
+  recurses only where ranges partially overlap. An update walks one root-to-leaf path
+  and re-sums each node on the way back up. Both are O(log n).
+"""
+
+
 class SegmentTree:
-    # The __init__ method initializes the segment tree.
-    # It takes the input data (an array) and builds the tree.
     def __init__(self, data):
         self.n = len(data)
-        # The tree is stored in an array. The size is 4*n to be safe, as a complete binary tree of n leaves can have up to 4n-1 nodes.
         self.tree = [0] * (4 * self.n)
-        # The build method is called to construct the segment tree from the input data.
-        self.build(data, 0, 0, self.n - 1)
+        if self.n:
+            self._build(data, 0, 0, self.n - 1)
 
-    # The build method recursively constructs the segment tree.
-    # 'node' is the index of the current node in the 'tree' array.
-    # 'start' and 'end' define the range of the original data that the current node represents.
-    def build(self, data, node, start, end):
-        # If the range contains a single element (a leaf node), store that element in the tree.
+    def _build(self, data, node, start, end):
         if start == end:
             self.tree[node] = data[start]
-        else:
-            # Otherwise, the range is split into two halves.
-            mid = (start + end) // 2
-            # Recursively build the left child, which covers the first half of the range.
-            self.build(data, 2 * node + 1, start, mid)
-            # Recursively build the right child, which covers the second half of the range.
-            self.build(data, 2 * node + 2, mid + 1, end)
-            # The value of the current node is the sum of its children's values.
-            self.tree[node] = self.tree[2 * node + 1] + self.tree[2 * node + 2]
+            return
+        mid = (start + end) // 2
+        self._build(data, 2 * node + 1, start, mid)
+        self._build(data, 2 * node + 2, mid + 1, end)
+        self.tree[node] = self.tree[2 * node + 1] + self.tree[2 * node + 2]
 
-    # The update method updates the value at a specific index 'idx' in the original data and propagates the change up the segment tree.
-    def update(self, idx, val, node, start, end):
-        # If the current node represents the index to be updated, update its value.
+    def update(self, idx, val):
+        self._update(idx, val, 0, 0, self.n - 1)
+
+    def _update(self, idx, val, node, start, end):
         if start == end:
             self.tree[node] = val
-        else:
-            mid = (start + end) // 2
-            # If the index is in the left half, recursively update the left child.
-            if idx <= mid:
-                self.update(idx, val, 2 * node + 1, start, mid)
-            # Otherwise, recursively update the right child.
-            else:
-                self.update(idx, val, 2 * node + 2, mid + 1, end)
-            # After the child is updated, update the current node's value.
-            self.tree[node] = self.tree[2 * node + 1] + self.tree[2 * node + 2]
-
-    # The query method returns the sum of the elements in a given range [left, right].
-    def query(self, left, right, node, start, end):
-        # If the range represented by the current node is completely outside the query range, return 0.
-        if right < start or left > end:
-            return 0
-        # If the range represented by the current node is completely inside the query range, return the value of the current node.
-        if left <= start and end <= right:
-            return self.tree[node]
-        # If the range represented by the current node partially overlaps with the query range,
-        # recursively query the left and right children and return the sum of their results.
+            return
         mid = (start + end) // 2
-        lsum = self.query(left, right, 2 * node + 1, start, mid)
-        rsum = self.query(left, right, 2 * node + 2, mid + 1, end)
-        return lsum + rsum
+        if idx <= mid:
+            self._update(idx, val, 2 * node + 1, start, mid)
+        else:
+            self._update(idx, val, 2 * node + 2, mid + 1, end)
+        self.tree[node] = self.tree[2 * node + 1] + self.tree[2 * node + 2]
 
-# This block of code demonstrates the usage of the SegmentTree class.
+    def range_sum(self, left, right):
+        return self._query(left, right, 0, 0, self.n - 1)
+
+    def _query(self, left, right, node, start, end):
+        if right < start or left > end:     # no overlap
+            return 0
+        if left <= start and end <= right:  # fully inside
+            return self.tree[node]
+        mid = (start + end) // 2            # partial overlap: split
+        return (self._query(left, right, 2 * node + 1, start, mid)
+                + self._query(left, right, 2 * node + 2, mid + 1, end))
+
+
 if __name__ == "__main__":
-    # The initial data array.
-    data = [1, 3, 5, 7, 9, 11]
-    # Create a SegmentTree instance with the data.
-    seg_tree = SegmentTree(data)
-    # Query the sum of the elements from index 1 to 3 (inclusive). The elements are 3, 5, 7. The sum is 15.
-    print(seg_tree.query(1, 3, 0, 0, seg_tree.n - 1))  # Output: 15
-    # Update the element at index 1 to have a value of 10. The data array conceptually becomes [1, 10, 5, 7, 9, 11].
-    seg_tree.update(1, 10, 0, 0, seg_tree.n - 1)
-    # Query the sum of the elements from index 1 to 3 again. The elements are now 10, 5, 7. The sum is 22.
-    print(seg_tree.query(1, 3, 0, 0, seg_tree.n - 1))  # Output: 22
+    st = SegmentTree([1, 3, 5, 7, 9, 11])
+    assert st.range_sum(1, 3) == 15           # 3+5+7
+    assert st.range_sum(0, 5) == 36           # whole array
+    assert st.range_sum(2, 2) == 5            # single element
+    st.update(1, 10)                          # 3 -> 10
+    assert st.range_sum(1, 3) == 22           # 10+5+7
+    assert st.range_sum(0, 0) == 1            # untouched element
+    st.update(5, 0)                           # 11 -> 0; array now [1,10,5,7,9,0]
+    assert st.range_sum(0, 5) == 32
+    print("Segment Tree (Range Sum): all asserts passed")

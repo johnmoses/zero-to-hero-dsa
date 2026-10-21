@@ -1,50 +1,53 @@
-// Topological Sorting - C++ Example (DFS based)
+// Topological Sort — see main.py for the full explanation and the
+// PATTERN this teaches (DFS finish order reversed orders a DAG by dependency).
 
 #include <iostream>
 #include <vector>
-#include <stack>
+#include <algorithm>
+#include <cassert>
 
-void topologicalSortUtil(int v, std::vector<std::vector<int>>& adj, std::vector<bool>& visited, std::stack<int>& st) {
-    visited[v] = true;
-    for (int neighbor : adj[v]) {
-        if (!visited[neighbor])
-            topologicalSortUtil(neighbor, adj, visited, st);
+void dfs(int node, const std::vector<std::vector<int>>& adj,
+         std::vector<bool>& visited, std::vector<int>& stack) {
+    visited[node] = true;
+    for (int nxt : adj[node]) {
+        if (!visited[nxt]) dfs(nxt, adj, visited, stack);
     }
-    st.push(v);
+    stack.push_back(node); // emitted after all descendants
 }
 
-std::vector<std::vector<int>> constructAdj(int V, std::vector<std::pair<int,int>>& edges) {
+std::vector<int> topological_sort(int V, const std::vector<std::pair<int, int>>& edges) {
     std::vector<std::vector<int>> adj(V);
-    for (auto& edge : edges) {
-        adj[edge.first].push_back(edge.second);
+    for (auto& e : edges) adj[e.first].push_back(e.second);
+    std::vector<bool> visited(V, false);
+    std::vector<int> stack;
+    for (int i = 0; i < V; i++) {
+        if (!visited[i]) dfs(i, adj, visited, stack);
     }
-    return adj;
+    std::reverse(stack.begin(), stack.end()); // reverse finish order
+    return stack;
 }
 
-std::vector<int> topologicalSort(int V, std::vector<std::pair<int,int>>& edges) {
-    auto adj = constructAdj(V, edges);
-    std::vector<bool> visited(V, false);
-    std::stack<int> st;
-
-    for (int i = 0; i < V; i++) {
-        if (!visited[i])
-            topologicalSortUtil(i, adj, visited, st);
-    }
-
-    std::vector<int> result;
-    while (!st.empty()) {
-        result.push_back(st.top());
-        st.pop();
-    }
-    return result;
+bool is_valid_topo_order(const std::vector<int>& order, int V,
+                         const std::vector<std::pair<int, int>>& edges) {
+    std::vector<int> sorted_order = order;
+    std::sort(sorted_order.begin(), sorted_order.end());
+    for (int i = 0; i < V; i++) if (sorted_order[i] != i) return false;
+    std::vector<int> pos(V);
+    for (int i = 0; i < V; i++) pos[order[i]] = i;
+    for (auto& e : edges) if (pos[e.first] >= pos[e.second]) return false;
+    return true;
 }
 
 int main() {
-    int V = 6;
-    std::vector<std::pair<int,int>> edges = {{2,3}, {3,1}, {4,0}, {4,1}, {5,0}, {5,2}};
-    auto result = topologicalSort(V, edges);
-    std::cout << "Topological sort order: ";
-    for (int v : result) std::cout << v << " ";
-    std::cout << std::endl;
+    std::vector<std::pair<int, int>> edges = {{2, 3}, {3, 1}, {4, 0}, {4, 1}, {5, 0}, {5, 2}};
+    assert(is_valid_topo_order(topological_sort(6, edges), 6, edges));
+
+    assert((topological_sort(4, {{0, 1}, {1, 2}, {2, 3}}) == std::vector<int>{0, 1, 2, 3}));
+
+    std::vector<std::pair<int, int>> diamond = {{0, 1}, {0, 2}, {1, 3}, {2, 3}};
+    assert(is_valid_topo_order(topological_sort(4, diamond), 4, diamond));
+
+    assert((topological_sort(1, {}) == std::vector<int>{0}));
+    std::cout << "Topological Sort: all asserts passed" << std::endl;
     return 0;
 }

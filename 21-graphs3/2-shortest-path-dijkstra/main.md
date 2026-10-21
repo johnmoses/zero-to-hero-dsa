@@ -1,23 +1,28 @@
-# Dijkstra's Algorithm for Shortest Path
+# Dijkstra's Shortest Path
 
-## Introduction
-Dijkstra’s algorithm finds the shortest paths from a single source node to all other nodes in a graph with non-negative edge weights.
+`TIER: 1` · **Pattern:** Greedy + Min-Heap (shortest path) · **Tags:** Graph, Heap
+**See also:** [LeetCode 743 — Network Delay Time](https://leetcode.com/problems/network-delay-time/)
 
-## Details
-- Initialize distances to infinity except the source vertex set to zero.  
-- Use a priority queue (min heap) to greedily select the minimum distance unvisited vertex.  
-- Update distances to neighbors if a shorter path is found through the selected vertex.  
-- Repeat until all nodes are visited or distances finalized.
+## Problem
 
-Dijkstra’s algorithm does not work with negative edge weights.
+Return shortest distances from `start` to every node (weighted adjacency list).
 
-## Examples
-Routing protocols and pathfinding in GPS systems commonly use Dijkstra.
+```
+A->B(1),A->C(4),B->C(2),B->D(5),C->D(1) from A  ->  {A:0,B:1,C:3,D:4}
+```
 
-## Key Concepts
-- Greedy selection of closest vertex.  
-- Distance updates reflect the shortest known path.  
-- Uses priority queue for efficiency.
+## When to use this pattern
 
-## Summary
-Dijkstra's algorithm efficiently computes shortest path trees for graphs with non-negative edges.
+Single-source shortest paths with **non-negative** weights. Signal words:
+"shortest/cheapest path", weighted edges, no negatives. (Negatives → Bellman-Ford.)
+
+## Key idea
+
+A min-heap of `(dist, node)` always hands you the nearest unfinalized node; finalize
+it, relax its edges, skip stale entries. O(E log V). See
+[`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

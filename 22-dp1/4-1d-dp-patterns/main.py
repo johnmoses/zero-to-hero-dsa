@@ -1,34 +1,35 @@
-# 1D DP Patterns - Python example (Climbing Stairs)
+"""
+1D DP Patterns (Climbing Stairs) — rebuild-it-cold walkthrough.
+
+PATTERN:     1D Dynamic Programming — define dp[i] as the answer for subproblem i,
+             write a recurrence linking it to EARLIER entries, fill left to right.
+WHEN TO USE: count ways / min cost along a 1-D sequence where each state depends on a
+             few previous states. Signal words: "how many ways", "each step you can
+             do X or Y", "min/max cost to reach n".
+
+PROBLEM: climbing n stairs taking 1 or 2 steps at a time, how many distinct ways?
+  n=2 -> 2 ([1,1],[2])   n=5 -> 8
+
+KEY IDEA: to land on step i you arrived either from i-1 (a 1-step) or i-2 (a 2-step),
+  so dp[i] = dp[i-1] + dp[i-2]. That's literally Fibonacci. Each state reuses two
+  already-solved subproblems -> O(n).
+"""
+
 
 def climb_stairs(n):
-    # Base Cases:
-    # If n=1, there's 1 way (one 1-step).
-    # If n=2, there are 2 ways (two 1-steps or one 2-step).
     if n <= 2:
         return n
-    
-    # Create a DP table (list) to store the number of ways to reach each step.
-    # dp[i] will store the number of ways to reach step 'i'.
     dp = [0] * (n + 1)
-    
-    # Seed the DP table with our base cases.
-    dp[1] = 1
-    dp[2] = 2
-
-    # Use tabulation to fill the DP table from step 3 up to n.
+    dp[1], dp[2] = 1, 2            # base cases: 1 way to step 1, 2 ways to step 2
     for i in range(3, n + 1):
-        # The number of ways to reach step 'i' is the sum of:
-        # 1. The number of ways to reach step 'i-1' (and then taking one 1-step).
-        # 2. The number of ways to reach step 'i-2' (and then taking one 2-step).
-        dp[i] = dp[i - 1] + dp[i - 2]
-
-    # The final answer is the number of ways to reach the nth step.
+        dp[i] = dp[i - 1] + dp[i - 2]  # arrive from one step below or two below
     return dp[n]
 
-# Example: How many ways to climb 5 stairs?
-# dp[1] = 1
-# dp[2] = 2
-# dp[3] = dp[2] + dp[1] = 2 + 1 = 3
-# dp[4] = dp[3] + dp[2] = 3 + 2 = 5
-# dp[5] = dp[4] + dp[3] = 5 + 3 = 8
-print(climb_stairs(5))  # Output: 8
+
+if __name__ == "__main__":
+    assert climb_stairs(1) == 1
+    assert climb_stairs(2) == 2
+    assert climb_stairs(3) == 3
+    assert climb_stairs(5) == 8
+    assert climb_stairs(10) == 89
+    print("1D DP Patterns: all asserts passed")

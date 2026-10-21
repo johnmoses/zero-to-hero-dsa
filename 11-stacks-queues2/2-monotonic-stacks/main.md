@@ -1,20 +1,30 @@
-# Monotonic Stacks
+# Monotonic Stack
 
-## Introduction
-Monotonic stacks maintain elements in increasing or decreasing order and are useful for problems like next greater element or histogram area.
+`TIER: 1` · **Pattern:** Monotonic Stack (canonical home) · **Tags:** Stack, Array
+**See also:** [LeetCode 496 — Next Greater Element I](https://leetcode.com/problems/next-greater-element-i/)
 
-## Details
-Elements are pushed and popped to maintain monotonic property. This enables efficient retrievals of extrema for intervals.
+## Problem
 
-Monotonic stacks are fundamental in certain range and stack-based algorithms.
+For each index, find the first value to its right that is strictly greater, or `-1`.
 
-## Examples
-Finding the next greater element for each array element using a monotonic stack.
+```
+Input:  [2, 1, 2, 4, 3]  -> [4, 2, 4, -1, -1]
+```
 
-## Key Concepts
-- Stack elements strictly increase or decrease.  
-- Allows O(n) time solutions for specific problems.  
-- Efficient handling of range queries.
+## When to use this pattern
 
-## Summary
-Monotonic stacks open efficient solutions to many array and histogram challenges.
+"Next/previous greater or smaller element", stock spans, daily temperatures,
+largest rectangle in a histogram — when each item needs the nearest item on one
+side that beats it.
+
+## Key idea
+
+Keep a stack of indices still waiting for a greater element, kept decreasing by
+value. A new value resolves every smaller waiting index (pop and fill), then waits
+its own turn. Each index is pushed/popped once → O(n). See
+[`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

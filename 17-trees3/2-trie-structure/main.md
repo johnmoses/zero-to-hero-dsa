@@ -1,20 +1,29 @@
-# Trie Structure
+# Trie (Prefix Tree)
 
-## Introduction
-A Trie (prefix tree) stores strings as paths from root to nodes, enabling efficient prefix queries.
+`TIER: 1` · **Pattern:** Trie / Prefix Tree · **Tags:** Tree, String
+**See also:** [LeetCode 208 — Implement Trie](https://leetcode.com/problems/implement-trie-prefix-tree/)
 
-## Details
-Each node represents a character; words correspond to paths ending at marked nodes.
+## Problem
 
-Tries support insert, search, and prefix matching in O(m) time (m = key length).
+Support `insert(word)`, `search(word)` (exact word present?), and
+`starts_with(prefix)`.
 
-## Examples
-Inserting and searching for words in a trie.
+```
+insert "apple"; search "apple" -> True; search "app" -> False; starts_with "app" -> True
+```
 
-## Key Concepts
-- Nodes contain children maps and end-of-word markers.  
-- Fast prefix-based search.  
-- Suitable for dictionaries and autocomplete.
+## When to use this pattern
 
-## Summary
-Tries facilitate efficient string retrieval by shared prefix representation.
+Autocomplete, prefix search, dictionary/spell-check, "words starting with...", word
+games. Signal: many strings + prefix queries.
+
+## Key idea
+
+Each node's children are the next possible characters; words sharing a prefix share a
+path. An `is_end` flag separates stored words from mere prefixes. Ops cost O(word
+length), independent of dictionary size. See [`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

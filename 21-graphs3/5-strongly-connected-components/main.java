@@ -1,74 +1,58 @@
-// Strongly Connected Components - Kosaraju's Algorithm - Java Example
+// Strongly Connected Components (Kosaraju's) — see main.py for the full explanation
+// and the PATTERN this teaches (DFS finish order, then DFS the reversed graph).
 
 import java.util.*;
 
-class KosarajuSCC {
+class StronglyConnectedComponents {
 
-    public static void dfs(Map<Integer, List<Integer>> graph, int v, Set<Integer> visited, Stack<Integer> stack) {
-        visited.add(v);
-        for (int nbr : graph.getOrDefault(v, Collections.emptyList())) {
-            if (!visited.contains(nbr)) {
-                dfs(graph, nbr, visited, stack);
-            }
+    static void dfs(Map<Integer, List<Integer>> g, int v, Set<Integer> seen, List<Integer> out) {
+        seen.add(v);
+        for (int nbr : g.getOrDefault(v, Collections.emptyList())) {
+            if (!seen.contains(nbr)) dfs(g, nbr, seen, out);
         }
-        stack.push(v);
+        out.add(v);
     }
 
-    public static void dfsCollect(Map<Integer, List<Integer>> graph, int v, Set<Integer> visited, List<Integer> component) {
-        visited.add(v);
-        component.add(v);
-        for (int nbr : graph.getOrDefault(v, Collections.emptyList())) {
-            if (!visited.contains(nbr)) {
-                dfsCollect(graph, nbr, visited, component);
-            }
-        }
-    }
+    static List<List<Integer>> kosaraju(Map<Integer, List<Integer>> graph) {
+        Set<Integer> seen = new HashSet<>();
+        List<Integer> order = new ArrayList<>();
+        for (int v : graph.keySet()) if (!seen.contains(v)) dfs(graph, v, seen, order);
 
-    public static Map<Integer, List<Integer>> reverseGraph(Map<Integer, List<Integer>> graph) {
         Map<Integer, List<Integer>> rev = new HashMap<>();
-        for (int u : graph.keySet()) {
-            for (int v : graph.get(u)) {
-                rev.computeIfAbsent(v, k -> new ArrayList<>()).add(u);
-            }
-        }
-        return rev;
-    }
+        for (int v : graph.keySet()) rev.put(v, new ArrayList<>());
+        for (int u : graph.keySet())
+            for (int v : graph.get(u)) rev.get(v).add(u);
 
-    public static List<List<Integer>> kosarajuSCC(Map<Integer, List<Integer>> graph) {
-        Set<Integer> visited = new HashSet<>();
-        Stack<Integer> stack = new Stack<>();
-
-        for (int v : graph.keySet()) {
-            if (!visited.contains(v)) dfs(graph, v, visited, stack);
-        }
-
-        Map<Integer, List<Integer>> rev = reverseGraph(graph);
-        visited.clear();
+        seen.clear();
         List<List<Integer>> sccs = new ArrayList<>();
-
-        while (!stack.isEmpty()) {
-            int v = stack.pop();
-            if (!visited.contains(v)) {
-                List<Integer> component = new ArrayList<>();
-                dfsCollect(rev, v, visited, component);
-                sccs.add(component);
+        for (int i = order.size() - 1; i >= 0; i--) {
+            int v = order.get(i);
+            if (!seen.contains(v)) {
+                List<Integer> comp = new ArrayList<>();
+                dfs(rev, v, seen, comp);
+                sccs.add(comp);
             }
         }
         return sccs;
     }
 
+    static List<List<Integer>> normalize(List<List<Integer>> sccs) {
+        List<List<Integer>> out = new ArrayList<>();
+        for (List<Integer> c : sccs) { Collections.sort(c); out.add(c); }
+        out.sort(Comparator.comparingInt(a -> a.get(0)));
+        return out;
+    }
+
     public static void main(String[] args) {
         Map<Integer, List<Integer>> graph = new HashMap<>();
-        graph.put(0, Arrays.asList(1));
-        graph.put(1, Arrays.asList(2));
-        graph.put(2, Arrays.asList(0, 3));
-        graph.put(3, Arrays.asList(4));
-        graph.put(4, Collections.emptyList());
+        graph.put(0, List.of(1)); graph.put(1, List.of(2));
+        graph.put(2, Arrays.asList(0, 3)); graph.put(3, List.of(4)); graph.put(4, List.of());
+        assert normalize(kosaraju(graph)).equals(List.of(List.of(0, 1, 2), List.of(3), List.of(4)));
 
-        List<List<Integer>> sccs = kosarajuSCC(graph);
-        System.out.println("Strongly connected components:");
-        for (List<Integer> component : sccs) {
-            System.out.println(component);
-        }
+        Map<Integer, List<Integer>> cycle = new HashMap<>();
+        cycle.put(0, List.of(1)); cycle.put(1, List.of(2)); cycle.put(2, List.of(0));
+        assert normalize(kosaraju(cycle)).equals(List.of(List.of(0, 1, 2)));
+
+        System.out.println("Strongly Connected Components (Kosaraju's): all asserts passed");
     }
 }

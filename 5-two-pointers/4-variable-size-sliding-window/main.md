@@ -1,25 +1,53 @@
-# Variable Size Sliding Window
+# Variable-Size Sliding Window
 
-## Introduction
-Variable size sliding window allows the window to expand or contract based on conditions, providing flexible coverage of the data.
+`TIER: 1` · **Pattern:** Sliding Window — variable size ·
+**Tags:** Array, Sliding Window, Two Pointers
+**See also:** [LeetCode 209 — Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/)
 
-## Details
-Useful when the size of the subarray or substring to analyze depends on dynamic constraints, such as sums or character counts.
+## Problem
 
-It adapts by moving the end pointer to grow and the start pointer to shrink the window.
+Given a positive integer `target` and a list `nums` of positive integers, return
+the length of the **shortest** contiguous subarray whose sum is `>= target`, or `0`
+if no such subarray exists.
 
-## Examples
-Finding the smallest subarray with a sum greater than or equal to a target.
+**Example 1**
 
-Example:
-Input: arr = [2,3,1,2,4,3], target = 7
+```
+Input:  target = 7, nums = [2, 3, 1, 2, 4, 3]
 Output: 2
-Explanation: The subarray [4,3] has the minimal length of 2.
+Explanation: [4, 3] sums to 7 and has length 2 — the shortest.
+```
 
-## Key Concepts
-- Window size adjusts during traversal.  
-- Two pointers maintain window boundaries.  
-- Effective for problems with dynamic constraints.
+**Example 2**
 
-## Summary
-Variable size sliding window handles complex variable length window problems efficiently by dynamically adjusting the window.
+```
+Input:  target = 11, nums = [1, 1, 1]
+Output: 0
+Explanation: the whole array sums to 3 < 11.
+```
+
+## When to use this pattern
+
+Reach for a variable window for the **longest/shortest** contiguous run satisfying a
+constraint, when adding an element pushes a running quantity monotonically one way.
+Signal words: "smallest subarray with sum >=", "longest substring with at most K
+distinct", "minimum window containing".
+
+## Key idea
+
+Two pointers bound the window. Move `end` to **grow** until the window is valid, then
+**shrink** from `start` while it stays valid, recording the tightest length. Because
+the values are positive, adding only increases the sum and removing only decreases
+it — that monotonicity makes one sweep correct. See
+[`../../PATTERNS.md`](../../PATTERNS.md) for how this connects to others.
+
+## Solution
+
+Full walkthrough, why-commented code, and annotated tests live in
+[`main.py`](./main.py):
+
+```sh
+python main.py
+```
+
+`main.java` and `main.cpp` are lean ports carrying the same test cases.

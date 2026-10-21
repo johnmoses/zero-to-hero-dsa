@@ -1,25 +1,40 @@
-// Search Problem Examples - C++ Example
+// Binary Search on the Answer — see main.py for the full explanation and the
+// PATTERN this teaches (binary-search the range of answers via a monotonic check).
 
 #include <iostream>
 #include <vector>
+#include <algorithm>
+#include <cassert>
 
-int countOnes(const std::vector<int>& arr) {
-    int low = 0, high = arr.size()-1;
-    int count = 0;
-    while (low <= high) {
-        int mid = low + (high - low)/2;
-        if (arr[mid] == 1) {
-            count = arr.size() - mid;
-            high = mid - 1;
+long long hours_needed(const std::vector<int>& piles, int speed) {
+    long long hours = 0;
+    for (int p : piles) {
+        hours += (p + speed - 1) / speed; // ceil(p / speed)
+    }
+    return hours;
+}
+
+int min_eating_speed(const std::vector<int>& piles, int h) {
+    int lo = 1, hi = 0;
+    for (int p : piles) hi = std::max(hi, p);
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (hours_needed(piles, mid) <= h) {
+            hi = mid;      // feasible -> try slower
         } else {
-            low = mid + 1;
+            lo = mid + 1;  // too slow -> speed up
         }
     }
-    return count;
+    return lo;
 }
 
 int main() {
-    std::vector<int> arr = {0,0,0,1,1,1,1};
-    std::cout << "Count of ones: " << countOnes(arr) << std::endl;
+    assert(min_eating_speed({3, 6, 7, 11}, 8) == 4);
+    assert(min_eating_speed({30, 11, 23, 4, 20}, 5) == 30);
+    assert(min_eating_speed({30, 11, 23, 4, 20}, 6) == 23);
+    assert(min_eating_speed({1}, 1) == 1);
+    assert(min_eating_speed({1000000000}, 2) == 500000000);
+    assert(min_eating_speed({4, 4, 4}, 3) == 4);
+    std::cout << "Binary Search on the Answer: all asserts passed" << std::endl;
     return 0;
 }

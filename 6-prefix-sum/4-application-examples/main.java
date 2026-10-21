@@ -1,32 +1,30 @@
-// Application Examples - Java
+// Prefix Sum Applications (Subarray Sum Equals K) — see main.py for the full
+// explanation and the PATTERN this teaches (prefix sums + a hash map of counts).
 
-class ApplicationExamples {
+import java.util.HashMap;
+import java.util.Map;
 
-    public static int countInRange(int[] prefix, int left, int right) {
-        if (left == 0) {
-            return prefix[right];
+class PrefixSumApplications {
+
+    static int subarraySum(int[] nums, int k) {
+        Map<Integer, Integer> seen = new HashMap<>();
+        seen.put(0, 1); // empty prefix
+        int running = 0, count = 0;
+        for (int num : nums) {
+            running += num;
+            count += seen.getOrDefault(running - k, 0);
+            seen.merge(running, 1, Integer::sum);
         }
-        return prefix[right] - prefix[left - 1];
+        return count;
     }
 
     public static void main(String[] args) {
-        int[] arr = {1, 2, 2, 3, 3, 3, 4};
-        int maxVal = 0;
-        for (int num : arr) {
-            if (num > maxVal) maxVal = num;
-        }
-
-        int[] freq = new int[maxVal + 1];
-        for (int num : arr) {
-            freq[num]++;
-        }
-
-        int[] prefixFreq = new int[freq.length];
-        prefixFreq[0] = freq[0];
-        for (int i = 1; i < freq.length; i++) {
-            prefixFreq[i] = prefixFreq[i - 1] + freq[i];
-        }
-
-        System.out.println("Count of numbers between 2 and 3: " + countInRange(prefixFreq, 2, 3));
+        assert subarraySum(new int[]{1, 1, 1}, 2) == 2;
+        assert subarraySum(new int[]{1, 2, 3}, 3) == 2;
+        assert subarraySum(new int[]{1, 2, 3}, 7) == 0;
+        assert subarraySum(new int[]{}, 0) == 0;
+        assert subarraySum(new int[]{3, 4, 7, 2, -3, 1, 4, 2}, 7) == 4;
+        assert subarraySum(new int[]{0, 0, 0}, 0) == 6;
+        System.out.println("Prefix Sum Applications: all asserts passed");
     }
 }

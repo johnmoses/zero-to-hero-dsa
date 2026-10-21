@@ -1,22 +1,28 @@
 # Tree Traversals
 
-## Introduction
-Tree traversals systematically visit all nodes. Common traversal orders include pre-order, in-order, post-order and level-order.
+`TIER: 1` · **Pattern:** Tree Traversal (DFS orders + BFS) · **Tags:** Tree, DFS, BFS
+**See also:** [LeetCode 94 — Binary Tree Inorder Traversal](https://leetcode.com/problems/binary-tree-inorder-traversal/)
 
-## Details
-- **Pre-order:** Root, left, right  
-- **In-order:** Left, root, right  
-- **Post-order:** Left, right, root  
-- **Level-order:** Breadth-first traversal visiting nodes level by level.
+## Problem
 
-Traversals enable various tree algorithms like expression evaluation and tree copying.
+Visit every node in in-order, pre-order, post-order, and level order.
 
-## Examples
-In-order traversal of a binary search tree results in sorted keys.
+```
+tree 1(2(4,5),3)  ->  in [4,2,5,1,3]  pre [1,2,4,5,3]  post [4,5,2,3,1]  level [1,2,3,4,5]
+```
 
-## Key Concepts
-- Recursion and queues used in traversal.  
-- Each traversal serves different purposes.
+## When to use this pattern
 
-## Summary
-Mastery of traversal techniques is essential for tree algorithm applications.
+Almost every tree problem starts here. Signal words: "in-order → sorted BST", "by
+levels → BFS", "children before parent → post-order".
+
+## Key idea
+
+The three DFS orders differ only in **when** you record the node relative to its two
+recursive calls. Level order uses a queue instead of recursion. See
+[`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

@@ -1,25 +1,29 @@
-# Top K Problems Using Heaps
+# Top-K Elements
 
-## Introduction
-Top K problems require finding the K largest or smallest elements from a dataset efficiently. Heaps are ideal for these problems due to their dynamic ordering properties.
+`TIER: 1` · **Pattern:** Heap / Top-K · **Tags:** Heap, Priority Queue
+**See also:** [LeetCode 215 — Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/)
 
-## Details
-The common approach uses a min-heap of size K to maintain the current top K elements. For every new element:
+## Problem
 
-- If heap size is less than K, add element.  
-- Else if the new element is larger than the smallest in the heap (root), remove root and add new element.
+Return the `k` largest values of `nums`, sorted ascending.
 
-At the end, heap contains the top K elements.
+```
+Input:  nums = [3,1,4,1,5,9,2,6,5], k = 3  -> [5, 6, 9]
+```
 
-This ensures O(N log K) runtime efficiency for N elements.
+## When to use this pattern
 
-## Examples
-Finding the top K largest numbers in an unsorted array.
+k largest/smallest, k most frequent, k closest points, running median, merge k
+sorted lists. Signal words: "top k", "k largest/smallest", "k closest".
 
-## Key Concepts
-- Use min-heap to maintain top K largest efficiently.  
-- Supports streaming data scenarios.  
-- Optimal time complexity compared to sorting entire data.
+## Key idea
 
-## Summary
-Heaps provide an elegant, efficient solution for Top K element problems frequently encountered in interviews and applications.
+Keep a size-k **min**-heap of the best candidates. Its root is the weakest kept
+value, so a newcomer only matters if it beats the root — then pop the root and push
+it. O(n log k), better than a full O(n log n) sort when k ≪ n. See
+[`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

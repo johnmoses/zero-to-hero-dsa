@@ -1,42 +1,42 @@
-# Depth-First Search (DFS) - Python Example
+"""
+Depth-First Search (DFS) — rebuild-it-cold walkthrough.
 
-def dfs(graph, node, visited=None):
-    """
-    Performs a recursive Depth-First Search (DFS) traversal on a graph.
+PATTERN:     DFS — go as deep as possible down one path before backtracking, using a
+             `visited` set so cycles don't trap you. Natural fit for recursion.
+WHEN TO USE: explore/flood a graph or grid, enumerate paths, detect cycles, count
+             connected components, topological order. Signal: "visit everything
+             reachable", "all paths", "islands/regions".
 
-    Args:
-        graph: The graph represented as an adjacency list (dictionary).
-        node: The starting node for the traversal.
-        visited: A set to keep track of visited nodes to prevent cycles and redundant visits.
-                 It's initialized to None and created on the first call.
-    """
-    # Initialize the visited set on the first call.
-    # This is a standard Python pattern to handle mutable default arguments.
-    if visited is None:
-        visited = set()
-    
-    # Mark the current node as visited and print it.
-    visited.add(node)
-    print(node, end=" ")
-    
-    # Recur for all the vertices adjacent to this vertex that have not been visited yet.
-    for neighbor in graph.get(node, []):
-        if neighbor not in visited:
-            # The recursive call explores the neighbor's path to its full depth
-            # before backtracking to the next neighbor.
-            dfs(graph, neighbor, visited)
+PROBLEM: return the order DFS visits nodes from `start` (neighbors in list order).
+  A->[B,C], B->[D], C->[D], D->[]  from "A"  ->  [A, B, D, C]
 
-# Example graph represented as an adjacency list.
-graph = {
-    "A": ["B", "C"],
-    "B": ["D"],
-    "C": ["D"],
-    "D": []
-}
+KEY IDEA: visit a node, then recurse into each unvisited neighbor to its full depth
+  before moving to the next. `visited` guarantees each node is processed once -> O(V+E).
+"""
 
-# Start the DFS traversal from node "A".
-print("DFS traversal starting from A:")
-dfs(graph, "A")
-# Expected output could be: A B D C 
-# (The exact order of visiting neighbors like B and C can vary based on dictionary implementation details,
-# but the depth-first nature remains).
+
+def dfs(graph, start):
+    visited = set()
+    order = []
+
+    def walk(node):
+        visited.add(node)
+        order.append(node)
+        for neighbor in graph.get(node, []):
+            if neighbor not in visited:
+                walk(neighbor)  # dive deep before trying the next neighbor
+
+    walk(start)
+    return order
+
+
+if __name__ == "__main__":
+    g = {"A": ["B", "C"], "B": ["D"], "C": ["D"], "D": []}
+    assert dfs(g, "A") == ["A", "B", "D", "C"]       # depth-first order
+    assert dfs({"A": []}, "A") == ["A"]              # lone node
+    assert dfs({"A": ["A"]}, "A") == ["A"]           # self-loop, visited guards it
+    # cycle A<->B: still terminates, each node once
+    assert dfs({"A": ["B"], "B": ["A"]}, "A") == ["A", "B"]
+    # a deeper chain
+    assert dfs({1: [2], 2: [3], 3: [4], 4: []}, 1) == [1, 2, 3, 4]
+    print("Depth-First Search (DFS): all asserts passed")

@@ -1,64 +1,52 @@
-# Backtracking - Python example (N-Queens)
+"""
+Backtracking (N-Queens) — rebuild-it-cold walkthrough.
+
+PATTERN:     Backtracking — build a solution one choice at a time; the instant a
+             partial choice can't lead anywhere, undo it ("un-choose") and try the
+             next. A guided DFS over the tree of choices that prunes dead branches.
+WHEN TO USE: enumerate / count all valid configurations, or find one. Signal words:
+             "all permutations/combinations/subsets", "place N things so that...",
+             "generate every valid...". The skeleton is always choose -> recurse ->
+             un-choose.
+
+PROBLEM (N-Queens): count ways to place N queens on an N x N board so none attack
+  another (no shared row, column, or diagonal).
+  n=1 -> 1    n=4 -> 2    n=8 -> 92
+
+KEY IDEA: place one queen per row. For the current row try each column; a column is
+  safe if its column and both diagonals (row-col and row+col) are unused. Mark, recurse
+  to the next row, then UNMARK before trying the next column — that un-choose step is
+  what lets the search explore every arrangement without leftover state.
+"""
+
 
 def solve_n_queens(n):
-    """
-    Solves the N-Queens problem using a backtracking algorithm.
-    The goal is to place N queens on an N x N chessboard so that no two queens threaten each other.
-    """
-    
-    def is_not_under_attack(row, col):
-        """Check if a queen can be placed at (row, col) without being attacked."""
-        # Check column, hill diagonal, and dale diagonal
-        return not (cols[col] or hills[row - col] or dales[row + col])
+    cols = [False] * n
+    hills = [False] * (2 * n - 1)   # diagonals indexed by row - col (+ offset)
+    dales = [False] * (2 * n - 1)   # diagonals indexed by row + col
+    count = 0
 
-    def place_queen(row, col):
-        """Place a queen and update the board state."""
-        queens.add((row, col))
-        cols[col] = 1
-        hills[row - col] = 1
-        dales[row + col] = 1
-
-    def remove_queen(row, col):
-        """Remove a queen and revert the board state (backtrack)."""
-        queens.remove((row, col))
-        cols[col] = 0
-        hills[row - col] = 0
-        dales[row + col] = 0
-
-    def backtrack(row=0):
-        """
-        The main recursive function to place queens row by row.
-        """
-        # Iterate through each column in the current row
+    def backtrack(row):
+        nonlocal count
+        if row == n:                # placed a queen in every row -> a full solution
+            count += 1
+            return
         for col in range(n):
-            # If the current position is safe
-            if is_not_under_attack(row, col):
-                # Place a queen at the current position
-                place_queen(row, col)
-                
-                # If all queens are placed, we found a solution
-                if row + 1 == n:
-                    solutions.append(list(queens))
-                # Otherwise, move to the next row
-                else:
-                    backtrack(row + 1)
-                
-                # Backtrack: remove the queen to explore other possibilities
-                remove_queen(row, col)
+            if cols[col] or hills[row - col] or dales[row + col]:
+                continue            # attacked: prune this branch
+            cols[col] = hills[row - col] = dales[row + col] = True   # choose
+            backtrack(row + 1)                                       # explore
+            cols[col] = hills[row - col] = dales[row + col] = False  # un-choose
 
-    # Arrays to keep track of occupied columns and diagonals
-    cols = [0] * n
-    hills = [0] * (2 * n - 1)  # "hill" diagonals (row - col)
-    dales =  [0] * (2 * n - 1)  # "dale" diagonals (row + col)
-    
-    queens = set()
-    solutions = []
-    
-    # Start the backtracking process from the first row
-    backtrack()
-    return solutions
+    backtrack(0)
+    return count
+
 
 if __name__ == "__main__":
-    n = 4
-    solutions = solve_n_queens(n)
-    print(f"Number of solutions for {n}-Queens:", len(solutions))
+    assert solve_n_queens(1) == 1    # trivial board
+    assert solve_n_queens(2) == 0    # impossible
+    assert solve_n_queens(3) == 0    # impossible
+    assert solve_n_queens(4) == 2    # classic
+    assert solve_n_queens(5) == 10
+    assert solve_n_queens(8) == 92   # the famous one
+    print("Backtracking (N-Queens): all asserts passed")

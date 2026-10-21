@@ -1,23 +1,28 @@
 # Difference Arrays
 
-## Introduction
-Difference arrays are a powerful technique to perform range update queries efficiently on arrays.
+`TIER: 1` · **Pattern:** Prefix Sum / Difference Array · **Tags:** Array, Prefix Sum
+**See also:** [LeetCode 1109 — Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/)
 
-## Details
-By recording the difference between consecutive elements, updates on a range become constant time operations.
+## Problem
 
-The actual array can be reconstructed by computing the prefix sums of the difference array.
+Apply range-add updates to a zero array of length `n`, then return it.
 
-## Examples
-To add 5 to all elements between indices 1 and 3:
+```
+n=5, add 5 to [1,3]  ->  [0, 5, 5, 5, 0]
+```
 
-- Increment difference_array[1] by 5  
-- Decrement difference_array by 5 (if within range)
+## When to use this pattern
 
-## Key Concepts
-- Supports fast range updates.  
-- Uses difference array and prefix sums relation.  
-- Helpful in interval and batch update problems.
+Many range updates, then read the result once (seat bookings, calendar load, "add X
+to every element in [l, r]" repeated). Signal: lots of range-add ops, few/one read.
 
-## Summary
-Difference arrays optimize batch range modifications by leveraging the prefix sum concept inversely.
+## Key idea
+
+A range-add to `[l, r]` is "+val at l" and "−val past r". Each update is O(1); one
+prefix sum over the boundary marks replays them into the final array. See
+[`../../PATTERNS.md`](../../PATTERNS.md).
+
+## Solution
+
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

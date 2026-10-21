@@ -1,36 +1,30 @@
-# Segment Trees
+# Segment Tree (Range Sum)
 
-## Introduction
+`TIER: 1` · **Pattern:** Segment Tree · **Tags:** Tree, Range Query
+**See also:** [LeetCode 307 — Range Sum Query (Mutable)](https://leetcode.com/problems/range-sum-query-mutable/)
 
-Segment Trees are advanced data structures used for efficient range queries and updates on arrays. They allow querying and modifying elements in logarithmic time, making them ideal for dynamic scenarios.
+## Problem
 
-## Details
+Support `range_sum(l, r)` and point `update(i, val)` on an array.
 
-A Segment Tree is a binary tree where each node represents a segment (subarray) of the original array. Internal nodes combine information from their child segments, supporting queries such as sum, minimum, maximum, and more.
+```
+[1,3,5,7,9,11]; sum(1,3)=15; update(1,10); sum(1,3)=22
+```
 
-Key operations:
+## When to use this pattern
 
-- **Build:** Constructing the tree from the initial array in O(n) time.
-- **Query:** Retrieving information (e.g., sum) over a range in O(log n).
-- **Update:** Modifying an element or a range and updating tree nodes in O(log n).
+Many interleaved updates **and** range queries (sum/min/max/gcd) on a mutable array.
+Signal words: "range query with updates", "mutable range aggregate". (Static array →
+plain prefix sum; sum-only → Fenwick is lighter.)
 
-Segment Trees can be extended to support lazy propagation for efficient range updates.
+## Key idea
 
-## Examples
+Each node holds the aggregate of a segment; children split it in half. A query returns
+fully-covered nodes and recurses only on partial overlaps; an update walks one
+root-to-leaf path and re-aggregates upward. Both O(log n). See
+[`../../PATTERNS.md`](../../PATTERNS.md).
 
-Common use cases include:
+## Solution
 
-- Range sum or minimum queries.
-- Updating array elements dynamically.
-- Interval problems in competitive programming.
-
-## Key Concepts
-
-- Tree representation of array segments.
-- Recursive construction and querying.
-- Lazy propagation for bulk updates.
-- Space complexity O(4*n) for safe tree size allocation.
-
-## Summary
-
-Segment Trees provide an efficient way to handle range queries and point or range updates on arrays. Mastery of segment trees enables solving problems involving dynamic data with logarithmic time complexities.
+See [`main.py`](./main.py) (`python main.py`). `main.java` / `main.cpp` are lean
+ports with the same tests.

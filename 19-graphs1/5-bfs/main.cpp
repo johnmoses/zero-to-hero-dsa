@@ -1,41 +1,41 @@
-// Breadth-First Search (BFS) - C++ Example
+// Breadth-First Search (BFS) — see main.py for the full explanation and the
+// PATTERN this teaches (rings of distance via a FIFO queue; shortest paths unweighted).
 
 #include <iostream>
-#include <unordered_map>
 #include <vector>
-#include <unordered_set>
+#include <string>
+#include <map>
 #include <queue>
+#include <cassert>
 
-void bfs(const std::unordered_map<char, std::vector<char>>& graph, char start) {
-    std::unordered_set<char> visited;
-    std::queue<char> q;
+using Graph = std::map<std::string, std::vector<std::string>>;
+
+std::map<std::string, int> bfs_distances(const Graph& graph, const std::string& start) {
+    std::map<std::string, int> dist;
+    dist[start] = 0;
+    std::queue<std::string> q;
     q.push(start);
-    visited.insert(start);
-
     while (!q.empty()) {
-        char node = q.front();
-        q.pop();
-        std::cout << node << " ";
-        for (char neighbor : graph.at(node)) {
-            if (visited.find(neighbor) == visited.end()) {
-                visited.insert(neighbor);
-                q.push(neighbor);
+        std::string node = q.front(); q.pop(); // FIFO
+        auto it = graph.find(node);
+        if (it != graph.end()) {
+            for (const auto& neighbor : it->second) {
+                if (!dist.count(neighbor)) {
+                    dist[neighbor] = dist[node] + 1;
+                    q.push(neighbor);
+                }
             }
         }
     }
+    return dist;
 }
 
 int main() {
-    std::unordered_map<char, std::vector<char>> graph = {
-        {'A', {'B', 'C'}},
-        {'B', {'D'}},
-        {'C', {'D'}},
-        {'D', {}}
-    };
-
-    std::cout << "BFS traversal starting from A: ";
-    bfs(graph, 'A');
-    std::cout << std::endl;
-
+    Graph g = {{"A", {"B", "C"}}, {"B", {"D"}}, {"C", {"D"}}, {"D", {}}};
+    assert((bfs_distances(g, "A") == std::map<std::string, int>{{"A", 0}, {"B", 1}, {"C", 1}, {"D", 2}}));
+    assert((bfs_distances({{"A", {}}}, "A") == std::map<std::string, int>{{"A", 0}}));
+    assert((bfs_distances({{"A", {"B"}}, {"B", {"A"}}}, "A")
+            == std::map<std::string, int>{{"A", 0}, {"B", 1}}));
+    std::cout << "Breadth-First Search (BFS): all asserts passed" << std::endl;
     return 0;
 }
