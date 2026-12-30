@@ -84,12 +84,12 @@ These are named *algorithms* more than transferable *patterns*, so the pattern-f
 Tier 1 recipe adds little. **Decision: left as Tier 2 reference** (reference code,
 no Explained walkthrough). Revisit individually if a specific one proves worth it.
 
-- ◻️ `13-sorting/6-selection-sort`, `7-insertion-sort`, `8-quick-sort`, `9-radix-sort`,
+- ◻️ `13-sorting/7-insertion-sort`, `8-quick-sort`, `9-radix-sort`,
   `10-heap-sort`, `11-bucket-sort` (and `2-basic-sorts`, `3-efficient-sorting`)
 - ◻️ `13-sorting/12-topological-sort` (pattern already has a canonical home at `20-graphs2/4`)
-- ◻️ `14-searching/5-jump`, `6-interpolation`, `7-exponential`, `8-ternary`, `9-fibonacci` search
+- ◻️ `14-searching/6-interpolation`, `7-exponential`, `8-ternary` search
   (the core Binary Search pattern is covered at `14-searching/3`)
-- ◻️ `16-trees2/3-avl-tree`, `4-red-black-tree`, `5-balancing-and-rotations`
+- ◻️ `16-trees2/3-avl-tree`, `5-balancing-and-rotations`
 
 ## Tier 2 — reference, no action
 
@@ -107,11 +107,18 @@ Python only (stdlib). Java/C++ ports are optional. Run `./run_tests.sh 27-system
 - ✅ `17-token-bucket`, `18-consistent-hashing`, `19-dynamic-batching`
 - ◻ LRU cache already exists in `3-caching-strategies` (Tier 2), so it was not duplicated.
 - ⬜ Optional: quadtree/geohash, Java/C++ ports, applied multimodal pipeline example.
-## Phase 4 — Engine first, then tools (problem-first rewrite)
-Rule: [`TEACHING_TEMPLATE.md`](./TEACHING_TEMPLATE.md#engine-first-then-tools-problem-first-rule).
-Each topic gets an `ENGINE:` docstring field, a measured `engine_demo()`, and a
-`## The engine (real-world problem)` section in `main.md`.
-- ✅ Pilot: `5-two-pointers/4-variable-size-sliding-window`, `14-searching/3-binary-search`,
-  `12-hash/6-common-patterns`, `19-graphs1/5-bfs`, `18-heaps/5-top-k-problems`
-- ⬜ Next: remaining Tier 1 topics, one pattern family per batch
-- ⬜ Archive review: see the proposal discussed in the project notes (no content moved yet)
+## Phase 4 — Problem first, then tools
+Rule: [`TEACHING_TEMPLATE.md`](./TEACHING_TEMPLATE.md#problem-first-then-tools).
+Each Tier 1 topic has a `SCENARIO:` docstring field, a measured `scenario_demo()` in `main.py`,
+and a `## A real-world problem` section in `main.md` whose numbers come from that
+demo. Check coverage with `grep -rL "^SCENARIO:" --include=main.py $(grep -rl "^PATTERN:" --include=main.py .)`.
+- ✅ All 55 Tier 1 topics converted (pilot of 5, then 43 algorithm topics, then the 12
+  systems topics in `27-system-ai/8-19`).
+- ✅ Archive: 13 topics moved to [`archive/`](./archive/README.md) (see the table there).
+- ✅ All 28 chapter intros open with a real problem, objective, key results, and a path through the
+  chapter (older definitions kept under `## Reference`).
+- ⬜ Tier 2 reference topics (about 100) still use the older Introduction / Details /
+  Examples / Summary layout. Next step: give the fundamentals (arrays, strings, stacks,
+  queues, hashing, sorting, trees, heaps, graph basics) a problem-first opener, and decide
+  per topic whether to promote it to Tier 1.
+- ⬜ Java/C++ ports do not carry `scenario_demo()` by design.

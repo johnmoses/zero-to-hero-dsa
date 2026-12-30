@@ -9,10 +9,10 @@ The test for every topic: can the learner **rebuild it cold** afterwards, and
 
 ---
 
-## Engine first, then tools (problem-first rule)
-Every Tier 1 topic starts from a real system, not from the technique. Show the engine
-before the screwdrivers.
-1. **The engine:** a real problem with a concrete scale (for example "1,000,000 sorted order
+## Problem first, then tools
+Every Tier 1 topic starts from a real system, not from the technique. Show the real
+thing before the tools that build or repair it.
+1. **The real problem:** a real system and problem with a concrete scale (for example "1,000,000 sorted order
    ids" or "50,000 requests this hour").
 2. **The obvious approach, measured:** a short runnable naive version. The cost is counted in
    code (comparisons, additions, paths), never just claimed.
@@ -21,14 +21,27 @@ before the screwdrivers.
 5. **Rebuild it cold, then vary it:** the usual walkthrough, plus one variation on a
    different real system.
 Implementation:
-- `main.py` docstring gets an `ENGINE:` field before `PATTERN:`, and the file gets an
-  `engine_demo()` that asserts the naive and pattern answers match and that the naive cost
+- `main.py` docstring gets a `SCENARIO:` field before `PATTERN:`, and the file gets a
+  `scenario_demo()` that asserts the naive and pattern answers match and that the naive cost
   is much larger. It prints the measured numbers when run.
-- `main.md` gets a `## The engine (real-world problem)` section before `## Problem`, using
+- `main.md` gets a `## A real-world problem` section before `## Problem`, using
   the numbers that `main.py` prints.
 - Java/C++ ports stay lean and do not carry the demo.
 - Scenarios use synthetic data and must be realistic. Do not invent figures. If a number is
   a bound (for example "at most 2n"), say it is a bound.
+---
+## Chapter intros: real problem, objective, key results
+Every chapter's `1-intro/main.md` opens with the same four blocks, then keeps the older
+definitions below them as reference.
+1. **Why this matters:** one real system for the whole chapter, with numbers that the chapter's own
+   topic demos print. Do not cite a number that no demo measures.
+2. **Objective:** one sentence on what the learner can do afterwards.
+3. **Key results:** three or four things the learner can check themselves. Each names a real
+   function or topic in the chapter: rebuild a function from a blank file, explain a measured
+   gap, choose between named alternatives, or state a complexity.
+4. **Path through the chapter:** the topic list, with Tier 1 topics marked.
+   `Check yourself: ./run_tests.sh <chapter>` appears when the chapter has Tier 1 topics.
+Old intro text moves under `## Reference: <old title>` with its headings demoted one level.
 ---
 ## Two tiers
 

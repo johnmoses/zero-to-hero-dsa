@@ -19,8 +19,10 @@ reach for. Learn a pattern once; recognize it in every disguise.
 
 Each topic is one of two tiers (see [TEACHING_TEMPLATE.md](./TEACHING_TEMPLATE.md)):
 
-- **Tier 1 — Explained:** single-insight pattern problems. `main.py` carries the full
-  walkthrough (pattern, when-to-use, key idea, why-commented code, runnable asserts).
+- **Tier 1 — Explained:** single-insight pattern problems, taught problem first. Each starts
+  from a real system and problem, shows the obvious approach with its cost measured in code,
+  and then introduces the pattern as the fix. `main.py` carries the walkthrough (real-world scenario,
+  pattern, when-to-use, key idea, why-commented code, runnable asserts and a measured demo).
   Java/C++ are lean ports with the same tests. Run `python main.py` to self-check.
 - **Tier 2 — Reference:** intros and concept surveys. Clear, correct reference code.
 
@@ -52,7 +54,7 @@ Whether you are a beginner, a working professional aiming to sharpen your coding
 - Systematic problem-solving techniques: divide & conquer, backtracking, dynamic programming  
 - Fundamentals of system design, caching, databases, and AI mathematics  
 - Machine learning core algorithms and real-world AI applications  
-- Comprehensive interview preparation including coding challenges, mock interviews, behavioral questions, and resume crafting
+- Interview preparation: how to approach and communicate a problem
 
 ---
 
@@ -92,7 +94,7 @@ Learn hash functions, collision resolution, hash map and set operations, and com
 Implement and analyze classical sorting algorithms, efficient sorting techniques, and search algorithms including binary search and its variations.
 
 ### 15, 16 & 17. Trees
-Get comfortable with binary trees, binary search trees, AVL and Red-Black trees; explore tries, N-ary trees, and tree serialization.
+Get comfortable with binary trees, binary search trees, and AVL trees; explore tries, N-ary trees, and tree serialization.
 
 ### 18. Heaps
 Understand min/max heaps, heap operations, priority queues, and top-k problems.
@@ -107,13 +109,13 @@ Grasp memoization, tabulation, 1D/2D DP patterns, string DP, and optimization te
 Explore union-find, segment trees, Fenwick trees, bit manipulation, advanced string algorithms, interval algorithms, sweep line techniques, and monotonic stack applications.
 
 ### 26. Divide and Conquer & Backtracking
-Master divide and conquer strategies, the master theorem, classic recursive algorithms, backtracking, and constraint satisfaction problems.
+Master divide and conquer strategies, classic recursive algorithms, backtracking, and constraint satisfaction problems.
 
 ### 27. Systems and AI Fundamentals
-Delve into system design basics, caching strategies, database fundamentals, AI math essentials, core machine learning algorithms, and real-world AI applications. Later topics (8–19) cover the structures behind vector search and RAG pipelines: Bloom filters, IVF, product quantization, HNSW, Count-Min and HyperLogLog sketches, MinHash/LSH, k-d trees, hybrid retrieval, rate limiting, consistent hashing, and dynamic batching.
+Delve into system design basics, caching strategies, database fundamentals, and real-world AI applications. Later topics (8–19) cover the structures behind vector search and RAG pipelines: Bloom filters, IVF, product quantization, HNSW, Count-Min and HyperLogLog sketches, MinHash/LSH, k-d trees, hybrid retrieval, rate limiting, consistent hashing, and dynamic batching.
 
 ### 28. Interview Preparation
-Prepare thoroughly for interviews with strategies, timed coding challenges, mock interviews, behavioral prep, and resume crafting guidance.
+Learn how to approach and communicate a problem in an interview.
 ---
 
 ## How to Use This Repository
@@ -121,7 +123,7 @@ Prepare thoroughly for interviews with strategies, timed coding challenges, mock
 1. **Explore by Chapters:** Each chapter contains detailed topics with explanations and example coding implementations.  
 2. **Follow the Roadmap:** Start from the basics and gradually move to advanced topics for steady progress.  
 3. **Practice Regularly:** Rebuild each topic from memory, state its time and space complexity, and note the signals that point to the pattern. A few problems per pattern, understood deeply, beat a high problem count.  
-4. **Prepare for Interviews:** Use dedicated sections on interview strategies and mock interviews to refine your readiness.  
+4. **Prepare for Interviews:** Use the interview chapter for strategy, then re-solve patterns from memory under a timer.  
 5. **Tailored Plans:** We provide study plans optimized for both beginners and busy professionals.
 
 ---

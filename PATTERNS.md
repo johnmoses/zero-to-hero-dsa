@@ -124,7 +124,6 @@ which pattern to reach for. Scan this first; then jump to the pattern below.
 ## 15. Topological Sort
 **Signals:** ordering with dependencies/prerequisites; DAG; "build order."
 - ✅ `20-graphs2/4-topological-sorting`
-- ⬜ `13-sorting/12-topological-sort` (judgment call — see ROLLOUT.md)
 
 ## 16. Union-Find (DSU)
 **Signals:** connectivity; number of components; detect cycle in an undirected graph.
