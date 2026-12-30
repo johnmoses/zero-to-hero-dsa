@@ -114,7 +114,11 @@ and a `## A real-world problem` section in `main.md` whose numbers come from tha
 demo. Check coverage with `grep -rL "^SCENARIO:" --include=main.py $(grep -rl "^PATTERN:" --include=main.py .)`.
 - ✅ All 55 Tier 1 topics converted (pilot of 5, then 43 algorithm topics, then the 12
   systems topics in `27-system-ai/8-19`).
-- ✅ Archive: 13 topics moved to [`archive/`](./archive/README.md) (see the table there).
+- ✅ Removed 13 redundant or non-DSA topics (duplicate topological sort, selection sort, jump and
+  fibonacci search, red-black tree, two deque variants, master theorem, three interview-prep
+  topics, and the AI-math and ML-algorithm stubs). They remain in git history: see commit
+  `5cfa3a6`, where they were moved to `archive/`, and restore one with
+  `git checkout 5cfa3a6 -- archive/<path>`.
 - ✅ All 28 chapter intros open with a real problem, objective, key results, and a path through the
   chapter (older definitions kept under `## Reference`).
 - ✅ All 71 Tier 2 reference topics open with `## Where you meet this`. Fifteen files were
