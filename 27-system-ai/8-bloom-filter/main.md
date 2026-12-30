@@ -1,6 +1,13 @@
 # Bloom Filter
 `TIER: 1` · **Pattern:** Probabilistic membership (no false negatives) ·
 **Tags:** Hashing, Bit Array, Probabilistic
+## A real-world problem
+A pipeline embeds **100,000 document chunks** and must skip chunks it has already processed.
+**Obvious approach:** remember every chunk id in a set. In CPython that takes about **10,394,520 bytes**, and it grows with the length of the ids.
+**Why it breaks:** the pipeline only needs to answer 'seen it?'. It never needs to list the ids or read them back, yet the set stores all of their characters.
+**The tool:** a Bloom filter stores a few bits per id: **119,814 bytes** here. It never says 'new' about a chunk it has seen. About **1.0%** of new chunks are wrongly reported as seen, a rate you choose when you size the filter.
+**Same idea elsewhere:** web crawlers (visited URLs), databases that skip disk reads for absent keys, cache guards in front of a vector store.
+`python main.py` prints the measured numbers.
 ## Problem
 Build a set with `add(item)` and `might_contain(item)` that uses far less memory than
 storing the items, by allowing a small, tunable rate of false "yes" answers.

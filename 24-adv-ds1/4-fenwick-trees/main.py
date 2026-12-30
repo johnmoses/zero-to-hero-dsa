@@ -1,6 +1,10 @@
 """
 Fenwick Tree / Binary Indexed Tree — rebuild-it-cold walkthrough.
 
+SCENARIO:    A shop records daily sales for 10,000 days and corrects past days when returns
+             arrive. Cumulative totals ("sales up to day d") must stay current. Keeping a prefix
+             array means rewriting every later entry on each correction; a Fenwick tree does
+             the same in about log2(n) steps and is a few lines of code.
 PATTERN:     a 1-indexed array where index i secretly covers a block of elements whose
              length is the lowest set bit of i. Point update and prefix sum both walk
              O(log n) indices by adding/removing that lowest set bit.
@@ -47,6 +51,50 @@ def build(data):
     return ft
 
 
+class _CountingList(list):
+    """A list that counts reads and writes, so the demo measures cost instead of guessing."""
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.touches = 0
+
+    def __getitem__(self, i):
+        self.touches += 1
+        return super().__getitem__(i)
+
+    def __setitem__(self, i, v):
+        self.touches += 1
+        super().__setitem__(i, v)
+
+
+def scenario_demo():
+    """Real-world scenario: running sales totals that survive late corrections."""
+    import random
+    rng = random.Random(24)
+    n, corrections = 10_000, 1000
+    sales = [rng.randint(0, 500) for _ in range(n)]
+    prefix, running = [], 0                                  # obvious approach: a prefix-total array
+    for x in sales:
+        running += x
+        prefix.append(running)
+    tree = build(sales)
+    tree.tree = _CountingList(tree.tree)
+    tree.tree.touches = 0
+
+    naive_ops = 0
+    for _ in range(corrections):
+        day = rng.randrange(n)
+        delta = rng.randint(-50, 50)
+        for i in range(day, n):                              # every later total must be rewritten
+            prefix[i] += delta
+            naive_ops += 1
+        tree.update(day + 1, delta)
+        query_day = rng.randrange(n)
+        assert tree.prefix_sum(query_day + 1) == prefix[query_day]    # same answer
+    assert naive_ops > 20 * tree.tree.touches
+    print(f"measured: prefix-array rewrites = {naive_ops:,} | Fenwick tree touches = {tree.tree.touches:,}")
+    return {"n": n, "corrections": corrections, "naive": naive_ops, "pattern": tree.tree.touches}
+
+
 if __name__ == "__main__":
     ft = build([1, 3, 5, 7, 9, 11])
     assert ft.prefix_sum(3) == 9        # 1+3+5
@@ -56,4 +104,5 @@ if __name__ == "__main__":
     assert ft.prefix_sum(3) == 11       # 1+3+7
     assert ft.range_sum(3, 3) == 7      # single element after update
     assert ft.prefix_sum(0) == 0        # empty prefix
+    scenario_demo()
     print("Fenwick Tree (BIT): all asserts passed")

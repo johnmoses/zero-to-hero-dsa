@@ -1,6 +1,10 @@
 """
 Fast & Slow Pointers — rebuild-it-cold walkthrough.
 
+SCENARIO:    A job scheduler chains tasks in a linked list, and a bad config makes one task
+             point back to an earlier task, so the scheduler would loop forever. Detect that
+             without storing every visited task: a fast pointer and a slow pointer need two
+             references of extra memory instead of one entry per node.
 PATTERN:     Two pointers over a linked structure moving at DIFFERENT speeds (slow +1,
              fast +2). Their relative motion reveals structure in one pass, O(1) space.
 WHEN TO USE: linked list / sequence where you need the middle, the k-th-from-end, or
@@ -56,6 +60,32 @@ def has_cycle(head):
     return False               # fast reached the end -> no loop
 
 
+def scenario_demo():
+    """Real-world scenario: detect a loop in a long chain of tasks."""
+    n = 100_000
+    head = build(range(n))
+    tail = head
+    while tail.next:
+        tail = tail.next
+    middle = head
+    for _ in range(n // 2):
+        middle = middle.next
+    tail.next = middle                                       # the bad config: last task points back
+
+    # Obvious approach: remember every task we have visited.
+    seen, node = set(), head
+    while node is not None and id(node) not in seen:
+        seen.add(id(node))
+        node = node.next
+    assert node is not None                                  # we came back to a seen task: a loop
+
+    assert has_cycle(head) is True                           # same verdict, two pointers
+    assert has_cycle(build(range(n))) is False               # and no false alarm on a clean chain
+    assert find_middle(build(range(n))).data == n // 2       # same technique finds the middle
+    print(f"measured: tasks remembered = {len(seen):,} | fast/slow pointers = 2")
+    return {"n": n, "naive": len(seen), "pattern": 2}
+
+
 if __name__ == "__main__":
     # find_middle
     assert find_middle(build([1, 2, 3, 4, 5])).data == 3   # odd length -> true middle
@@ -71,4 +101,5 @@ if __name__ == "__main__":
     looped.next.next.next.next = looped.next               # 4 -> 2, make a cycle
     assert has_cycle(looped) is True
 
+    scenario_demo()
     print("Fast & Slow Pointers: all asserts passed")

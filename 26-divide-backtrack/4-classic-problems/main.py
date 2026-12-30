@@ -1,6 +1,10 @@
 """
 Classic D&C (Quickselect — kth smallest) — rebuild-it-cold walkthrough.
 
+SCENARIO:    A monitoring system needs the median response time of 50,000 requests. Sorting
+             all of them puts every value in order when only the middle one matters;
+             quickselect partitions around a pivot and keeps only the side that contains the
+             answer, so the work shrinks geometrically.
 PATTERN:     Divide & Conquer, but recurse into only ONE side. Partition around a
              pivot, then keep searching only the half that must contain the answer.
 WHEN TO USE: find the kth smallest/largest, or the median, WITHOUT fully sorting.
@@ -43,6 +47,39 @@ def _partition(arr, lo, hi):
     return i
 
 
+class _Counted:
+    """A value that counts how many times it is compared, so the demo measures cost."""
+    comparisons = 0
+
+    def __init__(self, value):
+        self.value = value
+
+    def __lt__(self, other):
+        _Counted.comparisons += 1
+        return self.value < other.value
+
+
+def scenario_demo():
+    """Real-world scenario: the median response time of 50,000 requests."""
+    import random
+    rng = random.Random(30)
+    n = 50_000
+    latencies = [rng.randint(1, 100_000) for _ in range(n)]
+    k = (n + 1) // 2                                         # the median
+
+    _Counted.comparisons = 0
+    by_sorting = sorted(_Counted(x) for x in latencies)[k - 1]   # obvious approach: sort everything
+    sort_comparisons = _Counted.comparisons
+
+    _Counted.comparisons = 0
+    by_select = quickselect([_Counted(x) for x in latencies], k)
+    select_comparisons = _Counted.comparisons
+    assert by_sorting.value == by_select.value == sorted(latencies)[k - 1]   # same answer
+    assert sort_comparisons > 3 * select_comparisons
+    print(f"measured: sort-everything comparisons = {sort_comparisons:,} | quickselect comparisons = {select_comparisons:,}")
+    return {"n": n, "naive": sort_comparisons, "pattern": select_comparisons}
+
+
 if __name__ == "__main__":
     assert quickselect([7, 10, 4, 3, 20, 15], 3) == 7    # 3rd smallest
     assert quickselect([7, 10, 4, 3, 20, 15], 1) == 3    # minimum
@@ -51,4 +88,5 @@ if __name__ == "__main__":
     assert quickselect([3, 1, 2], 2) == 2                # middle
     assert quickselect([4, 4, 4, 4], 2) == 4             # duplicates
     assert quickselect([1, 2, 3], 5) is None             # k out of range
+    scenario_demo()
     print("Classic D&C (Quickselect): all asserts passed")

@@ -1,6 +1,10 @@
 """
 String DP (Edit Distance) — rebuild-it-cold walkthrough.
 
+SCENARIO:    A product catalog must find the closest existing title for a new listing. How many
+             single-character edits (insert, delete, replace) turn "usb c cable 2m" into
+             "usb a cable 3m"? Trying every sequence of edits recursively repeats the same
+             title-prefix pairs; a table of prefix pairs solves each pair once.
 PATTERN:     2D DP over two strings — a specialization of the grid pattern where each
              cell combines insert/delete/replace costs from its three neighbors.
 WHEN TO USE: "minimum operations to turn A into B", fuzzy matching, spell-check,
@@ -36,6 +40,34 @@ def edit_distance(word1, word2):
     return dp[m][n]
 
 
+def scenario_demo():
+    """Real-world scenario: find the closest existing product title to a new listing."""
+    typo, word = "usb c cable 2m", "usb a cable 3m"
+    calls = {"count": 0}
+
+    def distance_recursive(i, j):                            # obvious approach: try every edit sequence
+        calls["count"] += 1
+        if i == len(typo):
+            return len(word) - j
+        if j == len(word):
+            return len(typo) - i
+        if typo[i] == word[j]:
+            return distance_recursive(i + 1, j + 1)
+        return 1 + min(distance_recursive(i + 1, j),         # delete
+                       distance_recursive(i, j + 1),         # insert
+                       distance_recursive(i + 1, j + 1))     # replace
+
+    answer = distance_recursive(0, 0)
+    assert edit_distance(typo, word) == answer               # same answer
+    cells = (len(typo) + 1) * (len(word) + 1)
+    assert calls["count"] > cells
+    # Used for catalog matching: pick the closest existing title.
+    catalog = ["usb a cable 3m", "usb c cable 1m", "hdmi cable 2m", "usb c charger", "lightning cable 2m"]
+    assert min(catalog, key=lambda t: edit_distance(typo, t)) == "usb c cable 1m"
+    print(f"measured: edit distance = {answer} | recursive calls = {calls['count']:,} | table cells = {cells}")
+    return {"typo": typo, "word": word, "dist": answer, "naive": calls["count"], "pattern": cells}
+
+
 if __name__ == "__main__":
     assert edit_distance("horse", "ros") == 3
     assert edit_distance("intention", "execution") == 5
@@ -43,4 +75,5 @@ if __name__ == "__main__":
     assert edit_distance("abc", "") == 3          # pure deletions
     assert edit_distance("abc", "abc") == 0       # identical
     assert edit_distance("a", "b") == 1           # single replace
+    scenario_demo()
     print("String DP: all asserts passed")

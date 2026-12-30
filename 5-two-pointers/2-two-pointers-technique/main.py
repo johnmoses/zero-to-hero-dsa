@@ -2,6 +2,10 @@
 Two Pointers (opposite ends) — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
+SCENARIO:    A shop lists item prices in sorted order. Which two items cost exactly the
+             customer's budget together? Checking every pair grows with the square of the
+             list; two pointers that walk inward from both ends need at most one step per
+             item, because the list is already sorted.
 PATTERN:     Two Pointers — put one pointer at each end of a SORTED array and move
              them toward each other, letting the sortedness decide which side to move.
 WHEN TO USE: a SORTED array (or one you can sort) + you need a pair/triplet meeting a
@@ -52,6 +56,30 @@ def two_sum_sorted(nums, target):
     return None
 
 
+def scenario_demo():
+    """Real-world scenario: two items that exactly use up a budget."""
+    import random
+    rng = random.Random(6)
+    n = 3000
+    prices = sorted(rng.sample(range(1, 10 ** 6), n))        # sorted prices in cents
+    budget = prices[-3] + prices[-1]
+
+    def find_pair_naive(nums, target):
+        checks = 0
+        for i in range(len(nums)):
+            for j in range(i + 1, len(nums)):
+                checks += 1
+                if nums[i] + nums[j] == target:
+                    return (i, j), checks
+        return None, checks
+
+    naive_pair, checks = find_pair_naive(prices, budget)
+    assert two_sum_sorted(prices, budget) == naive_pair == (n - 3, n - 1)   # same answer
+    assert checks > 1000 * 4
+    print(f"measured: pair checks = {checks:,} | two pointers <= {n:,} steps")
+    return {"n": n, "naive": checks, "pattern": n}
+
+
 if __name__ == "__main__":
     assert two_sum_sorted([1, 2, 4, 7, 11], 9) == (1, 3)   # 2 + 7
     assert two_sum_sorted([2, 3, 4], 6) == (0, 2)          # 2 + 4
@@ -61,4 +89,5 @@ if __name__ == "__main__":
     assert two_sum_sorted([], 0) is None                   # empty
     assert two_sum_sorted([-3, -1, 2, 4], 1) == (0, 3)     # negatives: -3 + 4 = 1
     assert two_sum_sorted([1, 2, 3, 4, 6], 10) == (3, 4)   # answer at the far ends
+    scenario_demo()
     print("Two Pointers (opposite ends): all asserts passed")

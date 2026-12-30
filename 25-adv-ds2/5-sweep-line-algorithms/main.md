@@ -2,6 +2,13 @@
 
 `TIER: 1` · **Pattern:** Sweep Line · **Tags:** Array, Sorting, Intervals
 
+## A real-world problem
+A conference has **2,000 sessions** with fixed start and end times. How many rooms are needed at the busiest moment? Here: **24**.
+**Obvious approach:** for every session start, count how many sessions are running at that moment. That is **4,000,000 checks**.
+**Why it breaks:** every start rescans all sessions, even though the number running only changes when a session starts or ends.
+**The tool:** turn each session into two events, +1 at its start and -1 at its end. Sort the events and sweep, keeping a running count. The largest count is the answer. That is about **52,000 steps**, dominated by the sort.
+**Same idea elsewhere:** minimum meeting rooms, peak concurrent users from a login log, skyline problems, counting overlapping bookings.
+`python main.py` prints the measured numbers.
 ## Problem
 
 Maximum number of intervals overlapping at any single point.

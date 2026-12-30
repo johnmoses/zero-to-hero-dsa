@@ -1,6 +1,13 @@
 # IVF (Inverted File Index)
 `TIER: 1` · **Pattern:** Partition then probe (approximate nearest neighbor) ·
 **Tags:** Vector Search, Clustering, ANN
+## A real-world problem
+A semantic search service holds **2,000 embeddings** (a small stand-in for millions). Each query must return its 10 nearest neighbors.
+**Obvious approach:** compare the query with every stored vector. That is **2,000 comparisons per query**, so latency grows in step with the collection.
+**Why it breaks:** a query is close to only a few regions of the space, yet every region is checked.
+**The tool:** cluster the vectors once with k-means. For each query, rank the cluster centers and scan only the nearest 4 clusters. That is about **538 comparisons per query** at **100% recall**. Raising `nprobe` buys recall with latency.
+**Same idea elsewhere:** FAISS and Milvus IVF indexes, the first stage of large-scale RAG retrieval, recommendation candidate generation.
+`python main.py` prints the measured numbers.
 ## Problem
 Given `N` vectors and a query, return the ids of the `k` nearest vectors faster than
 scanning all `N`, accepting a small loss in recall.

@@ -3,6 +3,13 @@
 `TIER: 1` · **Pattern:** Sliding Window — fixed size ·
 **Tags:** Array, Sliding Window
 
+## A real-world problem
+A monitoring system stores CPU load once a minute, **100,000 readings** in all. Which **60-minute stretch** was the busiest?
+**Obvious approach:** re-add all 60 readings for every possible start minute. That is **5,996,460 additions**.
+**Why it breaks:** two neighboring windows share 60 minus one readings, yet the second one is added up from scratch.
+**The tool:** slide the window: add the reading that enters, subtract the one that leaves. That is **at most 200,000 operations**, and it does not depend on the window size.
+**Same idea elsewhere:** moving averages on dashboards, the best week of sales, peak request volume over any hour.
+`python main.py` prints the measured numbers.
 ## Problem
 
 Given a list `nums` and an integer `k` (with `1 <= k <= len(nums)`), return the

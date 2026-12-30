@@ -3,7 +3,7 @@
 `TIER: 1` · **Pattern:** Hash Map as memory (complement lookup) ·
 **Tags:** Array, Hash Table
 
-## The engine (real-world problem)
+## A real-world problem
 A bank statement is off by an exact amount. You suspect **two ledger entries were
 mis-posted**. Which two of **3,000 entries** add up to the gap?
 **Obvious approach:** try every pair. In our run that is about **4.5 million** additions,

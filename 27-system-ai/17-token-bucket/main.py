@@ -2,6 +2,10 @@
 Token Bucket Rate Limiter — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
+SCENARIO:    An API allows 100 requests a minute. A fixed one-minute counter resets at the
+             minute boundary, so a client can send 100 requests just before it and 100 just
+             after: 200 requests in two seconds, double the intended rate. A token bucket
+             refills smoothly and never allows more than the capacity plus the refill.
 PATTERN:     Lazy refill counter — a bucket of tokens that refills at a steady rate; each
              request spends tokens. Allows short bursts while enforcing an average rate.
 WHEN TO USE: you must limit how fast clients can call something. Signal words: "rate limit",
@@ -43,6 +47,27 @@ class TokenBucket:
         return False                      # a denied request spends nothing
 
 
+def scenario_demo():
+    """Real-world scenario: a 100-requests-per-minute limit that clients can game."""
+    limit, window = 100, 60
+
+    allowed_fixed, count, current_window = 0, 0, 0           # obvious approach: a counter that resets each minute
+    for request_time in [59.0] * 100 + [60.0] * 100:         # a burst on each side of the boundary
+        if int(request_time // window) != current_window:
+            current_window, count = int(request_time // window), 0
+        if count < limit:
+            count += 1
+            allowed_fixed += 1
+
+    bucket = TokenBucket(capacity=limit, refill_per_second=limit / window, now=0.0)
+    bucket.tokens = 0.0
+    bucket.allow(now=59.0, cost=0)                           # let the bucket fill for 59 seconds
+    allowed_bucket = sum(bucket.allow(now=t) for t in [59.0] * 100 + [60.0] * 100)
+    assert allowed_fixed == 200 and allowed_bucket <= limit + 2
+    print(f"measured: fixed-window counter allowed {allowed_fixed} in 1 second | token bucket allowed {allowed_bucket}")
+    return {"limit": limit, "naive": allowed_fixed, "pattern": allowed_bucket}
+
+
 if __name__ == "__main__":
     bucket = TokenBucket(capacity=10, refill_per_second=2)
 
@@ -70,4 +95,5 @@ if __name__ == "__main__":
     allowed = sum(steady.allow(now=t / 10) for t in range(1000))   # 10 attempts/sec for 100s
     assert 5 + 2 * 99 <= allowed <= 5 + 2 * 100, allowed
 
+    scenario_demo()
     print("Token Bucket: all asserts passed")

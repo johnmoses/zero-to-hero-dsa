@@ -3,6 +3,13 @@
 `TIER: 1` · **Pattern:** Fast & Slow Pointers (canonical home) ·
 **Tags:** Linked List, Two Pointers
 
+## A real-world problem
+A job scheduler chains **100,000 tasks** in a linked list. A bad config makes the last task point back to the middle, so the scheduler would run forever. Can we detect the loop?
+**Obvious approach:** remember every task visited and stop when one repeats. That stores **100,000 entries**, as much memory as the chain itself.
+**Why it breaks:** the question is only whether a loop exists. Storing the whole history answers much more than that.
+**The tool:** move a slow pointer one step and a fast pointer two steps. In a loop the fast one laps the slow one and they meet. That needs **2 references** of extra memory, and the same trick finds the middle of a list in one pass.
+**Same idea elsewhere:** detecting circular dependencies in configs, finding the start of a repeating sequence, finding the midpoint of data you can only walk once.
+`python main.py` prints the measured numbers.
 ## Problem
 
 Two classics with one technique:

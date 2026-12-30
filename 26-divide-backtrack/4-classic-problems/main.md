@@ -2,6 +2,13 @@
 
 `TIER: 1` · **Pattern:** Divide & Conquer (prune one side) · **Tags:** Array, Recursion, Quickselect
 
+## A real-world problem
+A monitoring system needs the **median response time** of **50,000 requests**, for example to report p50.
+**Obvious approach:** sort all the values and read the middle one. That is **714,555 comparisons**.
+**Why it breaks:** sorting puts every value in order, but only one position matters. After sorting, almost all of that ordering is thrown away.
+**The tool:** pick a pivot and partition: smaller values left, larger right. The pivot lands in its final position, so keep only the side that holds the median and repeat. The side shrinks each time, so that is **141,693 comparisons**, roughly 3n on average.
+**Same idea elsewhere:** p95 and p99 latencies, finding the k-th largest value, the median of a stream in batches, picking a split point in a decision tree.
+`python main.py` prints the measured numbers.
 ## Problem
 
 Return the kth **smallest** element (k is 1-based).

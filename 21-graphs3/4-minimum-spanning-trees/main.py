@@ -1,6 +1,10 @@
 """
 Minimum Spanning Tree (Prim's) — rebuild-it-cold walkthrough.
 
+SCENARIO:    A company must connect 300 offices to one network. Running a cable from head
+             office to every other office works but is expensive; a minimum spanning tree
+             connects everything for the least total cable by letting offices connect to their
+             nearest already-connected neighbor.
 PATTERN:     greedy + min-heap over a growing tree. Repeatedly pull the cheapest edge
              that reaches a NEW vertex until every vertex is connected.
 WHEN TO USE: connect all nodes at minimum total cost (network/road/cable layout).
@@ -37,6 +41,26 @@ def prim_mst_weight(graph):
     return total
 
 
+def scenario_demo():
+    """Real-world scenario: connect 300 offices with the least cable."""
+    import math
+    import random
+    rng = random.Random(18)
+    n = 300
+    offices = [(rng.randint(0, 1000), rng.randint(0, 1000)) for _ in range(n)]
+
+    def cable(a, b):
+        return max(1, round(math.dist(offices[a], offices[b])))
+
+    graph = {i: [(j, cable(i, j)) for j in range(n) if j != i] for i in range(n)}
+    star_cost = sum(cable(0, j) for j in range(1, n))        # obvious approach: cable from head office to everyone
+    mst_cost = prim_mst_weight(graph)
+    assert mst_cost < star_cost / 5                          # far cheaper, and still connects everything
+    ratio = round(star_cost / mst_cost, 1)
+    print(f"measured: star cable = {star_cost:,} | minimum spanning tree = {mst_cost:,} ({ratio}x cheaper)")
+    return {"n": n, "naive": star_cost, "pattern": mst_cost, "ratio": ratio}
+
+
 if __name__ == "__main__":
     graph = {
         0: [(1, 2), (3, 6)],
@@ -50,4 +74,5 @@ if __name__ == "__main__":
     assert prim_mst_weight({0: []}) == 0         # single vertex
     # triangle: pick the two lightest edges (1 + 2)
     assert prim_mst_weight({0: [(1, 1), (2, 3)], 1: [(0, 1), (2, 2)], 2: [(0, 3), (1, 2)]}) == 3
+    scenario_demo()
     print("Minimum Spanning Tree (Prim's): all asserts passed")

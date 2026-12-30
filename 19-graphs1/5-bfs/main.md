@@ -2,7 +2,7 @@
 
 `TIER: 1` · **Pattern:** BFS (shortest path, unweighted) · **Tags:** Graph, Queue
 
-## The engine (real-world problem)
+## A real-world problem
 A network has **14 tiers with 2 redundant routers per tier**, and every router links to both
 routers in the next tier. What is the **fewest hops from the entry to the exit**?
 **Obvious approach:** list every path and keep the shortest. There are 2^14 = **16,384**

@@ -1,6 +1,13 @@
 # Hybrid Retrieval (Reciprocal Rank Fusion)
 `TIER: 1` · **Pattern:** Rank fusion ·
 **Tags:** Retrieval, Heap, Merge
+## A real-world problem
+Hybrid search combines a keyword engine (scores from 5 to 20) with a vector engine (scores from 0 to 1) over **5 documents**. Document `c` is strong in both lists.
+**Obvious approach:** add the two scores. The order is **identical to keyword-only search in 5 of 5 positions**. The vector engine changed nothing, and document `a` wins.
+**Why it breaks:** the two score scales are not comparable. The keyword score is about 20 times larger, so it decides every comparison.
+**The tool:** reciprocal rank fusion gives each document `1 / (60 + rank)` points per list and sums them. It ignores the scales and rewards agreement, so document `c` ranks first.
+**Same idea elsewhere:** BM25 plus embeddings in RAG, merging results from several shards, combining image and text search, merging sorted streams with a heap.
+`python main.py` prints the measured numbers.
 ## Problem
 Merge several ranked lists of document ids into one ranking, even when their scores are not comparable.
 **Example**

@@ -6,6 +6,13 @@
 > full pattern walkthrough is the canonical home at
 > [`../../11-stacks-queues2/2-monotonic-stacks`](../../11-stacks-queues2/2-monotonic-stacks).
 
+## A real-world problem
+A weather service has **3,000 days** of temperatures from a long cooling trend. For each day, how many days until a warmer day?
+**Obvious approach:** scan forward from every day until a warmer one appears. In a cooling trend most scans reach the end: **4,498,500 comparisons**.
+**Why it breaks:** the scans overlap, and almost all the work is repeated.
+**The tool:** keep a stack of days still waiting for a warmer day. A new temperature answers every cooler day on the stack, then joins it. Each day is pushed and popped once, so that is **at most 6,000 operations**. The full explanation lives in [`../../11-stacks-queues2/2-monotonic-stacks`](../../11-stacks-queues2/2-monotonic-stacks).
+**Same idea elsewhere:** stock span, next greater element, the largest rectangle in a histogram, and trapping rain water.
+`python main.py` prints the measured numbers.
 ## Problem
 
 For each day, how many days until a warmer temperature? `0` if none.

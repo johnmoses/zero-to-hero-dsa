@@ -2,6 +2,13 @@
 
 `TIER: 1` · **Pattern:** Space-optimized DP · **Tags:** DP
 
+## A real-world problem
+Two files of **2,000 lines** each are compared with the longest-common-subsequence table. They share **489** lines in order.
+**Obvious approach:** store the whole table. That is **4,004,001 numbers** in memory, and it grows with rows times columns: two 20,000-line files would need about 400 million.
+**Why it breaks:** each row of the table is computed only from the row above it. Older rows are never read again, yet they stay in memory.
+**The tool:** keep just the previous row and the current one. That is **4,002 numbers**, growing with one file's length only. The same trick turns Fibonacci from n stored values into two.
+**Same idea elsewhere:** large sequence alignments, any DP whose rows depend only on the previous row, knapsack with a rolling array.
+`python main.py` prints the measured numbers.
 ## Problem
 
 Compute the nth Fibonacci number in O(1) space.

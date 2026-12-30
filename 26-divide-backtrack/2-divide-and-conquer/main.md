@@ -2,6 +2,13 @@
 
 `TIER: 1` · **Pattern:** Divide & Conquer (canonical home) · **Tags:** Sorting, Recursion
 
+## A real-world problem
+An order system must sort **2,000 orders** by timestamp.
+**Obvious approach:** selection sort: repeatedly find the smallest remaining order. That is **1,999,000 comparisons**, and it grows with the square of the number of orders.
+**Why it breaks:** each pick re-examines orders that were already compared with each other in earlier picks.
+**The tool:** split the list in half, sort each half recursively, then merge two sorted halves by comparing only their front elements. That is **19,383 comparisons**, about n log2 n.
+**Same idea elsewhere:** sorting data too big for memory by merging sorted chunks, counting inversions, the closest pair of points, parallel sorting on many machines.
+`python main.py` prints the measured numbers.
 ## Problem
 
 Sort a list ascending.

@@ -1,7 +1,7 @@
 """
 Breadth-First Search (BFS) — rebuild-it-cold walkthrough.
 
-ENGINE:      A network has 14 tiers with 2 redundant routers per tier, fully linked between
+SCENARIO:    A network has 14 tiers with 2 redundant routers per tier, fully linked between
              tiers. Find the fewest hops from the entry to the exit. Trying every path means
              looking at 2^14 = 16,384 of them; BFS touches each of the 30 nodes once.
              The same traversal answers "people you may know" (everyone at distance 2).
@@ -42,8 +42,8 @@ def friends_of_friends(graph, user):
     return sorted(node for node, d in dist.items() if d == 2)
 
 
-def engine_demo():
-    """The real-world engine: fewest hops through a redundant multi-tier network."""
+def scenario_demo():
+    """Real-world scenario: fewest hops through a redundant multi-tier network."""
     tiers = 14
     graph = {"entry": [(0, 0), (0, 1)], "exit": []}
     for t in range(tiers):
@@ -71,7 +71,7 @@ def engine_demo():
     dist = bfs_distances(graph, "entry")
     assert dist["exit"] == best == tiers + 1                   # same answer
     assert paths == 2 ** tiers and len(dist) == 2 * tiers + 2  # 16,384 paths vs 30 nodes
-    print(f"engine: paths examined = {paths:,} | BFS nodes visited = {len(dist)}")
+    print(f"measured: paths examined = {paths:,} | BFS nodes visited = {len(dist)}")
 
     # Variation: friends of friends.
     social = {"ana": ["bo", "cy"], "bo": ["ana", "di"], "cy": ["ana", "di", "ed"],
@@ -89,5 +89,5 @@ if __name__ == "__main__":
     assert bfs_distances({1: [2], 2: [3], 3: [4], 4: []}, 1) == {1: 0, 2: 1, 3: 2, 4: 3}
     # cycle terminates
     assert bfs_distances({"A": ["B"], "B": ["A"]}, "A") == {"A": 0, "B": 1}
-    engine_demo()
+    scenario_demo()
     print("Breadth-First Search (BFS): all asserts passed")

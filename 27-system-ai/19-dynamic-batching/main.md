@@ -1,6 +1,13 @@
 # Dynamic Batching
 `TIER: 1` · **Pattern:** Size-or-timeout batching ·
 **Tags:** Inference, Throughput, Latency
+## A real-world problem
+A model server receives **1,000 requests** over one second. Assume each model call costs a fixed 20 ms plus 1 ms per item (replace this with your own measurement).
+**Obvious approach:** run one call per request: **21,000 ms** of GPU time.
+**Why it breaks:** every call pays the fixed 20 ms again, and the accelerator spends most of its time on that overhead.
+**The tool:** hold requests briefly and flush when the batch has 16 requests or the oldest has waited 5 ms. That is **167 calls and 4,340 ms** of GPU time, with a worst wait of **5.0 ms**. Longer waits and bigger batches raise throughput and raise latency.
+**Same idea elsewhere:** embedding services, LLM inference servers, batched database writes, log shipping.
+`python main.py` prints the measured numbers.
 ## Problem
 Group incoming requests into batches of at most `max_batch`, where no request waits more than `max_wait_ms`.
 **Example**

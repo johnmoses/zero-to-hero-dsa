@@ -2,6 +2,10 @@
 MinHash + LSH — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
+SCENARIO:    A team wants to remove near-duplicates from 200 documents before training.
+             Comparing every pair of documents costs n(n-1)/2 set comparisons, which is 19,900
+             here and about 5 trillion for 100 million. MinHash signatures with LSH buckets
+             surface only the pairs that are likely similar.
 PATTERN:     Similarity-preserving hashing — compress each set into a short signature whose
              matching positions estimate Jaccard similarity, then bucket signatures so that
              similar items collide on purpose (Locality-Sensitive Hashing).
@@ -77,6 +81,32 @@ def lsh_candidates(signatures, bands, rows):
     return pairs
 
 
+def scenario_demo():
+    """Real-world scenario: find near-duplicate documents without comparing every pair."""
+    rng = random.Random(33)
+    vocab = [f"w{i}" for i in range(3000)]
+    docs = {f"doc{i}": [rng.choice(vocab) for _ in range(200)] for i in range(190)}
+    planted = []
+    for i in range(10):                                      # plant 10 near-duplicate pairs
+        base = docs[f"doc{i}"]
+        copy = list(base)
+        for pos in rng.sample(range(len(copy)), 4):
+            copy[pos] = rng.choice(vocab)
+        docs[f"dup{i}"] = copy
+        planted.append((f"doc{i}", f"dup{i}"))
+    sets = {k: shingles(" ".join(v)) for k, v in docs.items()}
+
+    names = list(sets)
+    all_pairs = len(names) * (len(names) - 1) // 2           # obvious approach: compare every pair
+    hasher = MinHasher(num_perm=64)
+    sigs = {k: hasher.signature(s) for k, s in sets.items()}
+    candidates = lsh_candidates(sigs, bands=16, rows=4)
+    found = sum(1 for a, b in planted if (a, b) in candidates or (b, a) in candidates)
+    assert found == len(planted) and len(candidates) < all_pairs // 100
+    print(f"measured: all pairs = {all_pairs:,} | LSH candidates = {len(candidates)} | planted duplicates found = {found}/{len(planted)}")
+    return {"n": len(names), "naive": all_pairs, "pattern": len(candidates), "found": found, "planted": len(planted)}
+
+
 if __name__ == "__main__":
     rng = random.Random(5)
     vocab = [f"w{i}" for i in range(2000)]
@@ -114,4 +144,5 @@ if __name__ == "__main__":
     # Far fewer candidate pairs than all 41 * 40 / 2 = 820 pairs.
     assert len(pairs) < 20, len(pairs)
 
+    scenario_demo()
     print("MinHash + LSH: all asserts passed")

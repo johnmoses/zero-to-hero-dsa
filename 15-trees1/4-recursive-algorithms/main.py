@@ -1,6 +1,10 @@
 """
 Recursive Tree Algorithms — rebuild-it-cold walkthrough.
 
+SCENARIO:    A comment thread nests replies under replies. How deep is it, and which comment
+             has the most upvotes? Walking from every comment up to the root repeats the same
+             climbs; a recursive function asks each comment's children for their answer and
+             combines them, visiting each comment once.
 PATTERN:     "solve for a node = combine the answers for its children." Almost every
              tree quantity follows one recursive shape: base case on None, recurse on
              left and right, combine.
@@ -43,6 +47,44 @@ def tree_max(node):
     return max(node.data, tree_max(node.left), tree_max(node.right))
 
 
+def scenario_demo():
+    """Real-world scenario: measure the depth of a long comment thread."""
+    import random
+    rng = random.Random(13)
+    depth = 400                                              # each reply has one nested reply and one leaf
+    chain, leaves = [], []
+    for level in range(depth):
+        comment = TreeNode(rng.randint(0, 10_000))           # data = upvotes
+        comment.parent = chain[-1] if chain else None
+        if chain:
+            chain[-1].left = comment
+        chain.append(comment)
+        leaf = TreeNode(rng.randint(0, 10_000))
+        leaf.parent = comment
+        comment.right = leaf
+        leaves.append(leaf)
+    root = chain[0]
+    everyone = chain + leaves
+
+    # Obvious approach: from every comment, climb to the top to measure its depth.
+    climb_steps, deepest = 0, 0
+    for comment in everyone:
+        d, node = 1, comment
+        while node.parent is not None:
+            node = node.parent
+            d += 1
+            climb_steps += 1
+        deepest = max(deepest, d)
+
+    assert height(root) == deepest == depth + 1              # same answer
+    assert size(root) == len(everyone)
+    assert tree_max(root) == max(c.data for c in everyone)   # most upvotes
+    visits = size(root)                                      # recursion visits each comment once
+    assert climb_steps > 50 * visits
+    print(f"measured: climbing steps = {climb_steps:,} | recursion visits = {visits:,}")
+    return {"n": visits, "depth": depth, "naive": climb_steps, "pattern": visits}
+
+
 if __name__ == "__main__":
     #        1
     #       / \
@@ -62,4 +104,5 @@ if __name__ == "__main__":
     assert size(TreeNode(9)) == 1     # single node
     assert tree_max(TreeNode(9)) == 9
     assert height(TreeNode(9)) == 1
+    scenario_demo()
     print("Recursive Tree Algorithms: all asserts passed")

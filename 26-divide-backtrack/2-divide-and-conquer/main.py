@@ -1,6 +1,10 @@
 """
 Divide & Conquer (Merge Sort) — rebuild-it-cold walkthrough.
 
+SCENARIO:    An order system must sort 2,000 orders by timestamp. Repeatedly picking the
+             smallest remaining order (selection sort) compares every remaining pair of
+             neighbors on every pick, which grows with the square of the count. Splitting the
+             list in half, sorting each half, and merging does about n log2 n comparisons.
 PATTERN:     Divide & Conquer — split the problem in half, solve each half
              recursively, then COMBINE the results. The combine step is where the real
              work happens.
@@ -40,6 +44,49 @@ def _merge(left, right):
     return merged
 
 
+class _Counted:
+    """A value that counts how many times it is compared, so the demo measures cost."""
+    comparisons = 0
+
+    def __init__(self, value):
+        self.value = value
+
+    def __lt__(self, other):
+        _Counted.comparisons += 1
+        return self.value < other.value
+
+    def __le__(self, other):
+        _Counted.comparisons += 1
+        return self.value <= other.value
+
+
+def scenario_demo():
+    """Real-world scenario: sort 2,000 orders by timestamp."""
+    import random
+    rng = random.Random(29)
+    n = 2000
+    timestamps = [rng.randrange(10 ** 9) for _ in range(n)]
+
+    orders = [_Counted(t) for t in timestamps]
+    _Counted.comparisons = 0
+    for i in range(n):                                       # obvious approach: selection sort
+        smallest = i
+        for j in range(i + 1, n):
+            if orders[j] < orders[smallest]:
+                smallest = j
+        orders[i], orders[smallest] = orders[smallest], orders[i]
+    selection_comparisons = _Counted.comparisons
+    assert [o.value for o in orders] == sorted(timestamps)
+
+    _Counted.comparisons = 0
+    merged = merge_sort([_Counted(t) for t in timestamps])
+    merge_comparisons = _Counted.comparisons
+    assert [o.value for o in merged] == sorted(timestamps)   # same answer
+    assert selection_comparisons > 50 * merge_comparisons // 10
+    print(f"measured: selection-sort comparisons = {selection_comparisons:,} | merge-sort comparisons = {merge_comparisons:,}")
+    return {"n": n, "naive": selection_comparisons, "pattern": merge_comparisons}
+
+
 if __name__ == "__main__":
     assert merge_sort([38, 27, 43, 3, 9, 82, 10]) == [3, 9, 10, 27, 38, 43, 82]
     assert merge_sort([]) == []                       # empty
@@ -48,4 +95,5 @@ if __name__ == "__main__":
     assert merge_sort([5, 5, 5]) == [5, 5, 5]         # all equal
     assert merge_sort([3, 2, 1]) == [1, 2, 3]         # reversed
     assert merge_sort([-1, 4, -3, 0]) == [-3, -1, 0, 4]  # negatives
+    scenario_demo()
     print("Divide & Conquer (Merge Sort): all asserts passed")

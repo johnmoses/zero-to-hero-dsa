@@ -3,6 +3,13 @@
 `TIER: 1` · **Pattern:** Running-State DP (extend vs. restart) ·
 **Tags:** Array, Dynamic Programming
 
+## A real-world problem
+A trading desk records its profit or loss for each of **3,000 consecutive days**. Which stretch of back-to-back days made the most money?
+**Obvious approach:** try every start day and every end day, adding up each stretch. That is **4,501,500 additions**, and it grows with the square of the number of days.
+**Why it breaks:** neighboring stretches share almost all of their days, yet each one is added up from scratch.
+**The tool:** carry one running value, the best stretch that ends today. Each day either extends yesterday's stretch or starts a new one. That is **3,000 steps**, one per day.
+**Same idea elsewhere:** the best run of positive sentiment in a feed, the busiest stretch of a sensor reading, the best contiguous segment in any time series.
+`python main.py` prints the measured numbers.
 ## Problem
 
 Given an integer list `nums`, return the largest sum obtainable from any

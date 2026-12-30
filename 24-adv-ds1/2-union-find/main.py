@@ -1,6 +1,10 @@
 """
 Union-Find (Disjoint Set Union) — rebuild-it-cold walkthrough.
 
+SCENARIO:    A customer database has 2,000 records and 1,500 "same person" matches. Are two
+             records the same customer, and how many distinct customers are there? Relabeling
+             every record of a group each time two groups merge costs the size of the data per
+             merge; union-find with path compression does a handful of steps per merge.
 PATTERN:     maintain a partition of elements into disjoint sets with two near-O(1)
              operations: find (which set is x in?) and union (merge two sets).
 WHEN TO USE: connectivity questions, counting connected components, cycle detection
@@ -42,6 +46,48 @@ class UnionFind:
         return self.find(x) == self.find(y)
 
 
+class _CountingList(list):
+    """A list that counts element reads, so the demo measures cost instead of guessing."""
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.reads = 0
+
+    def __getitem__(self, i):
+        self.reads += 1
+        return super().__getitem__(i)
+
+
+def scenario_demo():
+    """Real-world scenario: merge duplicate customer records."""
+    import random
+    rng = random.Random(22)
+    n, num_links = 2000, 1500
+    links = [(rng.randrange(n), rng.randrange(n)) for _ in range(num_links)]
+
+    label, naive_ops = list(range(n)), 0                     # obvious approach: relabel the whole group on merge
+    for a, b in links:
+        la, lb = label[a], label[b]
+        if la != lb:
+            for i in range(n):
+                naive_ops += 1
+                if label[i] == lb:
+                    label[i] = la
+    naive_customers = len(set(label))
+
+    uf = UnionFind(n)
+    uf.parent = _CountingList(uf.parent)
+    for a, b in links:
+        uf.union(a, b)
+    customers = len({uf.find(i) for i in range(n)})
+    pattern_ops = uf.parent.reads
+    pairs = [(rng.randrange(n), rng.randrange(n)) for _ in range(200)]
+    assert customers == naive_customers                      # same answer
+    assert all(uf.connected(a, b) == (label[a] == label[b]) for a, b in pairs)
+    assert naive_ops > 5 * pattern_ops
+    print(f"measured: customers = {customers} | relabeling steps = {naive_ops:,} | union-find parent reads = {pattern_ops:,}")
+    return {"n": n, "links": num_links, "customers": customers, "naive": naive_ops, "pattern": pattern_ops}
+
+
 if __name__ == "__main__":
     uf = UnionFind(5)
     uf.union(0, 1)
@@ -55,4 +101,5 @@ if __name__ == "__main__":
     # count components by counting distinct roots
     roots = {uf.find(i) for i in range(5)}
     assert len(roots) == 2               # {0,1,2} and {3,4}
+    scenario_demo()
     print("Union-Find (DSU): all asserts passed")

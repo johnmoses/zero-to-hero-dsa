@@ -2,7 +2,7 @@
 Hashing for O(1) Lookup — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
-ENGINE:      A bank statement is off by an exact amount, and you suspect two ledger entries
+SCENARIO:    A bank statement is off by an exact amount, and you suspect two ledger entries
              were mis-posted. Which two of 3,000 entries add up to the gap? Checking every
              pair means about 4.5 million additions. One pass with a dictionary does at most
              3,000 lookups. The same move dedupes events in a payment stream ("seen this id?").
@@ -53,8 +53,8 @@ def two_sum(nums, target):
     return None
 
 
-def engine_demo():
-    """The real-world engine: find the two ledger entries (in cents) that explain a gap."""
+def scenario_demo():
+    """Real-world scenario: find the two ledger entries (in cents) that explain a gap."""
     import random
     rng = random.Random(2)
     n = 3000
@@ -74,7 +74,7 @@ def engine_demo():
     naive_pair, checks = find_pair_naive(ledger, gap)
     assert two_sum(ledger, gap) == naive_pair == (n - 2, n - 1)   # same answer
     assert checks > 1000 * 4                                      # millions of pair checks vs <= 3,000 lookups
-    print(f"engine: pair checks = {checks:,} | hash lookups <= {n:,}")
+    print(f"measured: pair checks = {checks:,} | hash lookups <= {n:,}")
 
     # Variation: dedupe a stream. "Have I seen this event id?" is one O(1) lookup.
     seen, duplicates = set(), []
@@ -94,5 +94,5 @@ if __name__ == "__main__":
     assert two_sum([5], 5) is None                 # single element can't pair with itself
     assert two_sum([-1, -2, -3, -4], -6) == (1, 3) # negatives: -2 + -4
     assert two_sum([0, 4, 3, 0], 0) == (0, 3)      # two zeros
-    engine_demo()
+    scenario_demo()
     print("Hashing for O(1) Lookup: all asserts passed")

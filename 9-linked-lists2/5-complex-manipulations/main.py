@@ -1,6 +1,9 @@
 """
 Complex Linked List Manipulations (Reverse a Doubly Linked List) — walkthrough.
 
+SCENARIO:    A music app holds a 100,000-song queue as a doubly linked list and the user taps
+             "reverse". Copying the songs into a new list allocates 100,000 new nodes; flipping
+             each node's two links in place allocates none.
 PATTERN:     in-place pointer rewiring — reverse a list by swapping each node's links
              as you walk, using a handful of temp pointers and O(1) extra space.
 WHEN TO USE: reverse a list, swap pairs, rotate, reorder — any "rearrange the links,
@@ -56,6 +59,32 @@ def reverse(head):
     return new_head
 
 
+def scenario_demo():
+    """Real-world scenario: reverse a 100,000-song queue."""
+    n = 100_000
+    queue = build(range(n))
+
+    # Obvious approach: copy the values out, reverse them, and build a brand-new list.
+    values = to_list(queue)
+    values.reverse()
+    copied = build(values)
+    allocated_by_copying = sum(1 for _ in iter_nodes(copied))
+
+    ids_before = {id(node) for node in iter_nodes(queue)}
+    reversed_head = reverse(queue)                           # in place: only rewires links
+    ids_after = {id(node) for node in iter_nodes(reversed_head)}
+    assert ids_before == ids_after                           # the very same nodes, no new ones
+    assert to_list(reversed_head) == to_list(copied) == list(range(n - 1, -1, -1))   # same answer
+    print(f"measured: nodes allocated by copying = {allocated_by_copying:,} | in-place reverse = 0")
+    return {"n": n, "naive": allocated_by_copying, "pattern": 0}
+
+
+def iter_nodes(head):
+    while head:
+        yield head
+        head = head.next
+
+
 if __name__ == "__main__":
     assert to_list(reverse(build([1, 2, 3]))) == [3, 2, 1]
     assert to_list(reverse(build([1, 2, 3, 4]))) == [4, 3, 2, 1]
@@ -75,4 +104,5 @@ if __name__ == "__main__":
         back.append(tail.data)
         tail = tail.prev
     assert back == [1, 2, 3]
+    scenario_demo()
     print("Complex Linked List Manipulations: all asserts passed")

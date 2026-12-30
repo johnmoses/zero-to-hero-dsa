@@ -2,6 +2,10 @@
 Kadane's Maximum Subarray — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
+SCENARIO:    A trading desk records its profit or loss for each day. Which stretch of
+             back-to-back days made the most money? Adding up every possible stretch from
+             scratch grows with the square of the number of days; one running value does
+             it in a single pass.
 PATTERN:     Running-State DP — carry one value forward across a sequence, and at
              each step choose between "extend what I have" and "start fresh."
 WHEN TO USE: the problem asks for the best (max/min/longest) over all CONTIGUOUS
@@ -58,6 +62,31 @@ def max_subarray_sum(nums):
     return best_so_far
 
 
+def scenario_demo():
+    """Real-world scenario: the best run of consecutive trading days."""
+    import random
+    rng = random.Random(5)
+    n = 3000
+    daily_change = [rng.randint(-100, 100) for _ in range(n)]   # profit or loss per day
+
+    def best_stretch_naive(nums):
+        # Obvious approach: try every start day and every end day.
+        best, ops = nums[0], 0
+        for start in range(len(nums)):
+            total = 0
+            for end in range(start, len(nums)):
+                total += nums[end]
+                ops += 1
+                best = max(best, total)
+        return best, ops
+
+    naive_best, naive_ops = best_stretch_naive(daily_change)
+    assert max_subarray_sum(daily_change) == naive_best     # same answer
+    assert naive_ops > 1000 * 4
+    print(f"measured: best stretch = {naive_best} | naive additions = {naive_ops:,} | running value = {n:,} steps")
+    return {"n": n, "naive": naive_ops, "pattern": n}
+
+
 if __name__ == "__main__":
     assert max_subarray_sum([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6   # classic: [4,-1,2,1]
     assert max_subarray_sum([1, 2, 3]) == 6                          # all positive -> whole array
@@ -67,4 +96,5 @@ if __name__ == "__main__":
     assert max_subarray_sum([4, -1, 2, 1]) == 6                      # the winning run on its own
     assert max_subarray_sum([-1, -2, -3, 10]) == 10                  # restart beats dragging negatives
     assert max_subarray_sum([]) == 0                                 # empty -> 0 by our contract
+    scenario_demo()
     print("Kadane's Maximum Subarray: all asserts passed")

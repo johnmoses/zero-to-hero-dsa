@@ -2,6 +2,13 @@
 
 `TIER: 1` · **Pattern:** Union-Find (DSU) · **Tags:** Union-Find, Graph
 
+## A real-world problem
+A customer database has **2,000 records** and **1,500 'same person' matches**. How many distinct customers are there? Here: **581**. And are two given records the same person?
+**Obvious approach:** give every record a group label, and on each match relabel all records of one group. That is **2,838,000 steps**, because each merge scans the whole table.
+**Why it breaks:** relabeling touches every record even though a merge only needs to say 'these two groups are now one'.
+**The tool:** union-find stores each record's parent. A merge links one group's root under the other's, and path compression flattens long chains on the way. That is **21,100 parent reads** for all merges, the finds, and the final count.
+**Same idea elsewhere:** network connectivity, Kruskal's minimum spanning tree, grouping pixels into regions, detecting cycles in undirected graphs.
+`python main.py` prints the measured numbers.
 ## Problem
 
 Maintain disjoint sets with two operations: `find(x)` (which set?) and `union(x, y)`

@@ -2,6 +2,10 @@
 Fixed-Size Sliding Window — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
+SCENARIO:    A monitoring system stores CPU load once a minute. Which 60-minute stretch was
+             the busiest? Re-adding all 60 readings for every start minute repeats almost
+             all of the work; a window that adds one reading and drops one does a constant
+             amount of work per minute.
 PATTERN:     Sliding Window (fixed) — keep a window of EXACTLY k elements and slide
              it one step at a time, updating a running total instead of recomputing.
 WHEN TO USE: you need something (max/min/sum/average) over every contiguous block of
@@ -44,6 +48,26 @@ def max_sum_subarray(nums, k):
     return max_sum
 
 
+def scenario_demo():
+    """Real-world scenario: the busiest 60-minute stretch of CPU load."""
+    import random
+    rng = random.Random(7)
+    n, k = 100_000, 60
+    cpu_load = [rng.randint(0, 100) for _ in range(n)]       # one reading per minute
+
+    best, naive_ops = float("-inf"), 0
+    for start in range(n - k + 1):
+        chunk = cpu_load[start:start + k]                    # obvious approach: re-add the window
+        naive_ops += len(chunk)
+        best = max(best, sum(chunk))
+
+    assert max_sum_subarray(cpu_load, k) == best             # same answer
+    window_ops = 2 * n                                       # one add and one drop per minute, at most
+    assert naive_ops > 20 * window_ops
+    print(f"measured: busiest 60 min = {best} | naive additions = {naive_ops:,} | window <= {window_ops:,}")
+    return {"n": n, "k": k, "naive": naive_ops, "pattern": window_ops}
+
+
 if __name__ == "__main__":
     assert max_sum_subarray([2, 1, 5, 1, 3, 2], 3) == 9    # window [5,1,3]
     assert max_sum_subarray([1, 2, 3, 4], 2) == 7          # window [3,4]
@@ -51,4 +75,5 @@ if __name__ == "__main__":
     assert max_sum_subarray([4, 2, 1, 7], 1) == 7          # k == 1: largest element
     assert max_sum_subarray([-1, -2, -3, -4], 2) == -3     # all negative: least-bad window
     assert max_sum_subarray([3, 1, 2, 1, 3], 2) == 4       # tie-ish windows, first max wins
+    scenario_demo()
     print("Fixed-Size Sliding Window: all asserts passed")

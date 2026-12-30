@@ -3,7 +3,7 @@
 `TIER: 1` · **Pattern:** Sliding Window — variable size ·
 **Tags:** Array, Sliding Window, Two Pointers
 
-## The engine (real-world problem)
+## A real-world problem
 An API gateway logs requests per second. Operations wants the **shortest stretch of
 consecutive seconds that used up a 50,000-request budget**, which is the fastest burst.
 **Obvious approach:** from every start second, keep adding seconds until the budget is

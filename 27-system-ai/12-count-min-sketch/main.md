@@ -1,6 +1,13 @@
 # Count-Min Sketch
 `TIER: 1` · **Pattern:** Probabilistic frequency counting ·
 **Tags:** Hashing, Streaming, Probabilistic
+## A real-world problem
+A search service logs **100,000 queries** a day. It wants the counts of the most popular queries.
+**Obvious approach:** keep a dictionary with one entry per distinct query: **19,814 entries**, growing with every new query string.
+**Why it breaks:** most queries appear once or twice and are never asked about, yet each keeps an entry forever.
+**The tool:** a Count-Min sketch keeps a fixed grid of **2,720 counters**. Each query adds one to one counter per row, and an estimate takes the minimum across rows. It never undercounts, and in our run the top 10 queries were overestimated by at most **9.2%**.
+**Same idea elsewhere:** trending hashtags, per-client request counts, frequent n-grams in a text corpus, heavy hitters in network traffic.
+`python main.py` prints the measured numbers.
 ## Problem
 Support `add(item)` and `estimate(item)` in fixed memory, for streams too large for a hash map.
 **Example**

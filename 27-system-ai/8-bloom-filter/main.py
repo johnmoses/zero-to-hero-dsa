@@ -2,6 +2,10 @@
 Bloom Filter — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
+SCENARIO:    A pipeline embeds 100,000 document chunks and must skip chunks it has already
+             processed. Remembering every id in a set costs memory proportional to the ids
+             themselves; a Bloom filter stores a few bits per id and accepts a small, known
+             chance of wrongly skipping something new.
 PATTERN:     Probabilistic membership — trade a small, tunable chance of a false "yes"
              for a large cut in memory. Never a false "no".
 WHEN TO USE: you need "have I seen this?" over a set too big to store exactly, and a
@@ -64,6 +68,27 @@ class BloomFilter:
         return all(self.bits[pos >> 3] & (1 << (pos & 7)) for pos in self._positions(item))
 
 
+def scenario_demo():
+    """Real-world scenario: skip document chunks that were already embedded."""
+    import sys
+    n = 100_000
+    chunk_ids = [f"chunk-{i:07d}" for i in range(n)]
+
+    seen = set(chunk_ids)                                    # obvious approach: remember every id
+    exact_bytes = sys.getsizeof(seen) + sum(sys.getsizeof(c) for c in chunk_ids)
+
+    bloom = BloomFilter(expected_items=n, false_positive_rate=0.01)
+    for c in chunk_ids:
+        bloom.add(c)
+    assert all(bloom.might_contain(c) for c in chunk_ids)    # never skips a chunk it has seen
+    unseen = [f"new-{i:07d}" for i in range(20_000)]
+    false_rate = sum(bloom.might_contain(u) for u in unseen) / len(unseen)
+    bloom_bytes = len(bloom.bits)
+    assert false_rate < 0.02 and exact_bytes > 20 * bloom_bytes
+    print(f"measured: exact set = {exact_bytes:,} bytes (CPython) | Bloom filter = {bloom_bytes:,} bytes | false positives = {false_rate:.2%}")
+    return {"n": n, "naive": exact_bytes, "pattern": bloom_bytes, "false_rate": f"{false_rate:.1%}"}
+
+
 if __name__ == "__main__":
     bf = BloomFilter(expected_items=1000, false_positive_rate=0.01)
 
@@ -94,4 +119,5 @@ if __name__ == "__main__":
     bf.add("doc-1")
     assert bytes(bf.bits) == before
 
+    scenario_demo()
     print("Bloom Filter: all asserts passed")

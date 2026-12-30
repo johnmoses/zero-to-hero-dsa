@@ -2,6 +2,9 @@
 HNSW (Hierarchical Navigable Small World) — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
+SCENARIO:    A search service needs high recall at a few milliseconds over a collection that
+             keeps growing. IVF scans whole clusters; HNSW hops through a proximity graph and
+             computes only a few hundred distances however large the collection gets.
 PATTERN:     Greedy search on a layered proximity graph — a few long-range "express" links
              on sparse upper layers, dense local links on the bottom layer. Approximate
              nearest neighbor (ANN) search with roughly logarithmic cost.
@@ -126,6 +129,28 @@ def brute_force(vectors, query, k):
     return sorted(range(len(vectors)), key=lambda i: squared_distance(query, vectors[i]))[:k]
 
 
+def scenario_demo():
+    """Real-world scenario: high-recall nearest-neighbor search without scanning."""
+    rng = random.Random(3)
+    dim, n = 8, 1500
+    centers = [[rng.uniform(0, 10) for _ in range(dim)] for _ in range(12)]
+    vectors = [[x + rng.gauss(0, 1.0) for x in rng.choice(centers)] for _ in range(n)]
+    queries = [[x + rng.gauss(0, 1.0) for x in rng.choice(centers)] for _ in range(20)]
+    index = HNSW(m=16, ef_construction=100)
+    for v in vectors:
+        index.add(v)
+    hits, cost = 0, 0
+    for q in queries:
+        before = index.distance_computations
+        found = index.search(q, 10, ef_search=40)
+        cost += index.distance_computations - before
+        hits += len(set(found) & set(brute_force(vectors, q, 10)))
+    recall, per_query = hits / (10 * len(queries)), cost / len(queries)
+    assert recall > 0.9 and per_query < 0.2 * n
+    print(f"measured: full scan = {n:,} distances/query | HNSW = {per_query:,.0f} distances/query at recall {recall:.0%}")
+    return {"n": n, "naive": n, "pattern": round(per_query), "recall": f"{recall:.0%}"}
+
+
 if __name__ == "__main__":
     rng = random.Random(3)
     dim, n = 8, 1500
@@ -166,4 +191,5 @@ if __name__ == "__main__":
     # A stored vector is its own nearest neighbor.
     assert index.search(vectors[321], 1, ef_search=40) == [321]
 
+    scenario_demo()
     print("HNSW: all asserts passed")

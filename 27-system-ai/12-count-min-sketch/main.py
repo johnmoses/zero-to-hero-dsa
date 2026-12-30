@@ -2,6 +2,10 @@
 Count-Min Sketch — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
+SCENARIO:    A search service sees 100,000 queries a day from tens of thousands of distinct strings and wants
+             the counts of the most popular ones. An exact dictionary keeps one entry per
+             distinct string forever; a Count-Min sketch keeps a fixed grid of counters and
+             overestimates by a bounded amount.
 PATTERN:     Probabilistic frequency counting — a small 2D array of counters, one hash per
              row. Estimates never undercount, and overcount by a bounded amount.
 WHEN TO USE: you must count how often items occur in a stream too large or too varied for a
@@ -52,6 +56,29 @@ class CountMinSketch:
         return min(self.table[row][self._column(item, row)] for row in range(self.depth))
 
 
+def scenario_demo():
+    """Real-world scenario: count how often each search query is made."""
+    import random
+    rng = random.Random(31)
+    distinct = 50_000
+    weights = [1 / (rank + 1) for rank in range(distinct)]    # a few popular queries, a long tail
+    stream = rng.choices(range(distinct), weights=weights, k=100_000)
+
+    exact = {}                                               # obvious approach: one dictionary entry per query
+    for q in stream:
+        exact[q] = exact.get(q, 0) + 1
+    sketch = CountMinSketch(epsilon=0.005, delta=0.01)
+    for q in stream:
+        sketch.add(q)
+    counters = sketch.width * sketch.depth
+    top = sorted(exact, key=exact.get, reverse=True)[:10]
+    worst = max((sketch.estimate(q) - exact[q]) / exact[q] for q in top)
+    assert all(sketch.estimate(q) >= exact[q] for q in exact)    # never undercounts
+    assert worst < 0.15 and len(exact) > 3 * counters
+    print(f"measured: exact entries = {len(exact):,} | sketch counters = {counters:,} | worst top-10 overestimate = {worst:.1%}")
+    return {"stream": len(stream), "naive": len(exact), "pattern": counters, "worst": f"{worst:.1%}"}
+
+
 if __name__ == "__main__":
     cms = CountMinSketch(epsilon=0.01, delta=0.01)
     assert cms.width == 272 and cms.depth == 5      # 1,360 counters in total
@@ -83,4 +110,5 @@ if __name__ == "__main__":
     # Heavy hitters are easy to see: the top item is estimated near its true count.
     assert abs(cms.estimate("q0") - truth["q0"]) <= bound
 
+    scenario_demo()
     print("Count-Min Sketch: all asserts passed")

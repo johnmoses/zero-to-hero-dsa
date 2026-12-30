@@ -1,6 +1,13 @@
 # Consistent Hashing
 `TIER: 1` · **Pattern:** Hash ring with virtual nodes ·
 **Tags:** Hashing, Sharding, Distributed Systems
+## A real-world problem
+A vector index with **10,000 keys** is spread over 4 servers. You add a fifth.
+**Obvious approach:** assign keys with `hash(key) % N`. Going from 4 to 5 servers moves **8,039 keys**, which all have to be copied.
+**Why it breaks:** changing N changes the answer for almost every key, not only for the ones the new server should take.
+**The tool:** place servers at many points on a hash ring, and give each key to the next server clockwise. A new server only takes the arcs just before its points: **2,043 keys moved**, all of them to the new server.
+**Same idea elsewhere:** distributed caches, sharded databases, sticky load balancing, assigning shards of a vector index.
+`python main.py` prints the measured numbers.
 ## Problem
 Map keys to nodes so that adding or removing a node relocates as few keys as possible.
 **Example**

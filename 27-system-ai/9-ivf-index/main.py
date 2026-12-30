@@ -2,6 +2,10 @@
 IVF (Inverted File Index) — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
+SCENARIO:    A semantic search service compares each query with every stored embedding.
+             That is fine for 2,000 vectors and not for 200 million: latency grows linearly
+             with the collection. An IVF index clusters the vectors once and scans only the few
+             clusters nearest the query.
 PATTERN:     Partition then probe — cluster the data once, then search only the few
              clusters nearest the query. Approximate nearest neighbor (ANN) search.
 WHEN TO USE: exact nearest-neighbor search (compare the query with every vector) is too
@@ -102,6 +106,21 @@ def recall_at_k(index, vectors, queries, k, nprobe):
     return hits / (k * len(queries)), scanned_total / len(queries)
 
 
+def scenario_demo():
+    """Real-world scenario: semantic search that does not scan every embedding."""
+    rng = random.Random(42)
+    vectors, make_point = make_clustered_data(n=2000, dim=8, num_clusters=16, rng=rng)
+    queries = [make_point() for _ in range(30)]
+    index = IVFIndex(nlist=16)
+    index.train(vectors)
+    index.add(vectors)
+    recall, scanned = recall_at_k(index, vectors, queries, k=10, nprobe=4)
+    full_scan = len(vectors)                                 # obvious approach: compare with every vector
+    assert recall > 0.9 and scanned < 0.5 * full_scan
+    print(f"measured: full scan = {full_scan:,} vectors/query | IVF (nprobe=4) = {scanned:,.0f} vectors/query at recall {recall:.0%}")
+    return {"n": full_scan, "naive": full_scan, "pattern": round(scanned), "recall": f"{recall:.0%}"}
+
+
 if __name__ == "__main__":
     rng = random.Random(42)
     vectors, make_point = make_clustered_data(n=2000, dim=8, num_clusters=16, rng=rng)
@@ -133,4 +152,5 @@ if __name__ == "__main__":
     ids, _ = index.search(vectors[123], k=1, nprobe=1)
     assert ids == [123]
 
+    scenario_demo()
     print("IVF Index: all asserts passed")

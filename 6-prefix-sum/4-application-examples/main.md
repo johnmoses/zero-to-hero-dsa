@@ -2,6 +2,13 @@
 
 `TIER: 1` · **Pattern:** Prefix Sum + Hash Map · **Tags:** Array, Prefix Sum, Hash Table
 
+## A real-world problem
+A ledger lists **3,000 signed transaction amounts**. How many stretches of back-to-back transactions net to exactly zero? In our run there are **21917**.
+**Obvious approach:** sum every possible stretch from its own start. That is **4,501,500 additions**.
+**Why it breaks:** a stretch from i to j is just the running total at j minus the running total at i. Re-adding the middle repeats work that the running totals already hold.
+**The tool:** keep a running total and a dictionary counting how often each total has appeared. A stretch ends here and nets to zero exactly when the same total appeared before. That is **3,000 steps**.
+**Same idea elsewhere:** counting windows of requests that hit an exact quota, finding balanced stretches of logins and logouts, any 'subarray equals K' question.
+`python main.py` prints the measured numbers.
 ## Problem
 
 Count contiguous subarrays of `nums` whose sum equals `k`.

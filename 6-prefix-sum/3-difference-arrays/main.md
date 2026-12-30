@@ -2,6 +2,13 @@
 
 `TIER: 1` · **Pattern:** Prefix Sum / Difference Array · **Tags:** Array, Prefix Sum
 
+## A real-world problem
+A retailer applies **1,000 promotions**. Each one covers a range of consecutive products among **10,000**. How many promotion points does each product end up with?
+**Obvious approach:** walk the whole range for every promotion and add to each product. That is **2,521,984 increments**, and it grows with the length of the ranges.
+**Why it breaks:** the cost depends on how wide each range is, even though only the two ends of a range change anything.
+**The tool:** a difference array records `+value` at the start and `-value` just after the end, which is two edits per promotion. One pass of running sums then recovers every product. That is **12,000 operations**.
+**Same idea elsewhere:** booking seats across ranges of flights, applying brightness changes to image rows, adding load over time intervals.
+`python main.py` prints the measured numbers.
 ## Problem
 
 Apply range-add updates to a zero array of length `n`, then return it.

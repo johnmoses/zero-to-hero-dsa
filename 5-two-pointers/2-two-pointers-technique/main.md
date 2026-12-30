@@ -3,6 +3,13 @@
 `TIER: 1` · **Pattern:** Two Pointers — opposite ends ·
 **Tags:** Array, Two Pointers, Sorted
 
+## A real-world problem
+A shop lists **3,000 items** in sorted order by price. Which two items cost exactly the customer's budget together?
+**Obvious approach:** check every pair. In our run that is **4,498,499 pair checks**, and it grows with the square of the list.
+**Why it breaks:** the list is sorted, but checking every pair ignores that. If a pair is too expensive, every pair that uses an even pricier item is too expensive as well.
+**The tool:** start with the cheapest and the priciest item. If the total is too high, drop the priciest. If it is too low, drop the cheapest. Each step discards an item, so that is **at most 3,000 steps**.
+**Same idea elsewhere:** matching a buyer and a seller in sorted order books, finding two sensors whose readings sum to a target, checking whether a sorted string is a palindrome pair.
+`python main.py` prints the measured numbers.
 ## Problem
 
 Given a list `nums` sorted ascending and an integer `target`, return the 0-based

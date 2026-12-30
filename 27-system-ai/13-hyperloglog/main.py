@@ -2,6 +2,9 @@
 HyperLogLog — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
+SCENARIO:    A site wants "unique visitors today" from a stream of 200,000 page views. An exact
+             set stores every visitor id; HyperLogLog keeps 1,024 small registers and answers
+             within a few percent, and registers from different servers merge.
 PATTERN:     Cardinality estimation from rare hash patterns — the longest run of leading
              zeros you see in hashed items tells you roughly how many distinct items exist.
 WHEN TO USE: you need "how many DISTINCT items?" over a huge or unbounded stream, in tiny
@@ -63,6 +66,28 @@ class HyperLogLog:
         return merged
 
 
+def scenario_demo():
+    """Real-world scenario: count unique visitors from a stream of page views."""
+    import random
+    import sys
+    rng = random.Random(32)
+    visitors = 60_000
+    views = [f"visitor-{rng.randrange(visitors)}" for _ in range(200_000)]
+
+    seen = set(views)                                        # obvious approach: remember every visitor id
+    exact_bytes = sys.getsizeof(seen) + sum(sys.getsizeof(v) for v in seen)
+    hll = HyperLogLog(p=10)
+    for v in views:
+        hll.add(v)
+    estimate = hll.count()
+    error = abs(estimate - len(seen)) / len(seen)
+    register_bytes = len(hll.registers)                      # one small integer per register
+    assert error < 0.1 and exact_bytes > 100 * register_bytes
+    print(f"measured: exact unique = {len(seen):,} | HyperLogLog = {estimate:,} ({error:.1%} off) | memory {exact_bytes:,} B vs {register_bytes:,} B")
+    return {"views": len(views), "unique": len(seen), "estimate": estimate, "error": f"{error:.1%}",
+            "naive": exact_bytes, "pattern": register_bytes}
+
+
 if __name__ == "__main__":
     # Empty and tiny sets.
     assert HyperLogLog().count() == 0
@@ -96,4 +121,5 @@ if __name__ == "__main__":
     # Memory is fixed: 1,024 registers whether we saw 5 items or 5 billion.
     assert len(hll.registers) == 1024
 
+    scenario_demo()
     print("HyperLogLog: all asserts passed")

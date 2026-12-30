@@ -1,6 +1,10 @@
 """
 Prefix Sum Applications (Subarray Sum Equals K) — rebuild-it-cold walkthrough.
 
+SCENARIO:    A ledger lists transaction amounts (positive and negative). How many stretches
+             of back-to-back transactions net to exactly zero? Summing every stretch from
+             scratch grows with the square of the ledger; a running total plus a dictionary
+             of totals already seen answers it in one pass.
 PATTERN:     Prefix Sum + Hash Map — the sum of a subarray (i, j] is prefix[j] -
              prefix[i]. To count subarrays with a target sum, remember how often each
              prefix sum has occurred and look up the complement.
@@ -32,6 +36,28 @@ def subarray_sum(nums, k):
     return count
 
 
+def scenario_demo():
+    """Real-world scenario: stretches of transactions that net to exactly zero."""
+    import random
+    rng = random.Random(9)
+    n = 3000
+    ledger = [rng.randint(-5, 5) for _ in range(n)]          # signed amounts
+
+    naive_count, naive_ops = 0, 0
+    for start in range(n):                                   # obvious approach: sum every stretch
+        total = 0
+        for end in range(start, n):
+            total += ledger[end]
+            naive_ops += 1
+            if total == 0:
+                naive_count += 1
+
+    assert subarray_sum(ledger, 0) == naive_count            # same answer
+    assert naive_ops > 1000 * 4
+    print(f"measured: zero-sum stretches = {naive_count} | naive additions = {naive_ops:,} | one pass = {n:,} steps")
+    return {"n": n, "count": naive_count, "naive": naive_ops, "pattern": n}
+
+
 if __name__ == "__main__":
     assert subarray_sum([1, 1, 1], 2) == 2          # [1,1] twice
     assert subarray_sum([1, 2, 3], 3) == 2          # [1,2] and [3]
@@ -39,4 +65,5 @@ if __name__ == "__main__":
     assert subarray_sum([], 0) == 0                 # empty input
     assert subarray_sum([3, 4, 7, 2, -3, 1, 4, 2], 7) == 4  # includes negatives
     assert subarray_sum([0, 0, 0], 0) == 6          # every subarray sums to 0
+    scenario_demo()
     print("Prefix Sum Applications: all asserts passed")

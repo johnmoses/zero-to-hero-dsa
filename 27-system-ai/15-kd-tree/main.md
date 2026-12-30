@@ -1,6 +1,13 @@
 # k-d Tree
 `TIER: 1` · **Pattern:** Spatial partitioning with pruning ·
 **Tags:** Geometry, Tree, Nearest Neighbor
+## A real-world problem
+A delivery app has **5,000 stores** and must find the one nearest to each customer's location.
+**Obvious approach:** measure the distance to every store: **5,000 distances per request**.
+**Why it breaks:** stores on the other side of the city cannot be the nearest, yet they are measured too.
+**The tool:** a k-d tree splits the map at the median, one axis at a time. A query goes to the customer's side first and visits the far side only if the splitting line is closer than the best store found. That is about **19 nodes per request**. This only works in low dimensions; with hundreds of dimensions use IVF or HNSW.
+**Same idea elsewhere:** nearest hospital or charger, collision detection in games, range queries on map data, spatial joins in databases.
+`python main.py` prints the measured numbers.
 ## Problem
 Given `n` points and a query point, return the nearest stored point.
 **Example**

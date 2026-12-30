@@ -2,6 +2,9 @@
 Consistent Hashing — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
+SCENARIO:    A vector index is split across 4 servers by `hash(key) % 4`. Adding a fifth server
+             changes the modulus, so about 80% of all keys move to a different server and must be
+             copied. On a hash ring, only the keys the new server takes over (about 20%) move.
 PATTERN:     Hash ring — place both keys and servers on a circle; a key belongs to the next
              server clockwise. Adding or removing a server moves only a small share of keys.
 WHEN TO USE: you spread keys across machines that come and go. Signal words: "shard a vector
@@ -58,6 +61,20 @@ class HashRing:
         return self.owner[self.points[idx]]
 
 
+def scenario_demo():
+    """Real-world scenario: add a fifth server to a four-server index."""
+    keys = [f"key-{i}" for i in range(10_000)]
+
+    naive_moved = sum(stable_hash(k) % 4 != stable_hash(k) % 5 for k in keys)   # obvious approach: hash modulo N
+    ring = HashRing(["n1", "n2", "n3", "n4"])
+    before = {k: ring.get_node(k) for k in keys}
+    ring.add_node("n5")
+    ring_moved = sum(before[k] != ring.get_node(k) for k in keys)
+    assert naive_moved > 0.7 * len(keys) and ring_moved < 0.35 * len(keys)
+    print(f"measured: modulo moved {naive_moved:,} of {len(keys):,} keys | hash ring moved {ring_moved:,}")
+    return {"keys": len(keys), "naive": naive_moved, "pattern": ring_moved}
+
+
 if __name__ == "__main__":
     keys = [f"key-{i}" for i in range(10_000)]
     nodes = ["n1", "n2", "n3", "n4"]
@@ -90,4 +107,5 @@ if __name__ == "__main__":
     # Wrap-around works for any key, including one that hashes past the last point.
     assert ring.get_node("zzz-wrap") in nodes
 
+    scenario_demo()
     print("Consistent Hashing: all asserts passed")

@@ -2,6 +2,13 @@
 
 `TIER: 1` · **Pattern:** DFS / Backtracking · **Tags:** Graph, Recursion
 
+## A real-world problem
+A system has **2,000 services** in a dependency chain. Service 0 fails. Which services are affected, directly or through a chain of dependencies?
+**Obvious approach:** keep re-scanning the whole dependency list, marking any service whose dependency is already marked, until a full pass changes nothing. That is **3,998,000 checks**, because a long chain needs about one pass per link.
+**Why it breaks:** each pass discovers only one more link when the list happens to be in an unlucky order, and every pass rescans edges that were already used.
+**The tool:** depth-first search follows a dependency as far as it goes, marks each service when first reached, and never revisits it. That is **3,999 visits**: each service and each dependency once.
+**Same idea elsewhere:** finding everything reachable from a compromised host, detecting connected regions in an image, exploring every state of a puzzle, crawling a website.
+`python main.py` prints the measured numbers.
 ## Problem
 
 Return the order DFS visits nodes from `start` (neighbors taken in list order).

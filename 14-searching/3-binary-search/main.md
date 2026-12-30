@@ -2,7 +2,7 @@
 
 `TIER: 1` · **Pattern:** Binary Search on Index · **Tags:** Array, Binary Search
 
-## The engine (real-world problem)
+## A real-world problem
 An orders table holds **1,000,000 sorted order ids**. A support tool must check whether one
 id exists.
 **Obvious approach:** scan from the start. For an id that is not there, that reads all

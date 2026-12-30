@@ -1,6 +1,10 @@
 """
 1D DP Patterns (Climbing Stairs) — rebuild-it-cold walkthrough.
 
+SCENARIO:    A flooring company counts the ways to tile a 2 x n strip with 1 x 2 tiles (each
+             new column is either one vertical tile or two stacked horizontal ones). The obvious
+             recursion re-solves the same smaller strips again and again, so the work roughly
+             doubles with every extra column; a table that solves each size once does n steps.
 PATTERN:     1D Dynamic Programming — define dp[i] as the answer for subproblem i,
              write a recurrence linking it to EARLIER entries, fill left to right.
 WHEN TO USE: count ways / min cost along a 1-D sequence where each state depends on a
@@ -26,10 +30,30 @@ def climb_stairs(n):
     return dp[n]
 
 
+def scenario_demo():
+    """Real-world scenario: count the ways to tile a 2 x 30 floor strip."""
+    n = 30
+    calls = {"count": 0}
+
+    def ways_recursive(k):                                   # obvious approach: recurse on both smaller strips
+        calls["count"] += 1
+        if k <= 2:
+            return k
+        return ways_recursive(k - 1) + ways_recursive(k - 2)
+
+    answer = ways_recursive(n)
+    assert climb_stairs(n) == answer == 1_346_269            # same answer
+    table_steps = n
+    assert calls["count"] > 10_000 * table_steps // 10
+    print(f"measured: recursive calls = {calls['count']:,} | table steps = {table_steps}")
+    return {"n": n, "ways": answer, "naive": calls["count"], "pattern": table_steps}
+
+
 if __name__ == "__main__":
     assert climb_stairs(1) == 1
     assert climb_stairs(2) == 2
     assert climb_stairs(3) == 3
     assert climb_stairs(5) == 8
     assert climb_stairs(10) == 89
+    scenario_demo()
     print("1D DP Patterns: all asserts passed")

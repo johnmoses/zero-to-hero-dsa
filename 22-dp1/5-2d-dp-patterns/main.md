@@ -2,6 +2,13 @@
 
 `TIER: 1` · **Pattern:** 2D Dynamic Programming · **Tags:** DP, String
 
+## A real-world problem
+A diff tool compares two versions of a **11-line** file. How many lines do they share in the same order? Here: **2**.
+**Obvious approach:** try every way to keep or drop lines, recursively. That makes **536,852 calls** for only 11 lines, and each extra line multiplies the work by about 3 or 4.
+**Why it breaks:** the same pair of file positions is reached by many different paths, and each path solves it again.
+**The tool:** a table where cell (i, j) holds the answer for the first i lines of one version and the first j of the other. A match extends the diagonal, a mismatch takes the better neighbor. That is **144 cells**, one per pair, which grows with the product of the two lengths, not exponentially.
+**Same idea elsewhere:** diff and merge tools, DNA sequence alignment, plagiarism detection, version history comparisons.
+`python main.py` prints the measured numbers.
 ## Problem
 
 Length of the longest subsequence common to `text1` and `text2` (keep relative

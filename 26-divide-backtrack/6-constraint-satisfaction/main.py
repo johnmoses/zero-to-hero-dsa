@@ -1,6 +1,10 @@
 """
 Constraint Satisfaction (Sudoku Solver) — rebuild-it-cold walkthrough.
 
+SCENARIO:    A timetabling tool fills a 9 x 9 grid where each row, column, and 3 x 3 block must
+             hold the digits 1 to 9 once (Sudoku). With 51 empty cells there are 9^51 possible
+             fillings, so brute force cannot finish. Checking each digit against its row, column,
+             and block before placing it prunes almost all of them.
 PATTERN:     Backtracking specialized to CSP — fill one variable (empty cell) at a
              time with a value that satisfies all constraints, recurse, and undo if
              the branch dead-ends. Same choose/explore/un-choose skeleton as N-Queens.
@@ -60,6 +64,41 @@ def _is_solved(board):
     return True
 
 
+def scenario_demo():
+    """Real-world scenario: solve a Sudoku grid with 51 empty cells."""
+    puzzle = [
+        [5, 3, 0, 0, 7, 0, 0, 0, 0],
+        [6, 0, 0, 1, 9, 5, 0, 0, 0],
+        [0, 9, 8, 0, 0, 0, 0, 6, 0],
+        [8, 0, 0, 0, 6, 0, 0, 0, 3],
+        [4, 0, 0, 8, 0, 3, 0, 0, 1],
+        [7, 0, 0, 0, 2, 0, 0, 0, 6],
+        [0, 6, 0, 0, 0, 0, 2, 8, 0],
+        [0, 0, 0, 4, 1, 9, 0, 0, 5],
+        [0, 0, 0, 0, 8, 0, 0, 7, 9],
+    ]
+    board = [row[:] for row in puzzle]
+    empties = sum(row.count(0) for row in board)
+
+    checks = {"count": 0}
+    real_is_valid = is_valid
+
+    def counting_is_valid(*args):
+        checks["count"] += 1
+        return real_is_valid(*args)
+
+    globals()["is_valid"] = counting_is_valid                # solve_sudoku looks up is_valid at call time
+    try:
+        assert solve_sudoku(board) is True
+    finally:
+        globals()["is_valid"] = real_is_valid
+    assert _is_solved(board)
+    assert all(puzzle[r][c] in (0, board[r][c]) for r in range(9) for c in range(9))   # givens are kept
+    brute_force_exponent = len(str(9 ** empties)) - 1        # computed, not run: brute force could never finish
+    print(f"measured: empty cells = {empties} | brute-force fillings ~ 10^{brute_force_exponent} (computed) | digit checks made = {checks['count']:,}")
+    return {"empties": empties, "naive_exp": brute_force_exponent, "pattern": checks["count"]}
+
+
 if __name__ == "__main__":
     puzzle = [
         [5, 3, 0, 0, 7, 0, 0, 0, 0],
@@ -91,4 +130,5 @@ if __name__ == "__main__":
     bad[1][0] = 5
     assert solve_sudoku(bad) is False
 
+    scenario_demo()
     print("Constraint Satisfaction (Sudoku): all asserts passed")

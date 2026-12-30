@@ -2,6 +2,10 @@
 Dynamic Batching — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
+SCENARIO:    A GPU model call costs a fixed 20 ms plus 1 ms per item (an assumed cost model;
+             measure your own). Serving 1,000 requests one at a time takes 21,000 ms of GPU time.
+             Grouping requests that arrive within a few milliseconds shares the fixed cost, at
+             the price of a bounded wait.
 PATTERN:     Size-or-timeout batching — hold requests briefly, then run them together when the
              batch is full OR the oldest request has waited long enough.
 WHEN TO USE: each call has a high fixed cost that a batch shares. Signal words: "GPU inference
@@ -61,6 +65,22 @@ def length_aware_batches(lengths, max_batch):
     return [order[i:i + max_batch] for i in range(0, len(order), max_batch)]
 
 
+def scenario_demo():
+    """Real-world scenario: batch 1,000 inference requests that arrive over one second."""
+    import random
+    rng = random.Random(35)
+    arrivals = sorted(rng.uniform(0, 1000) for _ in range(1000))     # ~1 request per millisecond
+    fixed_ms, per_item_ms = 20.0, 1.0                                # assumed cost model
+
+    one_at_a_time = len(arrivals) * (fixed_ms + per_item_ms)         # obvious approach: one call per request
+    batches = form_batches(arrivals, max_batch=16, max_wait_ms=5)
+    batched = sum(fixed_ms + per_item_ms * len(members) for _, members in batches)
+    worst_wait = max(flush - arrivals[i] for flush, members in batches for i in members)
+    assert worst_wait <= 5 + 1e-9 and batched < one_at_a_time / 4
+    print(f"measured: one at a time = {one_at_a_time:,.0f} ms GPU time | batched = {batched:,.0f} ms in {len(batches)} calls | worst wait = {worst_wait:.1f} ms")
+    return {"n": len(arrivals), "naive": round(one_at_a_time), "pattern": round(batched), "calls": len(batches), "wait": f"{worst_wait:.1f}"}
+
+
 if __name__ == "__main__":
     # Worked example from the docstring: time trigger flushes small batches.
     got = form_batches([0, 2, 3, 20, 21], max_batch=4, max_wait_ms=5)
@@ -88,4 +108,5 @@ if __name__ == "__main__":
     by_length = length_aware_batches(lengths, max_batch=4)
     assert padding_waste(lengths, by_length) < padding_waste(lengths, by_arrival)
 
+    scenario_demo()
     print("Dynamic Batching: all asserts passed")

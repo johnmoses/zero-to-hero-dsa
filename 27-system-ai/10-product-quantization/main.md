@@ -1,6 +1,13 @@
 # Product Quantization
 `TIER: 1` · **Pattern:** Lossy compression with lookup tables ·
 **Tags:** Vector Search, Compression, ANN
+## A real-world problem
+A vector database stores **16-dimensional** float vectors. At 100 million vectors, memory is the limit.
+**Obvious approach:** store each vector as float32. That is **64 bytes per vector**, 6.4 GB for 100 million.
+**Why it breaks:** the exact floats are more precision than a nearest-neighbor ranking needs, and every distance reads all of them.
+**The tool:** split each vector into 8 pieces and store only the id of the nearest centroid of each piece: **6 bytes per vector**, **10x smaller**. Distances come from small lookup tables. PQ alone keeps about **73%** of the true neighbors. Re-ranking a shortlist of 100 with the exact vectors raises that to **100%** in our run.
+**Same idea elsewhere:** FAISS IndexIVFPQ, ScaNN, the compressed tier of most vector databases, compressing embeddings for on-device search.
+`python main.py` prints the measured numbers.
 ## Problem
 Store `d`-dimensional float vectors in a few bytes each while still ranking nearest
 neighbors well.

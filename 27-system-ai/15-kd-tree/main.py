@@ -2,6 +2,9 @@
 k-d Tree (spatial index) — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
+SCENARIO:    A delivery app finds the nearest of 5,000 stores to a customer. Measuring the
+             distance to every store costs 5,000 computations per request; a k-d tree discards
+             whole regions of the map and checks a few dozen stores.
 PATTERN:     Spatial partitioning with pruning — split space by one coordinate at a time, and
              skip whole regions that cannot contain anything closer than the best found so far.
 WHEN TO USE: nearest-neighbor or range queries over low-dimensional points (about 2 to 10
@@ -66,6 +69,23 @@ def nearest(root, query):
     return best["point"], best["visited"]
 
 
+def scenario_demo():
+    """Real-world scenario: find the nearest store among 5,000."""
+    rng = random.Random(34)
+    stores = [(rng.random() * 100, rng.random() * 100) for _ in range(5000)]
+    tree = build(stores)
+    visited_total, queries = 0, 200
+    for _ in range(queries):
+        customer = (rng.random() * 100, rng.random() * 100)
+        found, visited = nearest(tree, customer)
+        assert found == min(stores, key=lambda s: squared_distance(customer, s))   # same answer
+        visited_total += visited
+    per_query = visited_total / queries
+    assert per_query < 0.05 * len(stores)
+    print(f"measured: scan = {len(stores):,} distances/query | k-d tree = {per_query:,.0f} nodes/query")
+    return {"n": len(stores), "naive": len(stores), "pattern": round(per_query)}
+
+
 if __name__ == "__main__":
     # The worked example from the docstring.
     pts = [(2, 3), (5, 4), (9, 6), (4, 7), (8, 1), (7, 2)]
@@ -96,4 +116,5 @@ if __name__ == "__main__":
     # In 20D pruning mostly fails and it touches most of them.
     assert high > 0.5 * n, high
 
+    scenario_demo()
     print("k-d Tree: all asserts passed")

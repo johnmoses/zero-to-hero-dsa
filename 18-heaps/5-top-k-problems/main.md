@@ -2,7 +2,7 @@
 
 `TIER: 1` · **Pattern:** Heap / Top-K · **Tags:** Heap, Priority Queue
 
-## The engine (real-world problem)
+## A real-world problem
 A service handled **50,000 requests** this hour. The on-call dashboard shows the **10
 slowest**. Search teams show the "trending" 10 queries in the same way.
 **Obvious approach:** sort all 50,000 values and take the last 10. That cost about

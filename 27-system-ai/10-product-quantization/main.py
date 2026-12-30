@@ -2,6 +2,9 @@
 Product Quantization (PQ) — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
+SCENARIO:    A vector database stores 100 million 16-dimensional float vectors. As float32 that
+             is 6.4 GB; as 6-byte product-quantization codes it is 600 MB, at the price of
+             approximate distances that an exact re-rank of a short list mostly repairs.
 PATTERN:     Lossy compression with lookup tables — split each vector into pieces, replace
              each piece by the id of its nearest codebook entry, and compute distances
              from small precomputed tables instead of from the full vectors.
@@ -104,6 +107,33 @@ def recall(found, truth):
     return len(set(found) & set(truth)) / len(truth)
 
 
+def scenario_demo():
+    """Real-world scenario: store vectors in about a tenth of the memory."""
+    rng = random.Random(7)
+    dim, n = 16, 1000
+    centers = [[rng.uniform(0, 10) for _ in range(dim)] for _ in range(16)]
+    vectors = [[x + rng.gauss(0, 1.0) for x in rng.choice(centers)] for _ in range(n)]
+    queries = [[x + rng.gauss(0, 1.0) for x in rng.choice(centers)] for _ in range(20)]
+    pq = ProductQuantizer(dim=dim, num_subspaces=8, centroids_per_subspace=64)
+    pq.train(vectors, iterations=4)
+    codes = [pq.encode(v) for v in vectors]
+
+    raw_bytes = dim * 4                                      # obvious approach: float32 per dimension
+    code_bytes = pq.m * (pq.ksub - 1).bit_length() // 8
+    truth = [sorted(range(n), key=lambda i: squared_distance(q, vectors[i]))[:10] for q in queries]
+    pq_recall = sum(recall(pq.search(q, codes, 10), t) for q, t in zip(queries, truth)) / len(queries)
+
+    def rerank(q):
+        shortlist = pq.search(q, codes, 100)
+        return sorted(shortlist, key=lambda i: squared_distance(q, vectors[i]))[:10]
+
+    rerank_recall = sum(recall(rerank(q), t) for q, t in zip(queries, truth)) / len(queries)
+    assert raw_bytes // code_bytes >= 10 and rerank_recall > pq_recall
+    print(f"measured: {raw_bytes} B -> {code_bytes} B per vector | recall PQ only = {pq_recall:.0%}, with exact re-rank = {rerank_recall:.0%}")
+    return {"raw": raw_bytes, "naive": raw_bytes, "pattern": code_bytes, "ratio": raw_bytes // code_bytes,
+            "pq_recall": f"{pq_recall:.0%}", "rerank_recall": f"{rerank_recall:.0%}"}
+
+
 if __name__ == "__main__":
     rng = random.Random(7)
     dim, n = 16, 2000
@@ -144,4 +174,5 @@ if __name__ == "__main__":
     rerank_recall = sum(recall(search_with_rerank(qq), t) for qq, t in zip(queries, truth)) / len(queries)
     assert rerank_recall > pq_recall and rerank_recall > 0.95, (pq_recall, rerank_recall)
 
+    scenario_demo()
     print("Product Quantization: all asserts passed")

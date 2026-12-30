@@ -1,7 +1,7 @@
 """
 Top-K Elements — rebuild-it-cold walkthrough.
 
-ENGINE:      A service handled 50,000 requests this hour. Show the 10 slowest, or the 10
+SCENARIO:    A service handled 50,000 requests this hour. Show the 10 slowest, or the 10
              most-searched queries ("trending"). Sorting everything costs about n log n
              comparisons and holds all n values; a size-k heap makes about one comparison
              per item and never holds more than k.
@@ -61,8 +61,8 @@ def top_k_frequent(items, k):
     return [item for _, item in reversed(top)]          # most frequent first
 
 
-def engine_demo():
-    """The real-world engine: the 10 slowest requests out of 50,000."""
+def scenario_demo():
+    """Real-world scenario: the 10 slowest requests out of 50,000."""
     import random
     rng = random.Random(4)
     latencies_ms = [rng.randint(1, 10_000) for _ in range(50_000)]
@@ -77,7 +77,7 @@ def engine_demo():
 
     assert [c.value for c in by_sorting] == [c.value for c in by_heap]   # same answer
     assert sort_comparisons > 5 * heap_comparisons, (sort_comparisons, heap_comparisons)
-    print(f"engine: sort-everything comparisons = {sort_comparisons:,} | "
+    print(f"measured: sort-everything comparisons = {sort_comparisons:,} | "
           f"size-10 heap comparisons = {heap_comparisons:,}")
 
     # Variation: trending searches. The heap never holds more than k=2 candidates.
@@ -92,5 +92,5 @@ if __name__ == "__main__":
     assert find_top_k_elements([4, 4, 4], 2) == [4, 4]         # duplicates kept
     assert find_top_k_elements([1, 2], 0) == []               # k == 0
     assert find_top_k_elements([-5, -1, -3], 2) == [-3, -1]    # negatives
-    engine_demo()
+    scenario_demo()
     print("Top-K Elements: all asserts passed")
