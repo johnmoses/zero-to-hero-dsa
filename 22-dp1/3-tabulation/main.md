@@ -1,5 +1,10 @@
 # Tabulation
+`TIER: 2` · Reference
 
+## Where you meet this
+Instead of recursing and caching, fill a table from the smallest case up. For `fib(40)` that is about 40 additions, and no recursion depth to worry about.
+**Why it matters:** Bottom-up DP replaces the call stack with a loop and a table.
+**Next:** [1D DP patterns](../4-1d-dp-patterns).
 ## Introduction
 
 Tabulation is a dynamic programming technique that solves problems in a bottom-up manner by iteratively filling a table (usually an array or matrix) based on previously computed values. It avoids recursion and builds the solution by solving all subproblems beginning from the smallest.

@@ -1,5 +1,10 @@
 # Efficient Sorting Algorithms
+`TIER: 2` · Reference
 
+## Where you meet this
+Merge sort splits the list, sorts each half, and merges them. It makes about n log2 n comparisons: roughly 20 million for 1,000,000 records, against about 500 billion for a quadratic sort.
+**Why it matters:** Dividing the work is what turns n squared into n log n.
+**Next:** [Divide and conquer](../../26-divide-backtrack/2-divide-and-conquer).
 ## Introduction
 Efficient sorting algorithms include Merge Sort, Quick Sort, and Heap Sort, employing divide-and-conquer or data structure techniques.
 

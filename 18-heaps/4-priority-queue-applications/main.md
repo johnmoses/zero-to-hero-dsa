@@ -1,5 +1,10 @@
 # Priority Queue Applications
+`TIER: 2` · Reference
 
+## Where you meet this
+A ride-hailing app matches the nearest driver, a router sends urgent packets first, and heap sort orders data by repeatedly taking the top of a heap.
+**Why it matters:** Whenever a program repeatedly asks for the smallest or largest item, a priority queue is the answer.
+**Next:** [Top-k](../5-top-k-problems).
 ## Introduction
 Priority queues use heap structures to manage ordered elements allowing fast access to the highest or lowest priority item.
 

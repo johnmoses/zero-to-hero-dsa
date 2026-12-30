@@ -1,5 +1,10 @@
 # Memoization
+`TIER: 2` · Reference
 
+## Where you meet this
+Computing `fib(40)` by plain recursion makes over 300 million calls, because it recomputes the same smaller values again and again. Memoization stores each result the first time, so each value is computed once.
+**Why it matters:** Caching the answer to a repeated subproblem is the core of top-down DP.
+**Next:** [Tabulation](../3-tabulation).
 ## Introduction
 
 Memoization is an optimization technique used in dynamic programming to speed up recursive algorithms by storing the results of expensive function calls and reusing those results when the same inputs occur again.

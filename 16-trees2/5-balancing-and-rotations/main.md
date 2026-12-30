@@ -1,5 +1,10 @@
 # Balancing and Rotations in Trees
+`TIER: 2` · Reference
 
+## Where you meet this
+A rotation changes which node is the root of a small piece of the tree without changing the sorted order. It is the repair step behind AVL trees and behind the ordered maps in many standard libraries.
+**Why it matters:** A rotation is local and cheap, which is why balanced trees stay fast.
+**Next:** [Tries](../../17-trees3/2-trie-structure).
 ## Introduction
 Balancing trees like AVL and Red-Black involves tree rotations: operations that restructure nodes locally to restore balance.
 

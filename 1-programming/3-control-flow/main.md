@@ -1,5 +1,10 @@
 # Control Flow
+`TIER: 2` · Reference
 
+## Where you meet this
+A spam filter looks at each of 10 million messages and decides whether to block it, flag it for review, or deliver it. Every decision is a condition, and every pass over the messages is a loop.
+**Why it matters:** How loops nest decides whether a job takes minutes or days. That is the question Big O answers later.
+**Next:** [Functions and recursion](../4-functions-and-recursion).
 ## Introduction
 Control flow directs the order in which instructions in a program are executed, allowing the program to make decisions and repeat actions.
 

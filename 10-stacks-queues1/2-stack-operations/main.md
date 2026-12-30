@@ -1,5 +1,10 @@
 # Stack Operations
+`TIER: 2` · Reference
 
+## Where you meet this
+The undo button in a document keeps each change on a stack. The most recent change is on top, so one pop reverts it.
+**Why it matters:** A stack gives you the newest item in constant time.
+**Next:** [Queue operations](../3-queue-operations).
 ## Introduction
 Stacks support fundamental operations such as push, pop, peek (top), and isEmpty.
 

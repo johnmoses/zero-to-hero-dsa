@@ -1,5 +1,10 @@
 # Advanced String Algorithms
+`TIER: 2` · Reference
 
+## Where you meet this
+Searching a 1 GB log for a long pattern such as `ERROR: connection reset` with the simple method can re-compare the same characters many times. KMP precomputes a table (`compute_lps`) so the text pointer never moves backward, giving O(n + m).
+**Why it matters:** Preprocessing the pattern is what removes the repeated work.
+**Next:** [Tries](../../17-trees3/2-trie-structure), for many patterns at once.
 ## Introduction
 
 Advanced string algorithms provide efficient solutions for pattern matching, substring search, and string preprocessing. These algorithms are essential for fast text processing in applications like search engines, DNA sequencing, and text editors.

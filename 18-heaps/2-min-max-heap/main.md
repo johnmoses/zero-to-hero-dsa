@@ -1,5 +1,10 @@
 # Min and Max Heaps
+`TIER: 2` · Reference
 
+## Where you meet this
+A hospital triage list always needs the most urgent patient next. A min-heap keeps the smallest value on top and a max-heap the largest, and reading the top is O(1).
+**Why it matters:** A heap does not keep everything sorted. It only keeps the best item reachable.
+**Next:** [Heap operations](../3-heap-operations).
 ## Introduction
 Min heaps keep the smallest element at the root, max heaps keep the largest.
 

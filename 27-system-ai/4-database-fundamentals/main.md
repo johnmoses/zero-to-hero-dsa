@@ -1,5 +1,10 @@
 # Database Fundamentals
+`TIER: 2` · Reference
 
+## Where you meet this
+A user table must answer "find user 42" quickly. A primary key and an index make that a short lookup instead of a scan. The code creates an in-memory SQLite table of users.
+**Why it matters:** An index is a data structure (usually a balanced tree) that a database keeps for you.
+**Next:** [Balanced trees](../../16-trees2).
 ## Introduction
 
 Databases are structured systems for storing, managing, and retrieving data efficiently. Understanding database fundamentals is critical for designing persistent and scalable applications.

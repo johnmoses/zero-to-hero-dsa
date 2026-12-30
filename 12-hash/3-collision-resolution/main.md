@@ -1,5 +1,10 @@
 # Collision Resolution
+`TIER: 2` · Reference
 
+## Where you meet this
+Two different users hash to the same bucket. A table can keep a small list in each bucket (chaining, as in this topic's `HashMap`) or probe for the next free slot.
+**Why it matters:** Collisions are normal. How a table handles them sets its worst-case cost.
+**Next:** [Hash map operations](../4-hash-map-operations).
 ## Introduction
 Collisions occur when multiple keys hash to the same index. Collision resolution strategies ensure data integrity and efficient retrieval.
 

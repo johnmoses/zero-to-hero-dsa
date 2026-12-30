@@ -1,5 +1,10 @@
 # Matrix Operations
+`TIER: 2` · Reference
 
+## Where you meet this
+Combining two monthly sales tables is a matrix addition. Flipping a table so its columns become rows is a transpose. Both walk every cell once.
+**Why it matters:** Matrix operations cost one step per cell, so a 4,000 x 4,000 table is 16 million steps each.
+**Next:** [Matrix traversal and search](../4-matrix-traversal-and-search).
 ## Introduction
 This topic introduces common operations like addition, multiplication, and transposition of matrices.
 

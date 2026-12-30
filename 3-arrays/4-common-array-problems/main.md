@@ -1,5 +1,10 @@
 # Common Array Problems
+`TIER: 2` · Reference
 
+## Where you meet this
+A sorted array of 1,000,000 order ids can answer "is this id here?" in about 20 steps instead of up to 1,000,000. `binary_search` is the first example of using the order of the data to skip work.
+**Why it matters:** Structure in the data is what lets you do less than a full scan.
+**Next:** [Binary search](../../14-searching/3-binary-search).
 ## Introduction
 Arrays are involved in many classical algorithmic problems such as finding maximum/minimum, sorting, searching, and subarray challenges.
 

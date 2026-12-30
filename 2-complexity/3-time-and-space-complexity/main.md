@@ -1,5 +1,10 @@
 # Time and Space Complexity
+`TIER: 2` · Reference
 
+## Where you meet this
+A function that sums a list uses a few variables. A function that copies the list needs memory in proportion to the list. On a server or a phone with a memory limit, the second cost can matter as much as the running time. `sum_list` and `copy_list` show the two side by side.
+**Why it matters:** Many speed-ups buy time with memory, so you need to count both.
+**Next:** [Best, worst, and average cases](../4-best-worst-average-cases).
 ## Introduction
 Time complexity measures the duration an algorithm takes to run, while space complexity measures the memory it needs.
 

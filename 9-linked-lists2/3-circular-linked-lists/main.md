@@ -1,5 +1,10 @@
 # Circular Linked Lists
+`TIER: 2` · Reference
 
+## Where you meet this
+A round-robin scheduler gives each job a turn and then starts over. A circular list has no end: the last node points back to the first.
+**Why it matters:** Traversal needs a different stopping rule, because `node is None` never happens.
+**Next:** [Cycle detection](../4-cycle-detection).
 ## Introduction
 Circular linked lists are linked lists where the last node points back to the first node, forming a circle.
 

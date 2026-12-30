@@ -1,5 +1,10 @@
 # Matrix Basics
+`TIER: 2` · Reference
 
+## Where you meet this
+A game board, a spreadsheet, and an image are all grids. Rows and columns index into a 2D array, and an identity matrix (ones on the diagonal, zeros elsewhere) is the "change nothing" transformation used in graphics and linear algebra.
+**Why it matters:** Most grid code is careful row and column index arithmetic.
+**Next:** [Matrix operations](../3-matrix-operations).
 ## Introduction
 This topic covers basic properties and representation of matrices.
 

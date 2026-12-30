@@ -1,5 +1,10 @@
 # Caching Strategies
+`TIER: 2` · Reference
 
+## Where you meet this
+A product page asks the database for the same popular items thousands of times a minute. A cache keeps recent results in memory. `LRUCache` removes the least recently used item when it is full.
+**Why it matters:** A cache's eviction rule decides which requests stay fast.
+**Next:** [Bloom filter](../8-bloom-filter) and [token bucket](../17-token-bucket).
 ## Introduction
 
 Caching is a technique to store frequently accessed data closer to the client to reduce latency and improve system performance. Effective caching strategies are essential for scalable, high-performance systems.

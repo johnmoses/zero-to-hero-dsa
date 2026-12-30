@@ -1,5 +1,10 @@
 # Real World Applications of Systems and AI
+`TIER: 2` · Reference
 
+## Where you meet this
+A streaming site recommends shows by finding users with similar ratings. `cosine_similarity` measures how closely two rating vectors point the same way, and `recommend` averages what similar users liked.
+**Why it matters:** Similarity search over vectors is the same problem as the vector indexes later in this chapter.
+**Next:** [IVF index](../9-ivf-index) and [HNSW](../11-hnsw).
 ## Introduction
 
 This topic explores how system design principles and AI technologies integrate to solve practical, large-scale problems. Real-world applications showcase the synergy between scalable architectures and intelligent algorithms.

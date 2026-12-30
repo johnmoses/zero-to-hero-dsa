@@ -1,5 +1,10 @@
 # Array Types
+`TIER: 2` · Reference
 
+## Where you meet this
+A photo editor stores 12 million pixel values in one compact block of memory. A to-do list that keeps growing uses a dynamic array that sometimes has to reallocate and copy. The kind of array decides how much memory it uses and what "append" really costs.
+**Why it matters:** Knowing the kind of array you have tells you which operations are cheap.
+**Next:** [Array operations](../3-array-operations).
 ## Introduction
 Arrays come in different variations designed for specific use cases, including one-dimensional, multi-dimensional, and dynamic arrays.
 

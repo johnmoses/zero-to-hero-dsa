@@ -1,5 +1,10 @@
 # Problem Applications of Advanced Stacks and Queues
+`TIER: 2` · Reference
 
+## Where you meet this
+A histogram of daily page views: what is the largest rectangle that fits under the bars? `largest_rectangle_area` uses the same stack idea as "next greater element".
+**Why it matters:** Once you see the pattern in one problem, it reappears in many.
+**Next:** [Monotonic stacks](../2-monotonic-stacks).
 ## Introduction
 Advanced stacks and queues solve complex algorithmic problems, including sliding window maxima, histogram largest rectangle, and stock span.
 

@@ -1,5 +1,10 @@
 # Matrix Problems
+`TIER: 2` · Reference
 
+## Where you meet this
+Rotating a 4,000 x 4,000 photo by writing into a second copy needs 16 million extra cells. The three rotations here all work in place, using swaps only.
+**Why it matters:** In-place methods trade a little cleverness for no extra memory.
+**Next:** [Dynamic programming on grids](../6-dp-and-linear-algebra-applications).
 ## Introduction
 Matrix problems involve applying matrix operations and traversal techniques to solve classical and advanced challenges.
 

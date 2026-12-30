@@ -1,5 +1,10 @@
 # Mutable vs Immutable Strings
+`TIER: 2` · Reference
 
+## Where you meet this
+In Python, `text.replace("h", "j")` returns a new string and leaves `text` unchanged. Building a very long string by adding one piece at a time can copy the string at every step. Collecting the pieces in a list and joining them once avoids that.
+**Why it matters:** Whether a value can change in place affects both correctness and cost.
+**Next:** [Two pointers and sliding windows](../../5-two-pointers).
 ## Introduction
 Strings can be mutable or immutable depending on the programming language. This affects how strings can be modified after creation.
 

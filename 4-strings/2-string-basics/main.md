@@ -1,5 +1,10 @@
 # String Basics
+`TIER: 2` · Reference
 
+## Where you meet this
+A login form trims spaces, lowercases the email address, and checks that it contains an "@". Slicing, changing case, and testing membership are the string operations you use every day.
+**Why it matters:** Strings behave like arrays of characters, so index and slice rules carry over from arrays.
+**Next:** [String searching](../3-string-searching).
 ## Introduction
 This topic introduces basic string concepts including creation, length, indexing, and common operations.
 

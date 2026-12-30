@@ -1,5 +1,10 @@
 # Array Operations
+`TIER: 2` · Reference
 
+## Where you meet this
+A text editor keeps the lines of a file in an array. Adding a line at the end is cheap. Inserting at the top shifts every other line down by one. Which operation you do most decides whether an array is the right structure.
+**Why it matters:** Insertions and deletions in the middle cost O(n), because every later element moves.
+**Next:** [Linked lists](../../8-linked-lists1), which make the opposite trade.
 ## Introduction
 Array operations include common tasks like traversal, insertion, deletion, searching, and updating elements.
 

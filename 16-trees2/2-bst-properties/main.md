@@ -1,5 +1,10 @@
 # Binary Search Tree (BST) Properties
+`TIER: 2` · Reference
 
+## Where you meet this
+A dictionary app keeps words in a tree where everything to the left of a node sorts before it and everything to the right sorts after it. That rule lets a lookup skip half of the tree at every step, but only if it holds everywhere, which `is_bst` verifies.
+**Why it matters:** The BST rule is about whole subtrees, not just a node and its two children.
+**Next:** [AVL trees](../3-avl-tree).
 ## Introduction
 BSTs maintain ordered structure properties allowing efficient searching, insertion, and deletion.
 

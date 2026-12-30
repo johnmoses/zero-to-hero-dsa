@@ -1,7 +1,12 @@
 # 4 Linked List Problems
+`TIER: 2` · Reference
 
 # Linked List Problems
 
+## Where you meet this
+Reversing a 100,000-song playlist in place, without a second copy, is a pointer problem: each node's `next` must be flipped without losing the rest of the list.
+**Why it matters:** Pointer problems are about the order in which you save, flip, and advance references.
+**Next:** [In-place reversal](../../9-linked-lists2/5-complex-manipulations).
 ## Introduction
 This topic explores common linked list problems involving traversal, insertion, deletion, cycle detection, and reversal.
 

@@ -1,5 +1,10 @@
 # System Design Basics
+`TIER: 2` · Reference
 
+## Where you meet this
+A shop's website gets 100 times more visitors on a sale day. A load balancer spreads requests over several servers so none is overwhelmed. `LoadBalancer` shows the simplest policy, round robin.
+**Why it matters:** Systems scale by spreading work, and every spreading rule needs a data structure.
+**Next:** [Consistent hashing](../18-consistent-hashing).
 ## Introduction
 
 System design is the process of defining the architecture, modules, interfaces, and data for a system to satisfy specified requirements. It is crucial for building scalable, maintainable, and reliable software systems.

@@ -1,5 +1,10 @@
 # Introduction to Big O Notation
+`TIER: 2` · Reference
 
+## Where you meet this
+A report that takes 2 seconds on 1,000 rows can take 200 seconds on 10,000 rows if it compares every row with every other row. The constant, linear, and quadratic examples here show how the work grows with the input.
+**Why it matters:** Big O is the shorthand for that growth, and it is how you compare two solutions before running either.
+**Next:** [Complexity analysis](../../2-complexity).
 ## Introduction
 Big O notation describes how the performance of an algorithm changes with input size. It helps analyze time and space complexity.
 

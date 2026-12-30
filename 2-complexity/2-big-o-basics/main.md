@@ -1,5 +1,10 @@
 # Big O Basics
+`TIER: 2` · Reference
 
+## Where you meet this
+Checking all 1,000,000 sorted order ids one by one takes up to 1,000,000 steps. Binary search takes about 20. The growth rates here, from constant to factorial, are the vocabulary for comparing those two.
+**Why it matters:** A faster growth rate beats a faster computer once the input is large enough.
+**Next:** [Time and space](../3-time-and-space-complexity).
 ## Introduction
 Big O notation describes the upper bound of an algorithm's running time or space requirement in terms of input size.
 

@@ -1,5 +1,10 @@
 # Best, Worst, and Average Case Complexity  
+`TIER: 2` · Reference
 
+## Where you meet this
+Looking for a name in an unsorted list: if it is first you stop after one check, and if it is missing you check every entry. A system sized only for the best case fails on the day it is needed. Best, worst, and average case describe the same code on different inputs.
+**Why it matters:** Plan for the worst case, and know what input causes it.
+**Next:** [Arrays](../../3-arrays).
 ## Introduction  
 Algorithms often have different performance depending on the input case: best, worst, and average.
 

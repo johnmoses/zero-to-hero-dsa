@@ -1,5 +1,10 @@
 # Graph Types
+`TIER: 2` · Reference
 
+## Where you meet this
+A road network has one-way streets (directed) and tolls (weighted). A friendship network is undirected and has no weights. The type of graph decides which algorithms apply.
+**Why it matters:** State direction, weights, and cycles before you pick an algorithm.
+**Next:** [Graph representations](../3-graph-representations).
 ## Introduction
 Graphs come in several types depending on directionality, weights, and cycles.
 

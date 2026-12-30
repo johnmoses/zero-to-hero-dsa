@@ -1,5 +1,10 @@
 # Sorting Algorithm Analysis
+`TIER: 2` · Reference
 
+## Where you meet this
+Choosing a sort means weighing running time, extra memory, and whether records with equal keys keep their original order (stability). This topic summarizes those trade-offs for the algorithms in the chapter.
+**Why it matters:** There is no best sort, only the best sort for your data and constraints.
+**Next:** [Custom comparators](../5-custom-comparators).
 ## Introduction
 Analyzing sorting algorithms involves studying their time complexity, space complexity, and stability.
 

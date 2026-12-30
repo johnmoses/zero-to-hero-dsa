@@ -1,5 +1,10 @@
 # Programming Essentials  
+`TIER: 2` · Reference
 
+## Where you meet this
+Every script in this repository has the same shape: functions that do the work, and a `main` block that runs them on sample input. Reading and running that shape comfortably makes every later topic easier to follow.
+**Why it matters:** You will rebuild many functions from a blank file, so the shape needs to be automatic.
+**Next:** [Complexity analysis](../../2-complexity).
 ## Introduction  
 Programming essentials include best practices and foundational skills essential to become an effective programmer.
 

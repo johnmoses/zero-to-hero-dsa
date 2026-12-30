@@ -1,5 +1,10 @@
 # Singly Linked List Structure
+`TIER: 2` · Reference
 
+## Where you meet this
+A music queue or an undo list grows and shrinks all the time. A linked list inserts or removes at a known node in constant time without shifting everything, at the price of having no direct access to the k-th element.
+**Why it matters:** Linked lists trade random access for cheap insertion and deletion.
+**Next:** [Fast and slow pointers](../3-fast-and-slow-pointers).
 ## Introduction
 A singly linked list is a collection of nodes arranged sequentially, where each node points to the next, ending with a null reference.
 

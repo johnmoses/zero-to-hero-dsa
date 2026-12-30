@@ -1,5 +1,10 @@
 # Cumulative Sums
+`TIER: 2` · Reference
 
+## Where you meet this
+A finance dashboard shows how many of the last 30 days had a positive balance. Keeping a running count answers "how many positive days up to day d" without recounting from the start each time.
+**Why it matters:** A running total turns many repeated questions into one pass of preparation.
+**Next:** [Difference arrays](../3-difference-arrays).
 ## Introduction
 Cumulative sums extend the prefix sum concept to multiple kinds of cumulative computations.
 

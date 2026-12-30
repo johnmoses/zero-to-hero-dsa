@@ -1,5 +1,10 @@
 # Hash Functions
+`TIER: 2` · Reference
 
+## Where you meet this
+A user id such as `alice@example.com` must become a bucket number in a table. A hash function turns any key into an integer. A poor one sends many keys to the same bucket and slows lookups.
+**Why it matters:** A good hash function is fast and spreads keys evenly.
+**Next:** [Collision resolution](../3-collision-resolution).
 ## Introduction
 Hash functions deterministically convert data (keys) into hash codes used to index hash tables.
 

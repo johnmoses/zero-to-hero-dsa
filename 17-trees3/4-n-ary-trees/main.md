@@ -1,5 +1,10 @@
 # N-ary Trees
+`TIER: 2` · Reference
 
+## Where you meet this
+A company org chart, a folder tree, and an HTML page are trees where a node can have any number of children. `level_order` lists them one level at a time.
+**Why it matters:** Replace the left and right fields with a list of children and the same traversals still work.
+**Next:** [Graphs](../../19-graphs1).
 ## Introduction
 N-ary trees are tree data structures where each node can have up to N children, generalizing binary trees that have at most two children.
 

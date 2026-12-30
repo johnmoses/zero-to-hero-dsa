@@ -1,5 +1,10 @@
 # Cycle Detection in Graphs
+`TIER: 2` · Reference
 
+## Where you meet this
+A package manager must reject "A needs B, B needs C, C needs A". Finding a cycle in the dependency graph tells you that no valid install order exists.
+**Why it matters:** Directed and undirected graphs need different cycle checks.
+**Next:** [Topological sorting](../4-topological-sorting).
 ## Introduction
 Cycle detection algorithms determine whether a given graph contains cycles—paths where a vertex can be revisited by traversing edges.
 

@@ -1,5 +1,10 @@
 # String Searching
+`TIER: 2` · Reference
 
+## Where you meet this
+A log viewer finds every line that contains "timeout". `find` returns the position of the match, or -1 when there is none. Under the call, the search compares the pattern against each position in the text.
+**Why it matters:** A simple search can re-compare the same characters many times on long inputs.
+**Next:** [Advanced string algorithms](../../25-adv-ds2/3-advanced-string-algorithms) (KMP).
 ## Introduction
 String searching involves finding occurrences of a substring within a larger string. It’s fundamental in text processing.
 

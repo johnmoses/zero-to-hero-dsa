@@ -1,5 +1,10 @@
 # Basic Sorting Algorithms
+`TIER: 2` · Reference
 
+## Where you meet this
+Bubble sort swaps neighbors that are out of order until nothing moves. It does about n(n-1)/2 comparisons, which is 1,999,000 for 2,000 records, so it is the baseline that better sorts beat.
+**Why it matters:** Simple does not mean cheap: quadratic sorts stop being practical quickly.
+**Next:** [Efficient sorting](../3-efficient-sorting).
 ## Introduction
 Basic sorting algorithms include simple, intuitive methods like Bubble Sort, Selection Sort, and Insertion Sort.
 

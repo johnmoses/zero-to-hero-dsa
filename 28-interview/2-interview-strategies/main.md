@@ -1,5 +1,10 @@
 # Interview Strategies
+`TIER: 2` · Reference
 
+## Where you meet this
+In an interview you meet a problem you have not seen. A fixed routine (clarify, try an example, state the obvious approach, improve it, code, test) keeps you moving when you are nervous.
+**Why it matters:** Communicating your reasoning is part of what is marked.
+**Next:** [Patterns and signal words](../../PATTERNS.md).
 ## Overview
 
 Effective interview strategies are essential to maximize your chances of success. This topic explores approaches to preparation, problem-solving, and communication that help you perform confidently and demonstrate your skills clearly during interviews.

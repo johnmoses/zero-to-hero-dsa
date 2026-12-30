@@ -1,5 +1,10 @@
 # Queue Operations
+`TIER: 2` · Reference
 
+## Where you meet this
+A print server handles jobs in the order they arrive. A queue is first in, first out: the oldest job leaves first.
+**Why it matters:** A queue gives you the oldest item in constant time, if it is built well (see the array and linked-list versions).
+**Next:** [Expression evaluation](../4-expression-evaluation).
 ## Introduction
 Queues support operations including enqueue, dequeue, front (peek), and isEmpty.
 
