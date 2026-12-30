@@ -1,7 +1,6 @@
 # Prefix Sum Applications (Subarray Sum Equals K)
 
 `TIER: 1` · **Pattern:** Prefix Sum + Hash Map · **Tags:** Array, Prefix Sum, Hash Table
-**See also:** [LeetCode 560 — Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/)
 
 ## Problem
 

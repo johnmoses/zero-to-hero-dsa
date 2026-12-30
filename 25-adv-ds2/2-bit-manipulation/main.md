@@ -1,7 +1,6 @@
 # Bit Manipulation (Count Set Bits)
 
 `TIER: 1` · **Pattern:** Bit Manipulation · **Tags:** Bit, Math
-**See also:** [LeetCode 191 — Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/)
 
 ## Problem
 

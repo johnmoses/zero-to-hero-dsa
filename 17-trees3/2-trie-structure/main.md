@@ -1,7 +1,6 @@
 # Trie (Prefix Tree)
 
 `TIER: 1` · **Pattern:** Trie / Prefix Tree · **Tags:** Tree, String
-**See also:** [LeetCode 208 — Implement Trie](https://leetcode.com/problems/implement-trie-prefix-tree/)
 
 ## Problem
 

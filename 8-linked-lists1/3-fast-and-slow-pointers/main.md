@@ -2,8 +2,6 @@
 
 `TIER: 1` · **Pattern:** Fast & Slow Pointers (canonical home) ·
 **Tags:** Linked List, Two Pointers
-**See also:** [LeetCode 876 — Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/),
-[LeetCode 141 — Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/)
 
 ## Problem
 

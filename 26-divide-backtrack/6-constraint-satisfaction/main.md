@@ -1,7 +1,6 @@
 # Constraint Satisfaction (Sudoku Solver)
 
 `TIER: 1` · **Pattern:** DFS / Backtracking (CSP application) · **Tags:** Backtracking, Recursion
-**See also:** [LeetCode 37 — Sudoku Solver](https://leetcode.com/problems/sudoku-solver/)
 
 > Backtracking specialized to a constraint-satisfaction problem. The full pattern
 > walkthrough is the canonical home at [`../5-backtracking`](../5-backtracking).

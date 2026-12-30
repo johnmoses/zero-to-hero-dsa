@@ -1,7 +1,6 @@
 # Depth-First Search (DFS)
 
 `TIER: 1` · **Pattern:** DFS / Backtracking · **Tags:** Graph, Recursion
-**See also:** [LeetCode 200 — Number of Islands](https://leetcode.com/problems/number-of-islands/)
 
 ## Problem
 

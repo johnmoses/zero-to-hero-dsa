@@ -1,7 +1,6 @@
 # Binary Search on Index
 
 `TIER: 1` · **Pattern:** Binary Search on Index · **Tags:** Array, Binary Search
-**See also:** [LeetCode 704 — Binary Search](https://leetcode.com/problems/binary-search/)
 
 ## Problem
 

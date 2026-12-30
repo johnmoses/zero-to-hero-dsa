@@ -1,7 +1,6 @@
 # Difference Arrays
 
 `TIER: 1` · **Pattern:** Prefix Sum / Difference Array · **Tags:** Array, Prefix Sum
-**See also:** [LeetCode 1109 — Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/)
 
 ## Problem
 

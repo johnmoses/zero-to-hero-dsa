@@ -99,3 +99,11 @@ All `*/1-intro` topics, plus concept/structure/operation surveys, e.g.:
 `10-stacks-queues1/*`, `12-hash/{1..5}`, `15-trees1/2`, `16-trees2/{1,2}`,
 `18-heaps/{1,2,3,4}`, `19-graphs1/{1,2,3}`, `27-system-ai/*`. These teach concepts,
 not a transferable pattern, so the Tier 1 recipe is intentionally not applied.
+## Phase 3 — AI systems structures (folded into `27-system-ai`)
+Python only (stdlib). Java/C++ ports are optional. Run `./run_tests.sh 27-system-ai`.
+- ✅ `8-bloom-filter`, `9-ivf-index`, `10-product-quantization`
+- ✅ `11-hnsw`, `12-count-min-sketch`, `13-hyperloglog`, `14-minhash-lsh`
+- ✅ `15-kd-tree`, `16-hybrid-retrieval-rrf`
+- ✅ `17-token-bucket`, `18-consistent-hashing`, `19-dynamic-batching`
+- ◻ LRU cache already exists in `3-caching-strategies` (Tier 2), so it was not duplicated.
+- ⬜ Optional: quadtree/geohash, Java/C++ ports, applied multimodal pipeline example.

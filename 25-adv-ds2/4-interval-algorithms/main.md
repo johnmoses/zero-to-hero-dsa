@@ -1,7 +1,6 @@
 # Interval Algorithms (Merge Intervals)
 
 `TIER: 1` · **Pattern:** Sort-then-sweep intervals · **Tags:** Array, Sorting, Intervals
-**See also:** [LeetCode 56 — Merge Intervals](https://leetcode.com/problems/merge-intervals/)
 
 ## Problem
 

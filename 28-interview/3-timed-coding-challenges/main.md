@@ -16,7 +16,7 @@ Timed coding challenges are a vital component of the technical interview process
 ### Format and Platforms
 
 - Typically involve one or more algorithmic problems to solve within a set time (usually 30–90 minutes).
-- Platformslike HackerRank, LeetCode, CodeSignal, and Codility are commonly used.
+- Online assessment platforms are commonly used.
 - Problems range from data structures and algorithms to domain-specific questions.
 
 ### Evaluation Criteria
@@ -59,7 +59,7 @@ Timed coding challenges are a vital component of the technical interview process
 
 ## Tools and Resources
 
-- Timed coding platforms: LeetCode “Mock Interview”, HackerRank contests.
+- Timed mock sessions: re-solve a pattern you already know under a timer.
 - Timer apps or browser extensions to simulate pressure.
 - Community contests such as Codeforces, TopCoder.
 

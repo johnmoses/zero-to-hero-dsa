@@ -1,7 +1,6 @@
 # 2D DP Patterns
 
 `TIER: 1` · **Pattern:** 2D Dynamic Programming · **Tags:** DP, String
-**See also:** [LeetCode 1143 — Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/)
 
 ## Problem
 

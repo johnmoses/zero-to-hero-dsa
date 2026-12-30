@@ -1,7 +1,6 @@
 # Bipartite Check (2-coloring)
 
 `TIER: 1` · **Pattern:** BFS/DFS 2-coloring · **Tags:** Graph, BFS
-**See also:** [LeetCode 785 — Is Graph Bipartite?](https://leetcode.com/problems/is-graph-bipartite/)
 
 ## Problem
 

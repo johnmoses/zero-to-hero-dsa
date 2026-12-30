@@ -1,7 +1,6 @@
 # Classic D&C (Quickselect — kth smallest)
 
 `TIER: 1` · **Pattern:** Divide & Conquer (prune one side) · **Tags:** Array, Recursion, Quickselect
-**See also:** [LeetCode 215 — Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/)
 
 ## Problem
 

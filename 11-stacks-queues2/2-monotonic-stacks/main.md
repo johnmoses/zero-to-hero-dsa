@@ -1,7 +1,6 @@
 # Monotonic Stack
 
 `TIER: 1` · **Pattern:** Monotonic Stack (canonical home) · **Tags:** Stack, Array
-**See also:** [LeetCode 496 — Next Greater Element I](https://leetcode.com/problems/next-greater-element-i/)
 
 ## Problem
 

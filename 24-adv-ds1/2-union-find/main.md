@@ -1,7 +1,6 @@
 # Union-Find (Disjoint Set Union)
 
 `TIER: 1` · **Pattern:** Union-Find (DSU) · **Tags:** Union-Find, Graph
-**See also:** [LeetCode 547 — Number of Provinces](https://leetcode.com/problems/number-of-provinces/)
 
 ## Problem
 

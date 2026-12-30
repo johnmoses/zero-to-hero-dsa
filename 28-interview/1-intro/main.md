@@ -60,7 +60,7 @@ Understanding this flow helps you set realistic expectations and timelines.
 
 ## Tools and Resources
 
-- Online coding platforms (LeetCode, HackerRank, CodeSignal)
+- Online coding assessment platforms
 - Study groups and mentorship
 - Books like "Cracking the Coding Interview" and "Elements of Programming Interviews"
 - Behavioral interview frameworks (STAR method: Situation, Task, Action, Result)

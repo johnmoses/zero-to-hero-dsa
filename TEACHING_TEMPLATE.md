@@ -45,7 +45,7 @@ asserts in each language independently catch breakage, so the ports stay honest.
 
 This is a learning repo, so names should teach. Use **descriptive** function and
 variable names, consistent with the existing code (`binary_search(arr, target)`,
-`max_subarray_sum(nums)`, `max_val`). Avoid the LeetCode/Codility autograder style
+`max_subarray_sum(nums)`, `max_val`). Avoid the online-judge autograder style
 (`class Solution`, `solution(A)`, single-letter args) — those are named for a
 grader, not a reader.
 
@@ -61,7 +61,7 @@ explain — that locality is what makes the walkthrough click, and it's why we d
 
 - **Inline in `main.py`:** the per-step "why" (guards, traps, the one key line).
 - **Top docstring in `main.py`:** PATTERN / WHEN TO USE / KEY IDEA / ANALOGY.
-- **`main.md`:** LeetCode-style *problem framing* only — title, tags, worded
+- **`main.md`:** *problem framing* only — title, tags, worded
   examples, constraints, when-to-use — then a pointer to `main.py` for the solution.
 
 ## One canonical home per recurring pattern

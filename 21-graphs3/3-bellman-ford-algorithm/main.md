@@ -1,7 +1,6 @@
 # Bellman-Ford Shortest Path
 
 `TIER: 1` · **Pattern:** Edge Relaxation (shortest path) · **Tags:** Graph
-**See also:** [LeetCode 787 — Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/)
 
 ## Problem
 

@@ -1,7 +1,6 @@
 # Monotonic Deque
 
 `TIER: 1` · **Pattern:** Monotonic Deque · **Tags:** Deque, Sliding Window
-**See also:** [LeetCode 239 — Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/)
 
 ## Problem
 

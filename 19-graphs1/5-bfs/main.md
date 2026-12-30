@@ -1,7 +1,6 @@
 # Breadth-First Search (BFS)
 
 `TIER: 1` · **Pattern:** BFS (shortest path, unweighted) · **Tags:** Graph, Queue
-**See also:** [LeetCode 1091 — Shortest Path in Binary Matrix](https://leetcode.com/problems/shortest-path-in-binary-matrix/)
 
 ## Problem
 

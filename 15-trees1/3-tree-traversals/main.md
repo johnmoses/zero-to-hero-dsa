@@ -1,7 +1,6 @@
 # Tree Traversals
 
 `TIER: 1` · **Pattern:** Tree Traversal (DFS orders + BFS) · **Tags:** Tree, DFS, BFS
-**See also:** [LeetCode 94 — Binary Tree Inorder Traversal](https://leetcode.com/problems/binary-tree-inorder-traversal/)
 
 ## Problem
 

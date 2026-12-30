@@ -1,7 +1,6 @@
 # Monotonic Stack Applications (Daily Temperatures)
 
 `TIER: 1` · **Pattern:** Monotonic Stack (application) · **Tags:** Stack, Array
-**See also:** [LeetCode 739 — Daily Temperatures](https://leetcode.com/problems/daily-temperatures/)
 
 > This applies the **Monotonic Stack** pattern to a distance-flavored problem. The
 > full pattern walkthrough is the canonical home at

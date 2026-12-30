@@ -1,7 +1,6 @@
 # Backtracking (N-Queens)
 
 `TIER: 1` · **Pattern:** DFS / Backtracking (canonical home) · **Tags:** Backtracking, Recursion
-**See also:** [LeetCode 51 — N-Queens](https://leetcode.com/problems/n-queens/)
 
 ## Problem
 

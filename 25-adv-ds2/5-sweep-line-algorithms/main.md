@@ -1,7 +1,6 @@
 # Sweep Line (Max Overlapping Intervals)
 
 `TIER: 1` · **Pattern:** Sweep Line · **Tags:** Array, Sorting, Intervals
-**See also:** [LeetCode 253 — Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/)
 
 ## Problem
 

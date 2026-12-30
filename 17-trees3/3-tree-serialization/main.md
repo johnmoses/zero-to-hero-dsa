@@ -1,7 +1,6 @@
 # Tree Serialization
 
 `TIER: 1` · **Pattern:** Preorder DFS with null markers · **Tags:** Tree, DFS, String
-**See also:** [LeetCode 297 — Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)
 
 ## Problem
 

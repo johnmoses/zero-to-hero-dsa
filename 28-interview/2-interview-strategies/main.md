@@ -56,7 +56,7 @@ Effective interview strategies are essential to maximize your chances of success
 
 ## Recommended Tools and Resources
 
-- Timed practice platforms (LeetCode, HackerRank).
+- Timed practice on a small set of problems per pattern, not a large problem count.
 - Mock interview platforms (Pramp, Interviewing.io).
 - Books: *“Elements of Programming Interviews”*, *“Cracking the Coding Interview”*.
 - Online forums and study groups.

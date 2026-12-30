@@ -2,7 +2,6 @@
 
 `TIER: 1` · **Pattern:** Sliding Window — fixed size ·
 **Tags:** Array, Sliding Window
-**See also:** [LeetCode 643 — Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i/)
 
 ## Problem
 

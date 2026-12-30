@@ -2,7 +2,6 @@
 
 `TIER: 1` · **Pattern:** Two Pointers — opposite ends ·
 **Tags:** Array, Two Pointers, Sorted
-**See also:** [LeetCode 167 — Two Sum II (sorted input)](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)
 
 ## Problem
 

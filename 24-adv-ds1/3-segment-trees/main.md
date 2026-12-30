@@ -1,7 +1,6 @@
 # Segment Tree (Range Sum)
 
 `TIER: 1` · **Pattern:** Segment Tree · **Tags:** Tree, Range Query
-**See also:** [LeetCode 307 — Range Sum Query (Mutable)](https://leetcode.com/problems/range-sum-query-mutable/)
 
 ## Problem
 

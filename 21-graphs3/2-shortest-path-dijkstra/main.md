@@ -1,7 +1,6 @@
 # Dijkstra's Shortest Path
 
 `TIER: 1` · **Pattern:** Greedy + Min-Heap (shortest path) · **Tags:** Graph, Heap
-**See also:** [LeetCode 743 — Network Delay Time](https://leetcode.com/problems/network-delay-time/)
 
 ## Problem
 

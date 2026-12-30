@@ -1,7 +1,6 @@
 # 1D DP Patterns
 
 `TIER: 1` · **Pattern:** 1D Dynamic Programming · **Tags:** DP
-**See also:** [LeetCode 70 — Climbing Stairs](https://leetcode.com/problems/climbing-stairs/)
 
 ## Problem
 

@@ -110,18 +110,17 @@ Explore union-find, segment trees, Fenwick trees, bit manipulation, advanced str
 Master divide and conquer strategies, the master theorem, classic recursive algorithms, backtracking, and constraint satisfaction problems.
 
 ### 27. Systems and AI Fundamentals
-Delve into system design basics, caching strategies, database fundamentals, AI math essentials, core machine learning algorithms, and real-world AI applications.
+Delve into system design basics, caching strategies, database fundamentals, AI math essentials, core machine learning algorithms, and real-world AI applications. Later topics (8–19) cover the structures behind vector search and RAG pipelines: Bloom filters, IVF, product quantization, HNSW, Count-Min and HyperLogLog sketches, MinHash/LSH, k-d trees, hybrid retrieval, rate limiting, consistent hashing, and dynamic batching.
 
 ### 28. Interview Preparation
 Prepare thoroughly for interviews with strategies, timed coding challenges, mock interviews, behavioral prep, and resume crafting guidance.
-
 ---
 
 ## How to Use This Repository
 
 1. **Explore by Chapters:** Each chapter contains detailed topics with explanations and example coding implementations.  
 2. **Follow the Roadmap:** Start from the basics and gradually move to advanced topics for steady progress.  
-3. **Practice Regularly:** Complement theory with coding exercises from platforms like LeetCode, HackerRank, and CodeChef (links and problem suggestions included).  
+3. **Practice Regularly:** Rebuild each topic from memory, state its time and space complexity, and note the signals that point to the pattern. A few problems per pattern, understood deeply, beat a high problem count.  
 4. **Prepare for Interviews:** Use dedicated sections on interview strategies and mock interviews to refine your readiness.  
 5. **Tailored Plans:** We provide study plans optimized for both beginners and busy professionals.
 

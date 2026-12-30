@@ -1,7 +1,6 @@
 # DP Optimization (rolling variables)
 
 `TIER: 1` · **Pattern:** Space-optimized DP · **Tags:** DP
-**See also:** [LeetCode 509 — Fibonacci Number](https://leetcode.com/problems/fibonacci-number/)
 
 ## Problem
 

@@ -1,7 +1,6 @@
 # Binary Search on the Answer
 
 `TIER: 1` · **Pattern:** Binary Search on the Answer · **Tags:** Array, Binary Search
-**See also:** [LeetCode 875 — Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/)
 
 ## Problem
 

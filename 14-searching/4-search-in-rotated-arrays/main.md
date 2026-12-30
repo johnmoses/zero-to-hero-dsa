@@ -1,7 +1,6 @@
 # Search in Rotated Sorted Array
 
 `TIER: 1` · **Pattern:** Binary Search (variant) · **Tags:** Array, Binary Search
-**See also:** [LeetCode 33 — Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/)
 
 ## Problem
 

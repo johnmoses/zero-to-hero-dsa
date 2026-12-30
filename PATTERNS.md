@@ -41,6 +41,18 @@ which pattern to reach for. Scan this first; then jump to the pattern below.
 | connectivity; number of components; cycle in an **undirected** graph    | Union-Find (DSU)                |
 | count paths; min cost on a grid; choices with overlapping subproblems   | 1D/2D/Grid DP                   |
 | split in half, solve, combine; the "merge" step dominates               | Divide & Conquer                |
+| "seen this?" over a set too big to store; a rare false "yes" is OK      | Probabilistic Membership (Bloom)|
+| nearest neighbors over millions of vectors; recall vs. latency          | Partition then Probe (IVF)      |
+| vectors too large for memory; approximate distances are fine            | Lossy Compression (PQ)          |
+| "how many distinct items?" in a huge stream; a few % error is fine      | Cardinality Sketch (HyperLogLog) |
+| frequency of items in a huge stream; heavy hitters                      | Frequency Sketch (Count-Min)    |
+| low-latency, high-recall vector search; graph index in RAM              | Layered Graph Search (HNSW)     |
+| near-duplicate documents without comparing all pairs                    | MinHash + LSH                   |
+| nearest point / range query in low dimensions                           | k-d Tree                        |
+| merge ranked lists with incomparable scores (hybrid search)             | Rank Fusion (RRF)               |
+| limit request rate; allow bursts; cap the average                       | Token Bucket                    |
+| spread keys over nodes that come and go                                 | Consistent Hashing              |
+| group requests to share a fixed cost; latency bound                     | Dynamic Batching                |
 
 ---
 
@@ -129,3 +141,39 @@ which pattern to reach for. Scan this first; then jump to the pattern below.
 **Signals:** split in half, solve, combine; "merge" step dominates (merge sort, quickselect).
 - ✅ `26-divide-backtrack/2-divide-and-conquer` (merge sort, canonical home)
 - ✅ `26-divide-backtrack/4-classic-problems` (quickselect)
+## 19. Probabilistic Membership (Bloom Filter)
+**Signals:** "seen this before?" over a huge set; false "yes" is cheap, false "no" is not allowed.
+- ✅ `27-system-ai/8-bloom-filter`
+## 20. Partition then Probe (IVF)
+**Signals:** approximate nearest neighbors; vector search; recall/latency trade-off.
+- ✅ `27-system-ai/9-ivf-index`
+## 21. Lossy Compression with Lookup Tables (Product Quantization)
+**Signals:** embeddings too large for RAM; approximate distances are acceptable.
+- ✅ `27-system-ai/10-product-quantization`
+## 22. Cardinality Sketch (HyperLogLog)
+**Signals:** distinct counts over a huge stream.
+- ✅ `27-system-ai/13-hyperloglog`
+## 23. Frequency Sketch (Count-Min)
+**Signals:** heavy hitters; counts in a huge or high-cardinality stream.
+- ✅ `27-system-ai/12-count-min-sketch`
+## 24. Layered Graph Search (HNSW)
+**Signals:** low-latency, high-recall vector search.
+- ✅ `27-system-ai/11-hnsw`
+## 25. MinHash + LSH
+**Signals:** near-duplicate detection at scale.
+- ✅ `27-system-ai/14-minhash-lsh`
+## 26. k-d Tree (spatial index)
+**Signals:** nearest point or range query in a few dimensions.
+- ✅ `27-system-ai/15-kd-tree`
+## 27. Rank Fusion (RRF)
+**Signals:** hybrid search; merging ranked lists with incomparable scores.
+- ✅ `27-system-ai/16-hybrid-retrieval-rrf`
+## 28. Token Bucket
+**Signals:** rate limits, quotas, bursts with a capped average.
+- ✅ `27-system-ai/17-token-bucket`
+## 29. Consistent Hashing
+**Signals:** sharding; nodes added or removed; minimal key movement.
+- ✅ `27-system-ai/18-consistent-hashing`
+## 30. Dynamic Batching
+**Signals:** shared fixed cost per call; latency bound on waiting.
+- ✅ `27-system-ai/19-dynamic-batching`

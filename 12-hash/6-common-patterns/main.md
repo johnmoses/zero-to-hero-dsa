@@ -2,7 +2,6 @@
 
 `TIER: 1` · **Pattern:** Hash Map as memory (complement lookup) ·
 **Tags:** Array, Hash Table
-**See also:** [LeetCode 1 — Two Sum](https://leetcode.com/problems/two-sum/)
 
 ## Problem
 

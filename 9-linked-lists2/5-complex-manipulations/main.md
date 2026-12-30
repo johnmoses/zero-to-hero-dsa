@@ -1,7 +1,6 @@
 # Complex Linked List Manipulations (Reverse a Doubly Linked List)
 
 `TIER: 1` · **Pattern:** In-place pointer rewiring · **Tags:** Linked List
-**See also:** [LeetCode 206 — Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/)
 
 ## Problem
 

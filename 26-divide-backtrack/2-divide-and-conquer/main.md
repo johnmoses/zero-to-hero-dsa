@@ -1,7 +1,6 @@
 # Divide & Conquer (Merge Sort)
 
 `TIER: 1` · **Pattern:** Divide & Conquer (canonical home) · **Tags:** Sorting, Recursion
-**See also:** [LeetCode 912 — Sort an Array](https://leetcode.com/problems/sort-an-array/)
 
 ## Problem
 

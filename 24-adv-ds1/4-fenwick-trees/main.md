@@ -1,7 +1,6 @@
 # Fenwick Tree (Binary Indexed Tree)
 
 `TIER: 1` · **Pattern:** Fenwick Tree / BIT · **Tags:** Tree, Prefix Sum, Bit
-**See also:** [LeetCode 307 — Range Sum Query (Mutable)](https://leetcode.com/problems/range-sum-query-mutable/)
 
 ## Problem
 

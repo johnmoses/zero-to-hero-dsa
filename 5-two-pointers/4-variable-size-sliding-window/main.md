@@ -2,7 +2,6 @@
 
 `TIER: 1` · **Pattern:** Sliding Window — variable size ·
 **Tags:** Array, Sliding Window, Two Pointers
-**See also:** [LeetCode 209 — Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/)
 
 ## Problem
 

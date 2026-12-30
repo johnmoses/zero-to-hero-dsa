@@ -1,7 +1,6 @@
 # Topological Sort
 
 `TIER: 1` · **Pattern:** Topological Sort · **Tags:** Graph, DFS, DAG
-**See also:** [LeetCode 210 — Course Schedule II](https://leetcode.com/problems/course-schedule-ii/)
 
 ## Problem
 

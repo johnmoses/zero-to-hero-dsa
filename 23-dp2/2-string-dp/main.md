@@ -1,7 +1,6 @@
 # String DP (Edit Distance)
 
 `TIER: 1` · **Pattern:** 2D DP over two strings · **Tags:** DP, String
-**See also:** [LeetCode 72 — Edit Distance](https://leetcode.com/problems/edit-distance/)
 
 ## Problem
 

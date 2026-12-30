@@ -1,7 +1,6 @@
 # Top-K Elements
 
 `TIER: 1` · **Pattern:** Heap / Top-K · **Tags:** Heap, Priority Queue
-**See also:** [LeetCode 215 — Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/)
 
 ## Problem
 

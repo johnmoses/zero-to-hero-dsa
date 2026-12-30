@@ -2,7 +2,6 @@
 
 `TIER: 1` · **Pattern:** Running-State DP (extend vs. restart) ·
 **Tags:** Array, Dynamic Programming
-**See also:** [LeetCode 53 — Maximum Subarray](https://leetcode.com/problems/maximum-subarray/)
 
 ## Problem
 

@@ -1,7 +1,6 @@
 # Minimum Spanning Tree (Prim's)
 
 `TIER: 1` · **Pattern:** Greedy + Min-Heap (MST) · **Tags:** Graph, Heap
-**See also:** [LeetCode 1584 — Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points/)
 
 ## Problem
 
