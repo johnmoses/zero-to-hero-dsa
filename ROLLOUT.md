@@ -117,8 +117,12 @@ demo. Check coverage with `grep -rL "^SCENARIO:" --include=main.py $(grep -rl "^
 - ✅ Archive: 13 topics moved to [`archive/`](./archive/README.md) (see the table there).
 - ✅ All 28 chapter intros open with a real problem, objective, key results, and a path through the
   chapter (older definitions kept under `## Reference`).
-- ⬜ Tier 2 reference topics (about 100) still use the older Introduction / Details /
-  Examples / Summary layout. Next step: give the fundamentals (arrays, strings, stacks,
-  queues, hashing, sorting, trees, heaps, graph basics) a problem-first opener, and decide
-  per topic whether to promote it to Tier 1.
+- ✅ All 71 Tier 2 reference topics open with `## Where you meet this`. Fifteen files were
+  written or rewritten: 13 code-only topics gained a `main.md`, and the two mismatched
+  hashing write-ups (`12-hash/4`, `12-hash/5`) were replaced.
+- ✅ Fixes found on the way: the linked-list queue reported the wrong size after the first
+  push, and quicksort had a duplicate `quickSort2`.
+- ⬜ Optional: promote individual Tier 2 topics to Tier 1 (for example insertion sort or
+  array queues, where a measured demo is easy), quadtree/geohash, Java/C++ ports of the
+  systems topics, and a study plan.
 - ⬜ Java/C++ ports do not carry `scenario_demo()` by design.

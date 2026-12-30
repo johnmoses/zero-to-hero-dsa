@@ -38,7 +38,7 @@ topic), while **PATTERNS.md** gives you the *pattern* lens for interviews.
 
 Whether you are a beginner, a working professional aiming to sharpen your coding interview skills, or an enthusiast wanting to deepen your understanding, this roadmap:
 
-- **Covers Everything:** From basic programming concepts and complexity analysis to cutting-edge machine learning algorithms and systems design.
+- **Covers Everything:** From basic programming concepts and complexity analysis to the data structures behind vector search, RAG pipelines, and distributed systems.
 - **Step-by-Step Topics:** Organized chapters and topics allow you to learn progressively and build confidence.
 - **Balanced Approach:** Combines theory, practical coding problems, system design, and interview preparation.
 - **Flexible for All Learners:** Ideal for self-paced study, structured courses, or group learning.
@@ -52,70 +52,70 @@ Whether you are a beginner, a working professional aiming to sharpen your coding
 - Core data structures: arrays, strings, linked lists, trees, graphs, heaps, and more  
 - Advanced data structures including segment trees, tries, union-find, bit manipulation  
 - Systematic problem-solving techniques: divide & conquer, backtracking, dynamic programming  
-- Fundamentals of system design, caching, databases, and AI mathematics  
-- Machine learning core algorithms and real-world AI applications  
+- Fundamentals of system design, caching, and databases  
+- The data structures behind vector search and RAG: Bloom filters, IVF, product quantization, HNSW, sketches, MinHash/LSH, hybrid retrieval, rate limiting, and consistent hashing  
 - Interview preparation: how to approach and communicate a problem
 
 ---
 
 ## Chapter Summaries
-
-### 1. Programming Fundamentals
-Learn the basics of programming: variables, data types, control flow, functions, recursion, and the foundations of algorithmic thinking including Big-O notation. This chapter builds a strong base for all subsequent topics.
-
+Each chapter opens with a real problem, an objective, and key results you can check. Click through for the details.
+### 1. Programming Essentials
+Read and write small programs with variables, control flow, functions, and recursion, and predict how their running time grows. [Chapter intro](1-programming/1-intro/main.md)
 ### 2. Complexity Analysis
-Understand algorithm efficiency through Big-O notation, time and space complexity, and analyze best, worst, and average case scenarios to write optimal code.
-
+Describe how a piece of code scales with its input, and compare two approaches without running them. [Chapter intro](2-complexity/1-intro/main.md)
 ### 3. Arrays
-Explore different array types and common operations along with practical coding problems to master this fundamental data structure.
-
+Use arrays confidently (index, traverse, modify in place) and recognize when one pass with a running value replaces nested loops. [Chapter intro](3-arrays/1-intro/main.md)
 ### 4. Strings
-Dive into string handling, searching techniques, mutability concepts, and solve classic string manipulation problems.
-
-### 5. Two Pointers
-Master the two pointer technique including fixed and variable sliding windows—a powerful approach for string and array problems.
-
-### 6. Prefix Sum
-Learn cumulative sums, difference arrays, and their applications to optimize range queries and other computational tasks.
-
+Work with strings efficiently: know what is immutable, how substring search works, and how to build strings without repeated copying. [Chapter intro](4-strings/1-intro/main.md)
+### 5. Two Pointers and Sliding Windows
+Replace nested loops over arrays and strings with pointers that only move forward. [Chapter intro](5-two-pointers/1-intro/main.md)
+### 6. Prefix Sums and Difference Arrays
+Answer range questions and apply range updates with one pass of preparation instead of one pass per question. [Chapter intro](6-prefix-sum/1-intro/main.md)
 ### 7. Matrices
-Understand matrix basics, traversals, operations, and dynamic programming techniques applied to grids and matrices.
-
-### 8 & 9. Linked Lists
-Study singly, doubly, and circular linked lists, along with cycle detection and advanced linked list manipulations.
-
-### 10 & 11. Stacks and Queues
-Gain proficiency in stack and queue operations, monotonic stacks/queues, deques, and relevant problem-solving patterns.
-
+Traverse, search, rotate, and transform 2D arrays, and spot when a matrix problem is a 1D, graph, or DP problem in disguise. [Chapter intro](7-matrices/1-intro/main.md)
+### 8. Linked Lists I
+Build, traverse, and reverse singly linked lists, and use pointer speed to answer structural questions in one pass. [Chapter intro](8-linked-lists1/1-intro/main.md)
+### 9. Linked Lists II
+Manipulate doubly linked and circular lists safely, and detect corruption without extra memory. [Chapter intro](9-linked-lists2/1-intro/main.md)
+### 10. Stacks and Queues I
+Implement and use stacks and queues on arrays and linked lists, and evaluate expressions with them. [Chapter intro](10-stacks-queues1/1-intro/main.md)
+### 11. Stacks and Queues II: Monotonic Structures
+Use monotonic stacks and deques to answer next-greater and window-extreme questions in one pass. [Chapter intro](11-stacks-queues2/1-intro/main.md)
 ### 12. Hashing
-Learn hash functions, collision resolution, hash map and set operations, and common hashing patterns for efficient data retrieval.
-
-### 13 & 14. Sorting and Searching
-Implement and analyze classical sorting algorithms, efficient sorting techniques, and search algorithms including binary search and its variations.
-
-### 15, 16 & 17. Trees
-Get comfortable with binary trees, binary search trees, and AVL trees; explore tries, N-ary trees, and tree serialization.
-
-### 18. Heaps
-Understand min/max heaps, heap operations, priority queues, and top-k problems.
-
-### 19, 20 & 21. Graphs
-Learn graph types, representations, DFS, BFS, connected components, cycle detection, topological sorting, shortest path algorithms, and strongly connected components.
-
-### 22 & 23. Dynamic Programming
-Grasp memoization, tabulation, 1D/2D DP patterns, string DP, and optimization techniques to solve complex problems efficiently.
-
-### 24 & 25. Advanced Data Structures
-Explore union-find, segment trees, Fenwick trees, bit manipulation, advanced string algorithms, interval algorithms, sweep line techniques, and monotonic stack applications.
-
-### 26. Divide and Conquer & Backtracking
-Master divide and conquer strategies, classic recursive algorithms, backtracking, and constraint satisfaction problems.
-
-### 27. Systems and AI Fundamentals
-Delve into system design basics, caching strategies, database fundamentals, and real-world AI applications. Later topics (8–19) cover the structures behind vector search and RAG pipelines: Bloom filters, IVF, product quantization, HNSW, Count-Min and HyperLogLog sketches, MinHash/LSH, k-d trees, hybrid retrieval, rate limiting, consistent hashing, and dynamic batching.
-
+Use hash maps and sets for constant-time average lookups, and understand what can go wrong with collisions and weak hash functions. [Chapter intro](12-hash/1-intro/main.md)
+### 13. Sorting
+Choose and implement a sorting algorithm that fits the data and the constraints. [Chapter intro](13-sorting/1-intro/main.md)
+### 14. Searching
+Search data in the cheapest way its structure allows, and recognize when the thing you are searching is an answer and not an array. [Chapter intro](14-searching/1-intro/main.md)
+### 15. Trees I
+Represent hierarchies as binary trees and process them with the right traversal and a recursive combine step. [Chapter intro](15-trees1/1-intro/main.md)
+### 16. Trees II: Balanced Search Trees
+Explain why balance matters, and keep a search tree balanced with rotations. [Chapter intro](16-trees2/1-intro/main.md)
+### 17. Trees III: Tries and Serialization
+Use tries for prefix queries, and save and restore trees without losing their shape. [Chapter intro](17-trees3/1-intro/main.md)
+### 18. Heaps and Priority Queues
+Keep the best k items of a stream and schedule work by priority. [Chapter intro](18-heaps/1-intro/main.md)
+### 19. Graphs I: Representation and Traversal
+Model relationships as graphs and traverse them with DFS and BFS. [Chapter intro](19-graphs1/1-intro/main.md)
+### 20. Graphs II: Components, Cycles, Ordering
+Order tasks with dependencies, and find structure (components and cycles) in a graph. [Chapter intro](20-graphs2/1-intro/main.md)
+### 21. Graphs III: Weighted Graphs
+Pick the right weighted-graph algorithm for the question: Dijkstra, Bellman-Ford, minimum spanning tree, strongly connected components, or bipartite check. [Chapter intro](21-graphs3/1-intro/main.md)
+### 22. Dynamic Programming I
+Turn an exponential recursion into a polynomial table by spotting overlapping subproblems. [Chapter intro](22-dp1/1-intro/main.md)
+### 23. Dynamic Programming II
+Solve string DP problems, and shrink DP memory when each row depends only on the previous one. [Chapter intro](23-dp2/1-intro/main.md)
+### 24. Advanced Data Structures I
+Use union-find, segment trees, and Fenwick trees for connectivity and for range queries on data that changes. [Chapter intro](24-adv-ds1/1-intro/main.md)
+### 25. Advanced Data Structures II
+Use bit tricks, interval merging, sweep lines, and monotonic stacks on interval and event problems. [Chapter intro](25-adv-ds2/1-intro/main.md)
+### 26. Divide and Conquer, and Backtracking
+Split a problem in halves, or prune a search tree as soon as a branch cannot succeed. [Chapter intro](26-divide-backtrack/1-intro/main.md)
+### 27. Systems and AI
+Recognize the data structures inside AI and distributed systems, and size them by their trade-offs. [Chapter intro](27-system-ai/1-intro/main.md)
 ### 28. Interview Preparation
-Learn how to approach and communicate a problem in an interview.
+Approach an unfamiliar problem calmly: clarify, recognize the pattern, state the complexity, code, and test. [Chapter intro](28-interview/1-intro/main.md)
 ---
 
 ## How to Use This Repository

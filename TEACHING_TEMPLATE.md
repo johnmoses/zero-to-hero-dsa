@@ -54,9 +54,12 @@ Not every topic deserves the full treatment. Decide with one question:
   most DP problems, etc.
 - **No → Tier 2 ("Reference").** Intros, type surveys, and "operations" topics that
   are just enumerations. Keep these as plain, correct reference code. No need to
-  retrofit the recipe onto them.
+  retrofit the recipe onto them. Each Tier 2 `main.md` still opens with a short
+  `## Where you meet this` section: one real scenario, why it matters, and the next
+  topic to read. It needs no measured demo, and any number in it must be plain arithmetic
+  or a figure that a Tier 1 demo measures.
 
-Roughly 40–60 of the ~151 topics are Tier 1.
+Roughly 55 of the ~170 topics are Tier 1.
 
 ---
 
