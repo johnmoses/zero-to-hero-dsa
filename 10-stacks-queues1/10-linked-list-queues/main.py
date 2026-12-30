@@ -40,6 +40,7 @@ class Queue:
         new_node = Node(value)
         if self.rear is None:
             self.front = self.rear = new_node
+            self.size += 1
             return
         self.rear.next = new_node
         self.rear = new_node

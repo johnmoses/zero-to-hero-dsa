@@ -38,18 +38,5 @@ def quickSort1(arr):
         #    the pivot itself, and the sorted `right` part.
         return quickSort1(left) + [pivot] + quickSort1(right)
 
-def quickSort2(arr):
-    """
-    This is an identical implementation to quickSort1.
-    """
-    if len(arr) <= 1:
-        return arr
-    else:
-        pivot = arr[0]
-        left = [x for x in arr[1:] if x < pivot]
-        right = [x for x in arr[1:] if x >= pivot]
-        return quickSort2(left) + [pivot] + quickSort2(right)
-
 # Example usage:
 print("Result from quickSort1:", quickSort1([64, 34, 25, 12, 22, 11, 90, 5]))
-print("Result from quickSort2:", quickSort2([64, 34, 25, 12, 22, 11, 90, 5]))
