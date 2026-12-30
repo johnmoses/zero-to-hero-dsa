@@ -9,6 +9,27 @@ The test for every topic: can the learner **rebuild it cold** afterwards, and
 
 ---
 
+## Engine first, then tools (problem-first rule)
+Every Tier 1 topic starts from a real system, not from the technique. Show the engine
+before the screwdrivers.
+1. **The engine:** a real problem with a concrete scale (for example "1,000,000 sorted order
+   ids" or "50,000 requests this hour").
+2. **The obvious approach, measured:** a short runnable naive version. The cost is counted in
+   code (comparisons, additions, paths), never just claimed.
+3. **Why it breaks:** name the wasted work in one or two sentences.
+4. **The tool:** the pattern, introduced as the fix for that specific waste.
+5. **Rebuild it cold, then vary it:** the usual walkthrough, plus one variation on a
+   different real system.
+Implementation:
+- `main.py` docstring gets an `ENGINE:` field before `PATTERN:`, and the file gets an
+  `engine_demo()` that asserts the naive and pattern answers match and that the naive cost
+  is much larger. It prints the measured numbers when run.
+- `main.md` gets a `## The engine (real-world problem)` section before `## Problem`, using
+  the numbers that `main.py` prints.
+- Java/C++ ports stay lean and do not carry the demo.
+- Scenarios use synthetic data and must be realistic. Do not invent figures. If a number is
+  a bound (for example "at most 2n"), say it is a bound.
+---
 ## Two tiers
 
 Not every topic deserves the full treatment. Decide with one question:

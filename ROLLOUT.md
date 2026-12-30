@@ -107,3 +107,11 @@ Python only (stdlib). Java/C++ ports are optional. Run `./run_tests.sh 27-system
 - ✅ `17-token-bucket`, `18-consistent-hashing`, `19-dynamic-batching`
 - ◻ LRU cache already exists in `3-caching-strategies` (Tier 2), so it was not duplicated.
 - ⬜ Optional: quadtree/geohash, Java/C++ ports, applied multimodal pipeline example.
+## Phase 4 — Engine first, then tools (problem-first rewrite)
+Rule: [`TEACHING_TEMPLATE.md`](./TEACHING_TEMPLATE.md#engine-first-then-tools-problem-first-rule).
+Each topic gets an `ENGINE:` docstring field, a measured `engine_demo()`, and a
+`## The engine (real-world problem)` section in `main.md`.
+- ✅ Pilot: `5-two-pointers/4-variable-size-sliding-window`, `14-searching/3-binary-search`,
+  `12-hash/6-common-patterns`, `19-graphs1/5-bfs`, `18-heaps/5-top-k-problems`
+- ⬜ Next: remaining Tier 1 topics, one pattern family per batch
+- ⬜ Archive review: see the proposal discussed in the project notes (no content moved yet)

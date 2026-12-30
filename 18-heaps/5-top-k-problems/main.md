@@ -2,6 +2,16 @@
 
 `TIER: 1` · **Pattern:** Heap / Top-K · **Tags:** Heap, Priority Queue
 
+## The engine (real-world problem)
+A service handled **50,000 requests** this hour. The on-call dashboard shows the **10
+slowest**. Search teams show the "trending" 10 queries in the same way.
+**Obvious approach:** sort all 50,000 values and take the last 10. That cost about
+**715,000 comparisons** in our run and holds every value in memory.
+**Why it breaks:** you do not need an order for the other 49,990 values. Sorting spends
+effort on ranking things you will throw away.
+**The tool:** keep a heap of the best 10 so far. A new value only matters if it beats the
+weakest of the 10. That cost about **50,000 comparisons**, roughly one per request, and the
+heap never holds more than 10 values. `python main.py` prints the measured numbers.
 ## Problem
 
 Return the `k` largest values of `nums`, sorted ascending.

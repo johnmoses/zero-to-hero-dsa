@@ -2,6 +2,10 @@
 Variable-Size Sliding Window — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
+ENGINE:      An API gateway logs requests per second. Find the SHORTEST stretch of
+             consecutive seconds that used up a 50,000-request budget (the fastest burst).
+             Re-adding every stretch from every start second does about 4.5 million additions
+             for 5,000 seconds of data; a sliding window does at most 10,000.
 PATTERN:     Sliding Window (variable) — grow the window by moving `end`, and whenever
              the window is "valid enough," shrink from `start` to look for a better one.
 WHEN TO USE: you want the LONGEST or SHORTEST contiguous run satisfying a constraint,
@@ -53,6 +57,34 @@ def min_subarray_len(target, nums):
     return min_len if min_len != float("inf") else 0
 
 
+def engine_demo():
+    """The real-world engine: shortest burst that exhausts a request budget."""
+    import random
+    rng = random.Random(1)
+    n, budget = 5000, 50_000
+    requests_per_second = [rng.randint(1, 100) for _ in range(n)]
+
+    def shortest_burst_naive(target, nums):
+        # Obvious approach: from every start second, keep adding until the budget is reached.
+        best, ops = float("inf"), 0
+        for s in range(len(nums)):
+            total = 0
+            for e in range(s, len(nums)):
+                total += nums[e]
+                ops += 1
+                if total >= target:
+                    best = min(best, e - s + 1)
+                    break
+        return (best if best != float("inf") else 0), ops
+
+    naive_len, naive_ops = shortest_burst_naive(budget, requests_per_second)
+    assert min_subarray_len(budget, requests_per_second) == naive_len   # same answer
+    window_ops = 2 * n   # each element enters once and leaves at most once
+    assert naive_ops > 100 * window_ops, naive_ops
+    print(f"engine: shortest burst = {naive_len}s | naive additions = {naive_ops:,} "
+          f"| sliding window <= {window_ops:,}")
+
+
 if __name__ == "__main__":
     assert min_subarray_len(7, [2, 3, 1, 2, 4, 3]) == 2    # [4,3]
     assert min_subarray_len(4, [1, 4, 4]) == 1             # single element suffices
@@ -61,4 +93,5 @@ if __name__ == "__main__":
     assert min_subarray_len(100, []) == 0                  # empty input
     assert min_subarray_len(8, [1, 2, 3, 4, 5]) == 2       # [4,5] or [3,5]-> len 2
     assert min_subarray_len(15, [1, 2, 3, 4, 5]) == 5      # need the whole array
+    engine_demo()
     print("Variable-Size Sliding Window: all asserts passed")

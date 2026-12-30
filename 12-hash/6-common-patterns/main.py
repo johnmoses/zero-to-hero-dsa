@@ -2,6 +2,10 @@
 Hashing for O(1) Lookup — rebuild-it-cold walkthrough.
 Goal: learn the PATTERN well enough to recognize it in disguise, not memorize lines.
 
+ENGINE:      A bank statement is off by an exact amount, and you suspect two ledger entries
+             were mis-posted. Which two of 3,000 entries add up to the gap? Checking every
+             pair means about 4.5 million additions. One pass with a dictionary does at most
+             3,000 lookups. The same move dedupes events in a payment stream ("seen this id?").
 PATTERN:     Hash Map as memory — trade space for time by remembering what you've
              already seen (and WHERE), so each later lookup is O(1) instead of a scan.
 WHEN TO USE: you catch yourself asking "have I seen this before?" or "does the thing
@@ -49,6 +53,38 @@ def two_sum(nums, target):
     return None
 
 
+def engine_demo():
+    """The real-world engine: find the two ledger entries (in cents) that explain a gap."""
+    import random
+    rng = random.Random(2)
+    n = 3000
+    ledger = rng.sample(range(1, 10 ** 9), n)       # distinct entry amounts in cents
+    gap = ledger[-2] + ledger[-1]                    # the mis-posted pair sits at the end
+
+    def find_pair_naive(entries, target):
+        # Obvious approach: try every pair.
+        checks = 0
+        for i in range(len(entries)):
+            for j in range(i + 1, len(entries)):
+                checks += 1
+                if entries[i] + entries[j] == target:
+                    return (i, j), checks
+        return None, checks
+
+    naive_pair, checks = find_pair_naive(ledger, gap)
+    assert two_sum(ledger, gap) == naive_pair == (n - 2, n - 1)   # same answer
+    assert checks > 1000 * 4                                      # millions of pair checks vs <= 3,000 lookups
+    print(f"engine: pair checks = {checks:,} | hash lookups <= {n:,}")
+
+    # Variation: dedupe a stream. "Have I seen this event id?" is one O(1) lookup.
+    seen, duplicates = set(), []
+    for event_id in ["a1", "b2", "a1", "c3", "b2", "a1"]:
+        if event_id in seen:
+            duplicates.append(event_id)
+        seen.add(event_id)
+    assert duplicates == ["a1", "b2", "a1"]
+
+
 if __name__ == "__main__":
     assert two_sum([2, 7, 11, 15], 9) == (0, 1)    # 2 + 7
     assert two_sum([3, 2, 4], 6) == (1, 2)         # 2 + 4, not (0,0)
@@ -58,4 +94,5 @@ if __name__ == "__main__":
     assert two_sum([5], 5) is None                 # single element can't pair with itself
     assert two_sum([-1, -2, -3, -4], -6) == (1, 3) # negatives: -2 + -4
     assert two_sum([0, 4, 3, 0], 0) == (0, 3)      # two zeros
+    engine_demo()
     print("Hashing for O(1) Lookup: all asserts passed")

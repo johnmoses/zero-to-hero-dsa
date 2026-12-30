@@ -3,6 +3,17 @@
 `TIER: 1` · **Pattern:** Hash Map as memory (complement lookup) ·
 **Tags:** Array, Hash Table
 
+## The engine (real-world problem)
+A bank statement is off by an exact amount. You suspect **two ledger entries were
+mis-posted**. Which two of **3,000 entries** add up to the gap?
+**Obvious approach:** try every pair. In our run that is about **4.5 million** additions,
+and it grows with the square of the ledger size.
+**Why it breaks:** for each entry the question is really "does the partner I need already
+exist?", and a scan answers that by looking at everything again.
+**The tool:** remember each amount as you go in a dictionary. For each entry, ask whether
+`gap - amount` was already seen. That is **at most 3,000 lookups**.
+**Same idea elsewhere:** deduplicating a payment stream ("have I seen this event id?").
+`python main.py` prints the measured numbers.
 ## Problem
 
 Given a list `nums` (in any order) and an integer `target`, return the 0-based
